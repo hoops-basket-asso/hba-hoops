@@ -387,3 +387,10 @@ Le message WhatsApp accompagne les deux images sans les répéter : la caisse et
 - On ne parle plus de « fin de saison » pour la caisse : la formule laissait croire que le barbecue venait après. Chaque chiffre prévu porte sa date.
 - La page Trésorerie montre « Fin juin » dans la troisième tuile, les deux dates sous la courbe, et ce qu'il resterait à la fin du pack avec l'enveloppe barbecue du budget.
 - Si un dimanche est marqué « relâche » dans le calendrier, la fin du pack recule d'une semaine.
+
+## Le contre compte le tir contré (29/11/2026)
+
+- En Complet, quand on saisit un contre sans avoir saisi le tir juste avant, l'appli demande « qui a été contré ? » avec les joueurs adverses sur le terrain. Le choix ajoute un tir à 2 points raté (bouton « Tir à 3 points » si besoin) juste avant le contre, marqué `blocked:true`, puis propose le rebond.
+- Si le tir raté vient d'être saisi, rien ne change : le contre s'ajoute seul.
+- « Je ne sais pas » garde le contre seul. Sans réponse en 15 secondes, idem.
+- Pourquoi : le 29/11, 5 contres sur 6 n'avaient pas de tir en face ; le joueur contré gardait un pourcentage au tir trop flatteur. Test : `tests/contre.js`.
