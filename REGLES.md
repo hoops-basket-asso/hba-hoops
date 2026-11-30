@@ -394,3 +394,10 @@ Le message WhatsApp accompagne les deux images sans les répéter : la caisse et
 - Si le tir raté vient d'être saisi, rien ne change : le contre s'ajoute seul.
 - « Je ne sais pas » garde le contre seul. Sans réponse en 15 secondes, idem.
 - Pourquoi : le 29/11, 5 contres sur 6 n'avaient pas de tir en face ; le joueur contré gardait un pourcentage au tir trop flatteur. Test : `tests/contre.js`.
+
+## La photo de la salle (30/11/2026)
+
+- Une photo du Hoops Factory d'Aubervilliers (la charpente et le panier, recadrée pour ôter les logos de la salle et les personnes) sert de décor à deux endroits seulement : le bandeau du « Bonjour » sur l'accueil du joueur, et l'en-tête des images du Débrief et du ladder.
+- Deux versions, dans `img/` : `terrain-sombre.webp` (couleurs naturelles assombries, thème sombre et images partagées) et `terrain-clair.webp` (crème et orange, thème clair). Moins de 50 Ko chacune, gardées hors ligne par le service worker.
+- Si la photo ne se charge pas, l'accueil et les images s'affichent comme avant, sans elle.
+- Pas de photo sur la table de marque, les stats, la trésorerie ni le point du président.
