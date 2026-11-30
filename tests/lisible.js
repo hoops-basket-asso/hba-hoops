@@ -1,0 +1,35 @@
+// Lisibilité : niveaux de note, moyennes par dimanche, résumé et légende du ladder, vocabulaire joueur, verdict de caisse, fiche (courbe, parts, duos), série et carte à partager.
+const { chromium } = require('playwright'); const fs=require('fs');
+(async()=>{ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const fake=fs.readFileSync('tests/fake-firebase.js','utf8'); const errs=[]; const E=(c,m)=>{ if(!c) errs.push(m); };
+ const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ await ctx.route(/gstatic\.com\/firebasejs\//, r=>r.fulfill({contentType:'application/javascript',body:'/* noop */'})); await ctx.route(/gstatic\.com\/firebasejs\/.*firebase-app-compat/, r=>r.fulfill({contentType:'application/javascript',body:fake}));
+ const p=await ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror',e=>errs.push(e.message)); p.on('dialog',d=>d.accept());
+ await p.goto('http://127.0.0.1:8099/index.html'); await p.waitForTimeout(1000); await p.click('[data-act="show-login"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(300); await p.fill('#fbEmail','claude.test@example.org'); await p.fill('#fbPass','x'); await p.click('[data-act="fb-login"]'); await p.waitForTimeout(500);
+ await p.setInputFiles('#impFile','tests/fixture-export.json'); await p.fill('#bureauEmails','claude.test@example.org'); await p.click('[data-act="fb-import"]'); await p.waitForTimeout(1500);
+ // trois dimanches de plus, copiés du premier, pour avoir une saison et une série
+ await p.evaluate(()=>{ const h=window.__hs, S=h.S; const s0=Object.values(S.sessions).find(s=>s.status==='closed'); ['2026-10-11','2026-10-18','2026-10-25'].forEach((d,i)=>{ const c=JSON.parse(JSON.stringify(s0)); c.id='cp'+i; c.date=d; S.sessions[c.id]=c; }); });
+ const r=await p.evaluate(async()=>{ const h=window.__hs, S=h.S, o={}; const lv=[9,8.5,8.4,7,6.9,5.5,5.4,4,3.9,0].map(v=>{ const d=document.createElement('div'); d.innerHTML=h.lvWord?h.lvWord(v):''; return d.textContent; }); o.lv=lv;
+   const L=h.ladderOf(h.seasonLadderSessions()); const me=L.list.length?L.list[0].r.id:Object.keys(S.players)[0]; o.me=me;
+   S.unlocked=false; S.me=me; S.view='stats'; S.period='season'; S.statsSeg='rank'; S.rankTable=false; h.render(); const m=document.querySelector('#main');
+   o.sum=!!m.querySelector('#sumLine'); o.legend=!!m.querySelector('.legend-mv'); o.perDim=/par dimanche/.test(m.textContent); o.bar=m.querySelectorAll('.lrow .lb').length; o.dots=m.querySelectorAll('.lrow .lvd').length; o.words=m.querySelectorAll('#ladList .nlw').length;
+   S.period='session'; S.sid=Object.values(S.sessions).find(s=>s.status==='closed').id; h.render(); o.tech=[...document.querySelectorAll('#main .tile .k')].map(k=>k.textContent).includes('Techniques'); o.fair=/Fair-play/.test(document.querySelector('#main').textContent);
+   S.statsSeg='top'; h.render(); o.partial=/Saisie partielle/.test(document.querySelector('#main').textContent);
+   S.view='players'; S.pFilter='all'; h.render(); o.pnote=document.querySelectorAll('#plist .pnote').length; o.ptsCol=/\d+\s*pts\s*$/m.test([...document.querySelectorAll('#plist .big')].map(x=>x.textContent).join('\n'));
+   S.view='home'; h.render(); o.streak=h.streakOf?h.streakOf(me):-1; o.hStreak=!!document.querySelector('#hStreak'); o.tileWord=!!document.querySelector('#mySeason .tile.acc .nlw'); o.chips=document.querySelectorAll('#myLast .mchip').length;
+   S.sheet={type:'detail',pid:me}; h.render(); const sh=document.querySelector('.sheet'); o.curve=!!sh.querySelector('#noteCurve'); o.brk=sh.querySelectorAll('#noteBreak .nbrow').length; o.duo=!!sh.querySelector('[data-fold="duo"]');
+   S.sheet=null; const sid=Object.values(S.sessions).filter(s=>s.status==='closed').sort((a,b)=>a.date<b.date?1:-1)[0].id; const c=await h.myCardImage(me,sid); o.card=c?[c.width,c.height]:null;
+   S.unlocked=true; S.view='treasury'; h.render(); o.verdict=(document.querySelector('#cashVerdict')||{}).textContent||'';
+   return o; });
+ E(r.lv.join('|')==='Énorme|Énorme|Très bon|Très bon|Solide|Solide|Correct|Correct|En rodage|En rodage','niveaux : '+r.lv.join('|'));
+ E(r.sum&&r.legend&&r.perDim,'ladder : résumé, légende, par dimanche '+JSON.stringify([r.sum,r.legend,r.perDim]));
+ E(r.bar===0&&r.dots>0&&r.words===0,'ladder : pastille sans mot, plus de barre '+JSON.stringify([r.bar,r.dots,r.words]));
+ E(r.tech&&!r.fair,'tuile Techniques au lieu de Fair-play');
+ E(!r.partial,'les joueurs ne voient pas « Saisie partielle »');
+ E(r.pnote>0&&!r.ptsCol,'liste des joueurs : la note au lieu des points '+JSON.stringify([r.pnote,r.ptsCol]));
+ E(r.streak>=2&&r.hStreak,'série sur l\'accueil '+JSON.stringify([r.streak,r.hStreak]));
+ E(r.tileWord,'mot de niveau dans la tuile Note de Ma saison');
+ E(r.chips===0,'pas de puces M1 côté joueur');
+ E(r.curve&&r.brk===5&&r.duo,'fiche : courbe, 5 parts, duos '+JSON.stringify([r.curve,r.brk,r.duo]));
+ E(r.card&&r.card[0]===1080&&r.card[1]>900,'carte à partager '+JSON.stringify(r.card));
+ E(/fin du pack|il manque/i.test(r.verdict),'verdict de caisse : '+JSON.stringify(r.verdict));
+ console.log('errors',errs); await b.close(); process.exit(errs.length?1:0); })();

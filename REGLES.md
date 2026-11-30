@@ -418,3 +418,19 @@ Le message WhatsApp accompagne les deux images sans les répéter : la caisse et
 - Les tuiles mises en avant (la note, « En caisse », la séance) passent en teinte légère : fond orangé discret, chiffre en orange. L'orange plein reste pour l'action principale et le n°1.
 - Thème sombre un peu moins bleuté : fond #0F1114, cartes #171A1E.
 - Les images à partager (Débrief, ladder, bilan) ne changent pas.
+
+## Lisibilité des chiffres et envie de revenir (30/11/2026)
+
+**Le calcul de la note ne change pas.** Seul l'affichage change, pour que les notes d'octobre et de novembre restent comparables.
+
+- **Par dimanche d'abord.** Les moyennes s'affichent par dimanche joué (la durée d'un match change avec la formule du jour), avec toujours le nombre de dimanches à côté. Le total passe au second plan.
+- **Niveau de la note.** 8,5 et plus : Énorme · 7,0 à 8,4 : Très bon · 5,5 à 6,9 : Solide · 4,0 à 5,4 : Correct · moins de 4 : En rodage. Le mot n'apparaît que sur les cartes du joueur lui-même (Ma saison, Mon dernier dimanche, sa carte à partager). Dans les classements publics et la liste des joueurs, seule une pastille de couleur douce, jamais rouge.
+- **Ladder.** Chaque ligne : points et passes par dimanche, puis dimanches joués et % de victoires. En haut, une ligne de résumé (matchs, points, joueurs, techniques) et la légende des flèches (places gagnées ou perdues depuis le dimanche précédent). Hors classement, chaque joueur voit ce qui lui manque pour entrer.
+- **« Fair-play » devient « Techniques »** dans les tuiles : la tuile compte des fautes techniques, le mot disait l'inverse.
+- **Vocabulaire joueur.** Les puces M1, M2… et la mention « Saisie partielle » restent côté bureau. Les joueurs lisent « Stats détaillées sur 2 matchs sur 4 » et une ligne discrète dans les stats avancées.
+- **Liste des joueurs.** À droite, la note de saison et le rang au ladder (ou « non classé ») au lieu des points cumulés.
+- **Trésorerie.** Une phrase-verdict en tête de « La caisse » : on tient jusqu'à la fin du pack, avec la marge, ou ce qui manque.
+- **Accueil.** Le détail des tirs du dernier dimanche est rangé dans « Le détail ». « Mon meilleur dimanche » s'affiche sous l'objectif.
+- **Fiche joueur.** « Sa note, dimanche par dimanche » (courbe avec la moyenne des joueurs notés ce jour-là ; il faut 3 matchs joués pour être noté), « D'où vient sa note » (5 parts sur 10 avec leur poids, le trait = moyenne des classés, un point fort et une marge de progrès), « Ses duos » (duo gagnant et partenaire le plus fréquent, à partir de 8 matchs ensemble). Le volet « Points et tirs » est ouvert à la première visite.
+- **Série.** « 🔥 N dimanches d'affilée » sur l'accueil et dans la fiche, dès 2 ; paliers 3, 5, 10, 15, 20. Une absence remet la série à zéro sans message.
+- **Ma carte à partager.** Dans « Mon dernier dimanche » : une image 1080 px de large avec la note du jour et son mot, le rang du jour, victoires, points, passes, et jusqu'à trois moments (record battu, équipe du jour, série).
