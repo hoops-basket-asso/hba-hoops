@@ -6,7 +6,9 @@ const { chromium } = require('playwright'); const fs=require('fs');
   await p.goto('http://127.0.0.1:8099/index.html'); await p.waitForTimeout(800); await p.click('[data-act="show-login"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(150); await p.fill('#fbEmail','claude.test@example.org'); await p.fill('#fbPass','x'); await p.click('[data-act="fb-login"]'); await p.waitForTimeout(500);
   await p.setInputFiles('#impFile','tests/fixture-export.json'); await p.fill('#bureauEmails','claude.test@example.org'); await p.click('[data-act="fb-import"]'); await p.waitForTimeout(1500);
   // un joueur a un émoji dans son surnom
-  const r=await p.evaluate(()=>{ const h=window.__hs, S=h.S; const id=Object.keys(S.players)[0]; S.players[id].nick='La piqûre 🎯'; S.me=id; S.unlocked=false; S.view='home'; h.render(); const nick=(document.querySelector('.hnick')||{}).textContent||''; return {nick}; });
+  const r=await p.evaluate(()=>{ const h=window.__hs, S=h.S; const id=Object.keys(S.players)[0]; S.players[id].nick='La piqûre 🎯'; S.me=id; S.unlocked=false; S.view='home'; h.render(); return {}; });
+  await p.waitForTimeout(450); await p.click('.hchip[data-act="player-detail"]'); await p.waitForTimeout(600);
+  r.nick=await p.evaluate(()=>[...document.querySelectorAll('h2 .pill')].map(x=>x.textContent).join('|'));
   E(r.nick.includes('🎯'),'le surnom du joueur garde son émoji : '+JSON.stringify(r.nick));
   // les trophées de l'appli passent en icônes
   const t=await p.evaluate(()=>{ const h=window.__hs; h.S.view='stats'; h.S.period='season'; h.S.statsSeg='top'; h.render(); const m=document.querySelector('#main'); return {svg:m.querySelectorAll('.ei svg').length,crown:/👑/.test(m.textContent),txt:m.textContent.includes('⁠')}; });
