@@ -411,3 +411,10 @@ Le message WhatsApp accompagne les deux images sans les répéter : la caisse et
 - **Texte** : plus de tailles à demi-pixel (10,5 / 11,5 / 12,5 / 13,5 px arrondis).
 - **Arrondis** : trois familles. Petits éléments 8 px, cartes 12 à 14 px, grands blocs 18 px ; pilules et boutons ronds inchangés ; les barres gardent leurs petits arrondis.
 - Contrôle : captures avant / après de 14 écrans en téléphone sombre, téléphone clair et PC, comparées une à une. Test : `tests/icones.js`.
+
+## Charte mate (30/11/2026)
+
+- Plus de dégradés brillants ni de halos : boutons, cartes du n°1 et du MVP, podium et puces actives sont en aplat, dans un orange un peu plus profond (`--accent-fill`, #C75720) qui garde un texte blanc lisible (contraste 4,4).
+- Les tuiles mises en avant (la note, « En caisse », la séance) passent en teinte légère : fond orangé discret, chiffre en orange. L'orange plein reste pour l'action principale et le n°1.
+- Thème sombre un peu moins bleuté : fond #0F1114, cartes #171A1E.
+- Les images à partager (Débrief, ladder, bilan) ne changent pas.
