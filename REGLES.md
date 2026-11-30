@@ -397,10 +397,12 @@ Le message WhatsApp accompagne les deux images sans les répéter : la caisse et
 
 ## La photo de la salle (30/11/2026)
 
-- Une photo du Hoops Factory d'Aubervilliers (la charpente et le panier, recadrée pour ôter les logos de la salle et les personnes) sert de décor à deux endroits seulement : le bandeau du « Bonjour » sur l'accueil du joueur, et l'en-tête des images du Débrief et du ladder.
+- Une photo du Hoops Factory d'Aubervilliers (la charpente et le panier, recadrée pour ôter les logos de la salle et les personnes) sert de décor : le bandeau du « Bonjour » sur l'accueil du joueur, et l'en-tête des images du Débrief et du ladder.
 - Deux versions, dans `img/` : `terrain-sombre.webp` (couleurs naturelles assombries, thème sombre et images partagées) et `terrain-clair.webp` (crème et orange, thème clair). Moins de 50 Ko chacune, gardées hors ligne par le service worker.
 - Si la photo ne se charge pas, l'accueil et les images s'affichent comme avant, sans elle.
-- Pas de photo sur la table de marque, les stats, la trésorerie ni le point du président.
+- En-tête de page (ajouté le 30/11/2026 au soir) : Stats (« Les stats »), Joueurs (« L'effectif ») et Bureau (« Le bureau », sur Discipline, Trésorerie et Réglages) ont un petit en-tête photo avec le nom de la page. Même fichier que l'accueil, cadré différemment selon la page : aucun poids en plus. Sur PC, il prend toute la largeur.
+- Sur Joueurs, le titre « Joueurs 51 » disparaît pour ne pas doublonner l'en-tête ; le nombre reste à côté du bouton « + Ajouter » et dans les filtres.
+- Toujours pas de photo sur la table de marque, le direct, le Débrief (ses images en ont déjà une), les fenêtres et le mode démo.
 
 ## Charte graphique : harmonisation du 30/11/2026
 
