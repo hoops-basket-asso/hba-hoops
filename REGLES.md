@@ -401,3 +401,11 @@ Le message WhatsApp accompagne les deux images sans les répéter : la caisse et
 - Deux versions, dans `img/` : `terrain-sombre.webp` (couleurs naturelles assombries, thème sombre et images partagées) et `terrain-clair.webp` (crème et orange, thème clair). Moins de 50 Ko chacune, gardées hors ligne par le service worker.
 - Si la photo ne se charge pas, l'accueil et les images s'affichent comme avant, sans elle.
 - Pas de photo sur la table de marque, les stats, la trésorerie ni le point du président.
+
+## Charte graphique : harmonisation du 30/11/2026
+
+- **Icônes au trait.** Les émojis de l'interface (trophées, alertes, amendes, boutons…) s'affichent en icônes au trait, du même style que la barre du bas, avec une couleur de sens : or (MVP, trophées), orange (jeu), vert (validé), ambre (attention), rouge (problème). La conversion se fait à l'affichage (`iconify`) : les images partagées et les messages WhatsApp gardent leurs émojis.
+- Les émojis écrits par les joueurs (surnoms, notes) ne sont jamais convertis : `esc()` les marque d'un caractère invisible, retiré des champs de saisie pour ne rien enregistrer en plus.
+- **Texte** : plus de tailles à demi-pixel (10,5 / 11,5 / 12,5 / 13,5 px arrondis).
+- **Arrondis** : trois familles. Petits éléments 8 px, cartes 12 à 14 px, grands blocs 18 px ; pilules et boutons ronds inchangés ; les barres gardent leurs petits arrondis.
+- Contrôle : captures avant / après de 14 écrans en téléphone sombre, téléphone clair et PC, comparées une à une. Test : `tests/icones.js`.
