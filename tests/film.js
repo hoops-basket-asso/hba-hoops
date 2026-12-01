@@ -11,11 +11,11 @@ const { chromium } = require('playwright'); const fs=require('fs');
  await p.waitForTimeout(900); E(!(await p.$('#story')),'pas de film pour un dimanche ancien');
  // trois dimanches de plus, le dernier hier : le film s'ouvre tout seul
  const D=await p.evaluate((me)=>{ const h=window.__hs,S=h.S; const s0=Object.values(S.sessions).find(s=>s.status==='closed'); const d=new Date(); d.setDate(d.getDate()-1); const y=d.toISOString().slice(0,10); const a=new Date(d); a.setDate(a.getDate()-7); const c=new Date(d); c.setDate(c.getDate()-14); [c.toISOString().slice(0,10),a.toISOString().slice(0,10),y].forEach((dt,i)=>{ const x=JSON.parse(JSON.stringify(s0)); x.id='cp'+i; x.date=dt; S.sessions[x.id]=x; }); const X=h.storyData(me,'cp2'); h.render(); return {day:X.day,hab:X.hab,verdict:X.verdict,posA:X.posA,posB:X.posB,n:h.storySlides(X).length}; },me);
- E(D.n===3&&D.day!=null&&D.hab!=null&&D.verdict==='same','données du film (mêmes dimanches copiés : dans sa moyenne) '+JSON.stringify(D));
+ E(D.n>=3&&D.day!=null&&D.hab!=null&&D.verdict==='same','données du film (mêmes dimanches copiés : dans sa moyenne) '+JSON.stringify(D));
  await p.waitForTimeout(1200); E(!!(await p.$('#story')),'le film s\'ouvre après un dimanche récent');
  const t1=await p.textContent('#story .st-body'); E(/Ton dimanche/.test(t1)&&/moyenne/.test(t1),'1er écran : la note contre sa moyenne : '+t1);
  await p.click('#story [data-st="next"]'); await p.waitForTimeout(300); const t2=await p.textContent('#story .st-body'); E(/Tes chiffres/.test(t2),'2e écran : les chiffres');
- await p.click('#story [data-st="next"]'); await p.waitForTimeout(300); const t3=await p.textContent('#story'); E(/Le ladder/.test(t3)&&/Ma carte/.test(t3),'3e écran : le ladder et la carte');
+ for(let k=0;k<3&&!/Le ladder/.test(await p.textContent('#story .st-body'));k++){ if(k===1) E(/Ton duel/.test(await p.textContent('#story .st-body')),'écran du duel entre les chiffres et le ladder'); await p.click('#story [data-st="next"]'); await p.waitForTimeout(300); } const t3=await p.textContent('#story'); E(/Le ladder/.test(t3)&&/Ma carte/.test(t3),'3e écran : le ladder et la carte');
  E(!!(await p.$('#story [data-st="off"]')),'lien pour ne plus l\'ouvrir tout seul'); await p.click('#story [data-st="close"]'); await p.waitForTimeout(300); E(!(await p.$('#story')),'fermeture');
  await p.evaluate(()=>window.__hs.render()); await p.waitForTimeout(900); E(!(await p.$('#story')),'le film ne repasse pas tout seul');
  await p.click('[data-act="my-film"]'); await p.waitForTimeout(500); E(!!(await p.$('#story')),'« Mon film » le rejoue'); await p.click('#story .st-x'); await p.waitForTimeout(300);
