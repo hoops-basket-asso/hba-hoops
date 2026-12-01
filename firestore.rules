@@ -59,7 +59,7 @@ service cloud.firestore {
     // Fréquentation : chaque visiteur (connexion anonyme) incrémente le compteur du jour ; lecture bureau.
     match /visits/{day} {
       allow read: if isBureau();
-      allow create, update: if signedIn() && request.resource.data.keys().hasOnly(['count', 'devices', 'named']);
+      allow create, update: if signedIn() && request.resource.data.keys().hasOnly(['count', 'devices', 'named', 'cards', 'recaps', 'fiches', 'links']);
       allow delete: if isBureau();
     }
     // Audience du direct : chaque appareil qui ouvre le direct note sa présence (une fiche par appareil et par jour, sans nom, sans compte).
