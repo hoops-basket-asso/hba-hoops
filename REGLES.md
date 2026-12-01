@@ -453,3 +453,14 @@ Le message WhatsApp accompagne les deux images sans les répéter : la caisse et
 - **Trophées de la saison en trois volets** : Trophées (awards et joueurs du mois), Leaders (cumuls, zones de tir, lancers francs, stats avancées), Duos. Un volet à la fois : la page passe d'environ 4 écrans à 2 sur téléphone.
 - **Préparation de séance** : les habitués (présents à au moins 2 des 4 derniers dimanches) sont listés en premier, puis « Les autres ». Une légende explique les signes : ★ membre, 🎓 étudiant, 🍺 amende à régler, 🚫 suspendu.
 - **Guide de la table de marque** : une fiche en 4 étapes (avant, pendant, une erreur, après), ouverte depuis « 📖 Guide » en préparation et depuis « ⋯ » pendant un match, avec le lien vers la table d'entraînement.
+
+## Le film du dimanche, la bienvenue, les animations (01/12/2026, soir)
+
+- **Ladder par match.** Les lignes du ladder et la liste des joueurs comparent les joueurs par match (« 2,8 pts · 0,5 passe par match », puis « 39 matchs sur 7 dimanches · 59 % de victoires ») : par dimanche, celui dont l'équipe gagne et reste sur le terrain joue plus. Les cartes personnelles (Ma saison, Mon mois) restent par dimanche. Le trophée du meilleur marqueur reste par match, avec le total.
+- **Le film « ton dimanche ».** À la première ouverture de l'accueil dans les 6 jours qui suivent un dimanche joué, trois écrans plein écran, une seule fois par dimanche et par appareil. On avance d'un tap, on revient en tapant à gauche, on ferme avec ✕. Bouton « ▶ Mon film » pour le revoir.
+  1. La note du jour et son niveau, comparée à SA moyenne des dimanches précédents (il en faut au moins deux) : au-dessus (+1 ou plus), en dessous (−1 ou plus), ou dans sa moyenne. Le titre reste neutre quand c'est en dessous.
+  2. Victoires, points, passes ; les points comparés à sa moyenne par dimanche ; un record battu ; la série.
+  3. La place au ladder avant et après. Si elle monte, la part de la note qui a le plus progressé (attaque, poids dans l'équipe, régularité, victoires, défense : rien d'autre n'est cité). Si elle baisse alors que la note n'a pas baissé, le film le dit : d'autres ont fait un gros dimanche. Puis l'objectif suivant et la carte à partager.
+- **La bienvenue.** Quand un joueur choisit son nom pour la première fois sur un appareil : trois écrans (bienvenue, la note, la fiche et la carte). Le film du dimanche ne s'enchaîne pas derrière.
+- **Animations.** Entrées en fondu, chiffres qui montent, confettis sur un gros dimanche, un record ou une place gagnée, flamme de la série qui pulse. Tout en CSS, sans bibliothèque ni image en plus. Rien ne bouge si le téléphone est réglé sur « réduire les animations ».
+- **Compteur.** Une colonne « Films » s'ajoute à la fréquentation (champ `films` sur `visits`, à publier avec les règles).
