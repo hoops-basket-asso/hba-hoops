@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-01 18:03';</script>
+window.HS_VERSION = '2026-12-01 18:37';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -1413,7 +1413,7 @@ async function myCardImage(pid,sid){ await (document.fonts&&document.fonts.ready
   const nL=Math.min(3,lines.length); const W=1080,H=940+nL*96+(nL?60:0)+70; const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); const K=imgKit(x,W); const {F,fit,rr}=K; const C=IMG;
   K.bg(H,330,await terrainImg()); const PH=await loadPhotos([pid]);
   // en-tête : nom, date, photo
-  F(700,24); x.fillStyle=C.OR; K.spaced('HOOPS BASKET ASSOCIATION',64,70,3); F(800,104,true); x.fillStyle=C.TXT; x.fillText(fit(pshort(pid),W-128-230),58,184);
+  F(700,24); x.fillStyle=C.OR; K.spaced('HOOPS BASKET ASSOCIATION',64,70,3); F(800,104,true); x.fillStyle=C.TXT; x.fillText(fit(pfirst(pid),W-128-230),58,184);
   F(500,28); x.fillStyle=C.MUT; x.fillText(fit(fmtDate(s.date)+(tnm?' · équipe '+tnm:''),W-128-230),64,232);
   const cx=W-64-100, cy=150, R=100; x.save(); x.beginPath(); x.arc(cx,cy,R,0,7); x.clip(); if(PH[pid]) x.drawImage(PH[pid],cx-R,cy-R,2*R,2*R); else { x.fillStyle='#232A36'; x.fillRect(cx-R,cy-R,2*R,2*R); x.textAlign='center'; F(800,R*0.86,true); x.fillStyle=C.TXT; x.fillText(pinit(pid),cx,cy+R*0.31); x.textAlign='left'; } x.restore(); x.strokeStyle=C.OR; x.lineWidth=5; x.beginPath(); x.arc(cx,cy,R,0,7); x.stroke();
   // la note du jour
@@ -1447,7 +1447,7 @@ function monthRecap(pid,ym){ const sess=Object.values(S.sessions).filter(s=>s.st
 async function myMonthImage(pid,ym){ await (document.fonts&&document.fonts.ready||Promise.resolve()); const R=monthRecap(pid,ym); if(!R) return null;
   const nL=(R.best?1:0)+(R.streak>=2?1:0); const W=1080,H=300+2*274+10+nL*96+(nL?50:0)+80; const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); const K=imgKit(x,W); const {F,fit,rr}=K; const C=IMG;
   K.bg(H,330,await terrainImg()); const PH=await loadPhotos([pid]); const mo=MOIS[+ym.slice(5,7)-1], yr=ym.slice(0,4);
-  F(700,24); x.fillStyle=C.OR; K.spaced('HOOPS BASKET ASSOCIATION',64,70,3); F(800,96,true); x.fillStyle=C.TXT; x.fillText(fit(pshort(pid),W-128-230),58,178); F(600,34); x.fillStyle=C.TXT; x.fillText('Mon mois de '+mo+' '+yr,64,230);
+  F(700,24); x.fillStyle=C.OR; K.spaced('HOOPS BASKET ASSOCIATION',64,70,3); F(800,96,true); x.fillStyle=C.TXT; x.fillText(fit(pfirst(pid),W-128-230),58,178); F(600,34); x.fillStyle=C.TXT; x.fillText('Mon mois de '+mo+' '+yr,64,230);
   const cx=W-64-100, cy=150, Rr=100; x.save(); x.beginPath(); x.arc(cx,cy,Rr,0,7); x.clip(); if(PH[pid]) x.drawImage(PH[pid],cx-Rr,cy-Rr,2*Rr,2*Rr); else { x.fillStyle='#232A36'; x.fillRect(cx-Rr,cy-Rr,2*Rr,2*Rr); x.textAlign='center'; F(800,Rr*0.86,true); x.fillStyle=C.TXT; x.fillText(pinit(pid),cx,cy+Rr*0.31); x.textAlign='left'; } x.restore(); x.strokeStyle=C.OR; x.lineWidth=5; x.beginPath(); x.arc(cx,cy,Rr,0,7); x.stroke();
   const tw=(W-128-24)/2, th=250; const tile=(i,k,v,sub,col)=>{ const X=64+(i%2)*(tw+24), Y=300+Math.floor(i/2)*(th+24); K.card(X,Y,tw,th,24); F(700,22); x.fillStyle=C.MUT; K.spaced(k,X+34,Y+56,2); F(800,120,true); x.fillStyle=col||C.TXT; x.fillText(v,X+30,Y+176); F(500,26); x.fillStyle=C.MUT; x.fillText(fit(sub,tw-64),X+34,Y+220); };
   const lv=R.mnote!=null?noteLv(R.mnote):null;
