@@ -17,6 +17,8 @@ const { chromium } = require('playwright'); const fs=require('fs');
  E(r.quick===0&&!r.saisie,'spectateur : pas de boutons ni de vocabulaire de saisie');
  E(r.best>=1,'meilleur marqueur signalé');
  E(r.tot<0||r.sum<=r.tot,'les points des joueurs ne dépassent pas le score : '+r.sum+' / '+r.tot);
+ // sur grand écran, le spectateur n'a pas la grille à trois colonnes du marqueur (elle écrasait le score et les noms)
+ await p.setViewportSize({width:1366,height:800}); await p.evaluate(()=>window.__hs.render()); await p.waitForTimeout(400); const big=await p.evaluate(()=>({lvw:!!document.querySelector('.lv.lvw'),board:Math.round(document.querySelector('.board').getBoundingClientRect().width),nm:[...document.querySelectorAll('#spTeams .nm')].every(x=>x.scrollWidth<=x.clientWidth+1)})); E(!big.lvw&&big.board>=600&&big.nm,'direct spectateur sur PC : pleine largeur, noms entiers '+JSON.stringify(big));
  await ctx.close();
  // trophées en volets, habitués, avec des données
  const fake=fs.readFileSync('tests/fake-firebase.js','utf8'); const c2=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
