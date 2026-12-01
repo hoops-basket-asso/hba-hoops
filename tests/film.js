@@ -16,7 +16,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
  const t1=await p.textContent('#story .st-body'); E(/Ton dimanche/.test(t1)&&/moyenne/.test(t1),'1er écran : la note contre sa moyenne : '+t1);
  await p.click('#story [data-st="next"]'); await p.waitForTimeout(300); const t2=await p.textContent('#story .st-body'); E(/Tes chiffres/.test(t2),'2e écran : les chiffres');
  await p.click('#story [data-st="next"]'); await p.waitForTimeout(300); const t3=await p.textContent('#story'); E(/Le ladder/.test(t3)&&/Ma carte/.test(t3),'3e écran : le ladder et la carte');
- await p.click('#story [data-st="close"]'); await p.waitForTimeout(300); E(!(await p.$('#story')),'fermeture');
+ E(!!(await p.$('#story [data-st="off"]')),'lien pour ne plus l\'ouvrir tout seul'); await p.click('#story [data-st="close"]'); await p.waitForTimeout(300); E(!(await p.$('#story')),'fermeture');
  await p.evaluate(()=>window.__hs.render()); await p.waitForTimeout(900); E(!(await p.$('#story')),'le film ne repasse pas tout seul');
  await p.click('[data-act="my-film"]'); await p.waitForTimeout(500); E(!!(await p.$('#story')),'« Mon film » le rejoue'); await p.click('#story .st-x'); await p.waitForTimeout(300);
  // bienvenue : au choix du nom, une seule fois
