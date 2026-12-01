@@ -7,7 +7,7 @@
   const notify=()=>{ store(data); subs.forEach(f=>{ try{ f(); }catch(e){} }); };
   window.addEventListener('storage',e=>{ if(e.key===KEY){ data=load(); subs.forEach(f=>f()); } });
   const getDoc=(path)=>{ const [c,id]=path.split('/'); return (data[c]||{})[id]; };
-  const setDoc=(path,d)=>{ const [c,id]=path.split('/'); (data[c]=data[c]||{})[id]=JSON.parse(JSON.stringify(d)); notify(); };
+  const setDoc=(path,d)=>{ const [c,id]=path.split('/'); (data[c]=data[c]||{})[id]=JSON.parse(JSON.stringify(d)); /* comme le vrai Firestore : une écriture dans une collection que personne n'écoute (compteurs) ne redessine rien */ if(c==='visits'||c==='liveViews'){ store(data); return; } notify(); };
   const delDoc=(path)=>{ const [c,id]=path.split('/'); if(data[c]) delete data[c][id]; notify(); };
   class Timestamp{ constructor(ms){ this.ms=ms; } toDate(){ return new Date(this.ms); } toJSON(){ return {__ts:this.ms}; } static fromDate(d){ return new Timestamp(d.getTime()); } }
   const revive=(o)=>{ if(o&&typeof o==='object'){ if('__ts' in o) return new Timestamp(o.__ts); for(const k in o) o[k]=revive(o[k]); } return o; };
