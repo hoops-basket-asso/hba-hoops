@@ -464,3 +464,19 @@ Le message WhatsApp accompagne les deux images sans les répéter : la caisse et
 - **La bienvenue.** Quand un joueur choisit son nom pour la première fois sur un appareil : trois écrans (bienvenue, la note, la fiche et la carte). Le film du dimanche ne s'enchaîne pas derrière.
 - **Animations.** Entrées en fondu, chiffres qui montent, confettis sur un gros dimanche, un record ou une place gagnée, flamme de la série qui pulse. Tout en CSS, sans bibliothèque ni image en plus. Rien ne bouge si le téléphone est réglé sur « réduire les animations ».
 - **Compteur.** Une colonne « Films » s'ajoute à la fréquentation (champ `films` sur `visits`, à publier avec les règles).
+
+## Fiches joueurs : commentaires, seuils et paliers (01/12/2026, soir)
+
+Règle générale : un commentaire n'apparaît que si les chiffres le justifient, et il cite ces chiffres.
+
+- **Tournures neutres.** Plus de « il » ni de « lui » : « Ses passes décisives vont… », « Quand Karen est sur le terrain… ».
+- **Présences.** « 9 cette saison, dont 7 avec stats » quand des séances sont exclues des stats.
+- **Points.** La tuile donne la moyenne par dimanche, la moyenne par match et le total.
+- **Joueur sans match.** « Pas encore de match joué cette saison », sans zéros ni paliers.
+- **Hors classement.** Un bandeau « Bientôt au ladder » avec ce qui manque (dimanches, matchs) et une barre de progression.
+- **Point fort / marge de progrès.** La part de la note qui s'écarte le plus de la moyenne des classés, et seulement si l'écart fait au moins 0,5 point. Sinon : « Proche de la moyenne des classés sur les cinq parts ».
+- **Points encaissés.** Affichés à partir de 60 minutes jouées, avec la moyenne des joueurs. La comparaison avec le banc demande en plus 40 minutes de banc ; elle donne l'écart (« soit 3,2 de plus ») ou dit « à peu près pareil » sous 1 point. Mention fixe : le chiffre dépend aussi des coéquipiers et de l'adversaire.
+- **Combos de passes.** Une phrase seulement si un partenaire a reçu (ou donné) au moins 3 passes, et soit 5 passes, soit un quart du total. Les ex æquo sont cités ensemble, avec la part (« 6 sur 14 »).
+- **Duos.** À partir de 10 matchs ensemble ; « Duo gagnant » seulement au-dessus de 50 % de victoires ; « peu de matchs, à confirmer » sous 15 ; un même partenaire n'est pas affiché deux fois.
+- **Adresse au tir.** Le pourcentage s'affiche à partir de 10 tirs notés ; en dessous, « 3 / 9 » sans pourcentage.
+- **Paliers de la saison.** Cinq cumuls, sur ce qui est compté à chaque match : dimanches (3, 5, 10, 15, 20, 30), points (25, 50, 100, 150, 200, 300), passes (10, 25, 50, 75, 100), victoires (10, 25, 50, 75, 100), paniers à 3 points (5, 10, 25, 50). Une médaille par famille, avec un anneau qui se remplit jusqu'au palier suivant, et le prochain palier le plus proche annoncé. Un palier atteint le dernier dimanche est signalé sur la fiche (médaille animée) et dans le film. Pas de palier sur l'adresse (tirs notés en partie) ni sur la défense (mesure d'équipe).
