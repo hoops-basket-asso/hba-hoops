@@ -604,3 +604,14 @@ Huit petites choses pour la gestion et la consultation. Aucune ne touche aux sta
 - Les autres bandeaux (joueur identifié, Débrief, images WhatsApp) gardent la photo du panier, `terrain-*.webp`, prise par nous.
 - Retouche : recadrage sur le mur au logo et la charpente (le premier plan avec les marques au sol est hors cadre), puis le même traitement que `terrain-*` (noir chaud en sombre, sépia orangé en clair).
 - La photo d'origine vient du Hoops Factory, pas de nous : accord à demander à la salle.
+
+## Mouvements légers (décembre 2026)
+
+Règles communes : on n'anime que `transform` et `opacity` (pas de recalcul de la page), 250 ms au plus pour la navigation, **rien à la table de marque**, et rien du tout si le téléphone demande « moins d'animations ». Aucune bibliothèque.
+
+- **Onglets** : le contenu glisse de 16 px dans le sens du déplacement (`#main.enter.fw` / `.bk`), 200 ms.
+- **Portrait vers la fiche** (`flyAvatar`) : une copie du portrait vole de la liste à la fiche en 260 ms. Seulement quand on ouvre la fiche depuis une liste, pas depuis une autre fiche.
+- **Classement qui bouge** (`ladGlide`) : sur le ladder de la saison, à la première ouverture après un nouveau dimanche, les 10 premiers (`LAD_GLIDE_MAX`) et la ligne « moi » glissent de leur ancienne place à la nouvelle (650 ms). Une fois par appareil et par séance (`hs-lad-seen`).
+- **Score du direct** (`scorePop`) : pour le spectateur seulement (`.lvspect`), le chiffre saute et un « +2 » s'envole ; saut plus marqué à +3.
+- **Photo de la salle** : zoom de 7 % en 18 s, une fois, sur une couche à part (`.gph i`).
+- **Fiche joueur** : barres et zones de tir se dessinent à l'ouverture (classe `an` posée une seule fois, pas rejouée aux rafraîchissements).
