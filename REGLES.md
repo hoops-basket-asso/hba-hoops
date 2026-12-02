@@ -549,3 +549,11 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 ## Le fait du jour, habillage (02/12/2026)
 - Chaque famille de fait a sa couleur (halo léger derrière le chiffre) et son dessin : anneau qui se remplit (palier, record, entrée au ladder, zone), points qui s'allument (série, victoires du jour), trois barreaux du ladder, courbe des notes (forme), deux portraits (duo, même profil), face-à-face (duel).
 - Fond : lignes de terrain très discrètes, plus de photo. Les animations respectent le réglage « réduire les animations » du téléphone.
+
+## L'accueil du visiteur sans nom choisi (02/12/2026)
+- Quand personne n'a choisi son nom sur l'appareil (première ouverture, ou personne qui ne joue pas ou plus avec nous), l'accueil devient une vitrine du groupe. Le bureau connecté et le marqueur ne la voient pas.
+- **Le bandeau** : « Le basket du dimanche », la saison en chiffres (dimanches, matchs, joueurs, points, avec les chiffres qui défilent à la première ouverture) et, dans un cadre orange qui pulse trois fois, **« Tu joues avec nous ? » avec le choix du nom**. L'ancien encart « Qui êtes-vous ? » plus bas disparaît pour ce visiteur.
+- **Personne n'ajoute son nom tout seul.** Sous la liste : « Ton nom n'est pas dans la liste ? Demande à un membre du bureau de t'ajouter. » C'est le bureau qui garde la main sur la liste des joueurs.
+- **Dimanche dernier** : le MVP du jour avec sa photo, le nombre de matchs et de joueurs, l'équipe du jour, le 5 du jour.
+- **Les meilleurs de la saison** : MVP, marqueur, passeur, tireur à 3 points, avec deux boutons vers le classement complet et le mur de la saison.
+- Dès qu'un nom est choisi, la vitrine laisse la place à l'accueil personnel. Pendant une séance en cours, c'est la carte de la séance qui passe devant.
