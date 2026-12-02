@@ -570,3 +570,10 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 ## Objectif de dimanche et paliers à décrocher : essayés puis retirés (02/12/2026)
 - Les deux ont été codés puis retirés le jour même, avant publication. Raison : ils alourdissaient l'accueil et la fiche sans apporter de valeur réelle, pour un groupe qui vient surtout consulter ses stats.
 - Les paliers restent comme avant : affichés dans la fiche et dans le film, sans geste à faire. À ne pas refaire sans une demande claire des joueurs.
+
+## Contrôle des règles de sécurité en conditions réelles (02/12/2026)
+- Les tests automatiques tournent sur une fausse base sans règles : ils ne prouvent rien sur ce que Firebase refuse vraiment. Le contrôle se fait donc dans l'appli, sur la vraie base : ajouter `?diag=1` à l'adresse.
+- **En visiteur (fenêtre privée)** : 15 essais. Firebase doit refuser de lire sanctions, trésorerie, paiements, bulletins de vote, liens marqueur ; refuser de créer ou modifier une séance, un joueur, les réglages, une sanction, la trésorerie ; refuser d'écrire ou de lire le bulletin d'un autre appareil, et un bulletin au mauvais format. Il doit laisser lire les joueurs et les réglages.
+- **Connecté au bureau** : 7 lectures, toutes doivent passer.
+- Les écritures de test visent des fiches « __diag ». Si l'une passe (donc un trou), elle est signalée en rouge et effacée aussitôt.
+- À relancer après chaque publication de règles Firebase.

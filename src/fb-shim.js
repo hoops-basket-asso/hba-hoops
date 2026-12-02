@@ -50,6 +50,30 @@
   /* Vote du fair-play : un bulletin par appareil (votes/{identifiant anonyme}), relisible par le bureau seulement. */
   FB.vote = async (voter,season,choices)=>{ await FB.ready; if(!auth.currentUser) await auth.signInAnonymously(); await fs.doc('votes/'+auth.currentUser.uid).set({voter:String(voter).slice(0,50),season:String(season).slice(0,18),choices,at:Date.now()}); };
   FB.votes = async ()=>{ const q=await fs.collection('votes').get(); return q.docs.map(d=>d.data()); };
+  /* Contrôle des règles en vrai (?diag=1) : on tente ce qu'un visiteur ne doit pas pouvoir faire et on regarde si Firebase refuse.
+     Les écritures de test visent des fiches « __diag » ; si l'une passe (donc un trou), elle est effacée aussitôt quand c'est possible.
+     Connecté au bureau : on vérifie à l'inverse que les lectures réservées passent. Aucune donnée réelle n'est modifiée. */
+  FB.diag = async ()=>{ await FB.ready; if(!auth.currentUser) await auth.signInAnonymously(); const bureau=FB.role==='bureau'; const uid=auth.currentUser.uid; const out=[];
+    const run=async(label,expect,fn,undo)=>{ let got='ok', err=''; try{ await fn(); }catch(e){ got=(e&&e.code==='permission-denied')||/permission|insufficient/i.test(String(e&&e.message))?'refus':'erreur'; err=String(e&&(e.code||e.message)||''); } if(got==='ok'&&expect==='refus'&&undo){ try{ await undo(); }catch(e){} } out.push({label,expect,got,pass:got===expect,err}); };
+    const rd=bureau?'ok':'refus';
+    await run('Lire les sanctions',rd,()=>fs.collection('sanctions').get());
+    await run('Lire la trésorerie',rd,()=>fs.collection('treasury').get());
+    await run('Lire les paiements',rd,()=>fs.collection('payments').get());
+    await run('Lire tous les bulletins de vote',rd,()=>fs.collection('votes').get());
+    await run('Lister les liens marqueur',rd,()=>fs.collection('scorerTokens').get());
+    await run('Lire les joueurs (public)','ok',()=>fs.collection('players').get());
+    await run('Lire les réglages (public)','ok',()=>fs.doc('config/main').get());
+    if(!bureau){
+      await run('Créer ou modifier une séance','refus',()=>fs.doc('sessions/__diag').set({diag:true,status:'diag',date:'1999-01-01'}),()=>fs.doc('sessions/__diag').delete());
+      await run('Créer ou modifier un joueur','refus',()=>fs.doc('players/__diag').set({diag:true,name:'__diag',active:false}),()=>fs.doc('players/__diag').delete());
+      await run('Modifier les réglages','refus',()=>fs.doc('config/main').set({diag:true},{merge:true}),()=>fs.doc('config/main').set({diag:firebase.firestore.FieldValue.delete()},{merge:true}));
+      await run('Écrire une sanction','refus',()=>fs.doc('sanctions/__diag').set({diag:true}),()=>fs.doc('sanctions/__diag').delete());
+      await run('Écrire dans la trésorerie','refus',()=>fs.doc('treasury/__diag').set({diag:true}),()=>fs.doc('treasury/__diag').delete());
+      await run('Écrire le bulletin d\'un autre appareil','refus',()=>fs.doc('votes/__diag_autre').set({voter:'diag',season:'diag',choices:{},at:Date.now()}),()=>fs.doc('votes/__diag_autre').delete());
+      await run('Lire le bulletin d\'un autre appareil','refus',()=>fs.doc('votes/__diag_autre').get());
+      await run('Bulletin au mauvais format (champ en trop)','refus',()=>fs.doc('votes/'+uid).set({voter:'diag',season:'diag',choices:{},at:Date.now(),triche:1}),()=>fs.doc('votes/'+uid).delete());
+    }
+    return {who:bureau?'bureau':'visiteur',rows:out}; };
   FB.countVisit = async ()=>{ try{ if(sessionStorage.getItem('hs-visit')) return; let did=localStorage.getItem('hs-did'); if(!did){ did=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(16).padStart(2,'0')).join(''); localStorage.setItem('hs-did',did); } await FB.ready; if(!auth.currentUser) await auth.signInAnonymously(); const day=new Date().toISOString().slice(0,10); await fs.doc('visits/'+day).set({count:firebase.firestore.FieldValue.increment(1),devices:firebase.firestore.FieldValue.arrayUnion(did)},{merge:true}); sessionStorage.setItem('hs-visit','1'); /* appareils où un joueur s'est identifié (« Je suis… ») : écriture à part, sans effet si les règles ne l'autorisent pas encore */ try{ if(localStorage.getItem('hs-me')) await fs.doc('visits/'+day).set({named:firebase.firestore.FieldValue.arrayUnion(did)},{merge:true}); }catch(e2){} }catch(e){} };
   /* Audience du direct : une fiche par appareil et par jour {day,first,last,live}. On regroupe par jour. */
   FB.liveViews = async (days=8)=>{ const q=await fs.collection('liveViews').get(); const by={}; q.docs.forEach(d=>{ const x=d.data(); if(!x||!x.day) return; (by[x.day]=by[x.day]||[]).push({first:+x.first||0,last:+x.last||0,live:+x.live||0}); }); return Object.keys(by).sort().reverse().slice(0,days).map(day=>({day,rows:by[day]})); };
