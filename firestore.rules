@@ -86,6 +86,18 @@ service cloud.firestore {
         && request.resource.data.choices is map && request.resource.data.choices.size() <= 6;
       allow delete: if isBureau();
     }
+    // Photo proposée par un joueur : une fiche par appareil (identifiant anonyme), forme et taille imposées.
+    // Le joueur dépose ou remplace la sienne ; seul le bureau lit, valide (en copiant la photo sur la fiche du joueur) et efface.
+    match /photoProps/{uid} {
+      allow read, delete: if isBureau();
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['pid', 'photo', 'at'])
+        && request.resource.data.keys().hasAll(['pid', 'photo', 'at'])
+        && request.resource.data.pid is string && request.resource.data.pid.size() < 60
+        && request.resource.data.photo is string && request.resource.data.photo.size() < 80000
+        && request.resource.data.photo.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
+        && request.resource.data.at is number;
+    }
     // Données sensibles : bureau uniquement.
     match /sanctions/{id} { allow read, write: if isBureau(); }
     match /treasury/{id}  { allow read, write: if isBureau(); }

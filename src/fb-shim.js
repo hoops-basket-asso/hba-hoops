@@ -49,6 +49,10 @@
   FB.countUse = async (kind)=>{ try{ if(!['cards','recaps','fiches','links','films'].includes(kind)) return; await FB.ready; if(!auth.currentUser) await auth.signInAnonymously(); const day=new Date().toISOString().slice(0,10); await fs.doc('visits/'+day).set({[kind]:firebase.firestore.FieldValue.increment(1)},{merge:true}); }catch(e){} };
   /* Vote du fair-play : un bulletin par appareil (votes/{identifiant anonyme}), relisible par le bureau seulement. */
   FB.vote = async (voter,season,choices)=>{ await FB.ready; if(!auth.currentUser) await auth.signInAnonymously(); await fs.doc('votes/'+auth.currentUser.uid).set({voter:String(voter).slice(0,50),season:String(season).slice(0,18),choices,at:Date.now()}); };
+  /* Photo proposée par un joueur : une fiche par appareil (photoProps/{identifiant anonyme}). Le bureau la lit, la valide ou l'efface. */
+  FB.photoProp = async (pid,photo)=>{ await FB.ready; if(!auth.currentUser) await auth.signInAnonymously(); await fs.doc('photoProps/'+auth.currentUser.uid).set({pid:String(pid).slice(0,50),photo:String(photo),at:Date.now()}); };
+  FB.photoProps = async ()=>{ const q=await fs.collection('photoProps').get(); return q.docs.map(d=>({uid:d.id,...d.data()})); };
+  FB.photoPropDel = async (uid)=>{ await fs.doc('photoProps/'+uid).delete(); };
   FB.votes = async ()=>{ const q=await fs.collection('votes').get(); return q.docs.map(d=>d.data()); };
   /* Contrôle des règles en vrai (?diag=1) : on tente ce qu'un visiteur ne doit pas pouvoir faire et on regarde si Firebase refuse.
      Les écritures de test visent des fiches « __diag » ; si l'une passe (donc un trou), elle est effacée aussitôt quand c'est possible.
@@ -60,6 +64,7 @@
     await run('Lire la trésorerie',rd,()=>fs.collection('treasury').get());
     await run('Lire les paiements',rd,()=>fs.collection('payments').get());
     await run('Lire tous les bulletins de vote',rd,()=>fs.collection('votes').get());
+    await run('Lire les photos proposées par les joueurs',rd,()=>fs.collection('photoProps').get());
     await run('Lister les liens marqueur',rd,()=>fs.collection('scorerTokens').get());
     await run('Lire les joueurs (public)','ok',()=>fs.collection('players').get());
     await run('Lire les réglages (public)','ok',()=>fs.doc('config/main').get());
