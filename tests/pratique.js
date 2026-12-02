@@ -27,7 +27,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
  const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#nextCard [data-act="next-ics"]')]); E(/\.ics$/.test(dl.suggestedFilename()),'agenda : fichier .ics téléchargé');
  // ---- Nos règles : brouillon pour le bureau ----
  E(/brouillon/.test(await p.textContent('#rulesBtn')),'bureau : bouton « Nos règles (brouillon) »'); await p.waitForTimeout(500); await p.click('#rulesBtn'); await p.waitForTimeout(500); const rt=await p.textContent('#rulesSheet');
- E(/Brouillon/.test(rt)&&/mardi à 13h/.test(rt)&&/21 joueurs/.test(rt)&&/carafe \(45 €\)/.test(rt)&&/12 points/.test(rt)&&/collectiveannoncéeàla5e/.test(rt.replace(/\s/g,''))&&/Àla6e,2lancers/.test(rt.replace(/\s/g,'')),'règles : les points clés y sont'); E((await p.$$eval('#rulesSheet .rsec',e=>e.length))===6,'règles : 6 rubriques');
+ E(/Brouillon/.test(rt)&&/mardi à 13 h/.test(rt)&&/liste des 21/.test(rt)&&/une carafe ou 45 €/.test(rt)&&/12 points/.test(rt)&&/mort subite/.test(rt)&&/20 secondes/.test(rt)&&/Seul le capitaine/.test(rt)&&/collectiveannoncéeàla5e/.test(rt.replace(/\s/g,''))&&/Àla6e,2lancers/.test(rt.replace(/\s/g,'')),'règles : les points clés y sont'); E((await p.$$eval('#rulesSheet .rsec',e=>e.length))===6,'règles : 6 rubriques');
  await p.click('#rulesSheet [data-act="sheet-close"]'); await p.waitForTimeout(500);
  // ---- trace : qui a lancé, qui a clôturé ----
  const tr=await p.evaluate(()=>{ const S=window.__hs.S; return Object.values(S.sessions).length; }); E(tr>0,'séances chargées');
