@@ -523,4 +523,29 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 - **Après la clôture** : les joueurs voient « Les jeux sont faits », sans le classement des trophées. Le bureau le voit et dispose du bouton « Proclamer les lauréats », avec le choix du fair-play parmi les joueurs sans technique ni sanction.
 - **Proclamation** : le palmarès est figé (`config.awardsLock`). Une correction de saisie ne le change plus. « Rouvrir » existe pour le bureau en cas d'erreur.
 - **Cérémonie** : un film pour tous, à la première ouverture après la proclamation (une fois par appareil, pendant 45 jours) : une page par trophée, 3e, 2e, puis le lauréat avec sa photo. Les ex æquo sont cités ensemble. Elle se rejoue depuis l'accueil ou la carte des trophées.
-- Pas encore fait : le vote du fair-play dans l'appli (il demande de nouvelles règles Firebase) et le MVP de mi-saison.
+
+## Départage des trophées (02/12/2026)
+- L'égalité se juge sur le chiffre affiché : une décimale pour la note et les moyennes par match, le nombre entier pour les totaux.
+- En cas d'égalité, dans l'ordre : **1. le plus de matchs joués · 2. le meilleur pourcentage de victoires · 3. le moins de fautes techniques et antisportives.** Encore à égalité : co-lauréats.
+- Pourquoi cet ordre : être là et jouer d'abord, faire gagner son équipe ensuite, se tenir sur le terrain enfin. Ce sont trois chiffres déjà publics, sans vote ni appréciation.
+- Quand le départage a servi, il est écrit à côté du lauréat (« départage : matchs joués (30 contre 27 pour X) ») et repris dans la cérémonie.
+
+## Le point de mi-saison (02/12/2026)
+- **Date** : le dimanche du milieu de la course. Pour 2026-2027 : **21 février 2027**, 20e des 39 dimanches entre le 11 octobre et le 4 juillet. Réglable dans Réglages.
+- Dès que ce dimanche est clôturé, et pendant 21 jours, l'accueil de tous affiche « Mi-saison · la course au MVP » : le **top 3**, ou le **top 5** si le 5e est à 0,3 de note ou moins du 3e. Calcul sur les dimanches jusqu'à cette date, avec la même règle que le trophée de MVP.
+- **Un mot personnel** pour les joueurs du top : rang, écart avec le premier, dimanches restants avant la clôture. Le premier a son propre texte.
+- **Une annonce en plein écran**, une fois par appareil : podium qui monte marche par marche, puis la page personnelle pour ceux qui y sont. Elle passe avant le fait du jour, après le film du dimanche.
+- **Une image à partager** (1080 de large) : podium avec photos et notes, les poursuivants si top 5, et le premier de chaque autre course.
+- Pas de cadeau ni de trophée figé à mi-saison : c'est un point d'étape, le classement reste provisoire.
+
+## Le vote du fair-play (02/12/2026)
+- Ouvert pendant l'annonce de la course, des 21 jours avant la clôture jusqu'à la clôture incluse. Il se trouve dans la carte « La course aux trophées » de l'accueil.
+- Il faut avoir choisi son nom. Un bulletin par appareil, modifiable jusqu'à la clôture. On ne vote pas pour soi.
+- Candidats : joueurs présents à la moitié des dimanches au moins, sans faute technique ni antisportive.
+- Le résultat est secret : seul le bureau lit les bulletins. Pendant le vote il ne voit que le nombre de votants ; le détail apparaît après la clôture.
+- Dépouillement : un seul bulletin par votant (le plus récent). Un joueur sanctionné est écarté par le bureau. Le premier du vote est proposé dans « Proclamer les lauréats » ; en cas d'égalité, le bureau tranche.
+- Règles Firebase : la collection `votes` était déjà prévue dans les règles publiées. Rien à republier.
+
+## Le fait du jour, habillage (02/12/2026)
+- Chaque famille de fait a sa couleur (halo léger derrière le chiffre) et son dessin : anneau qui se remplit (palier, record, entrée au ladder, zone), points qui s'allument (série, victoires du jour), trois barreaux du ladder, courbe des notes (forme), deux portraits (duo, même profil), face-à-face (duel).
+- Fond : lignes de terrain très discrètes, plus de photo. Les animations respectent le réglage « réduire les animations » du téléphone.
