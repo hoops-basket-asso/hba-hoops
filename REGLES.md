@@ -621,3 +621,14 @@ Règles communes : on n'anime que `transform` et `opacity` (pas de recalcul de l
 Le règlement (art. 4) dit que le bureau décide dans les 7 jours. Chaque incident ouvert de la page Discipline affiche donc « À décider avant le … · il reste N jours », en orange à 2 jours, en rouge une fois le délai dépassé (`incDeadline`, `INC_DAYS=7`, compté depuis la date de la séance).
 
 La page Bureau avait déjà le reste : compteur de récidive (3 sanctions graves = radiation), signalement d'incident depuis la table, barème du règlement v3, inscription bloquée pour carafe ou participation impayée. Rien n'a été ajouté là-dessus.
+
+## La photo proposée par le joueur (décembre 2026)
+
+Seul le bureau met une photo en ligne. Le joueur, lui, peut en **proposer** une.
+
+- **Rappel** (`photoNudge`) : pour le joueur identifié sans photo, une carte en tête de l'accueil. Elle s'affiche **2 jours au plus** (`PH_NUDGE_MAX`), le second étant annoncé comme le dernier. « Plus tard » la masque pour la journée. Une carte, pas une fenêtre : le fait du jour et le film occupent déjà le plein écran. Quand elle est là, le rappel d'installation attend.
+- **Lien permanent** sur sa propre fiche : « Proposer ma photo ».
+- **Envoi** : accord demandé, photo réduite à 200 px (JPEG), déposée dans `photoProps/{identifiant anonyme de l'appareil}`. Une fiche par appareil : renvoyer remplace.
+- **Validation** : la photo attend dans « Outils du bureau ». « Valider » la copie sur la fiche du joueur et efface la proposition ; « Refuser » l'efface. Rien ne s'affiche avant.
+- **Pourquoi valider** : « Je suis… » est déclaratif. N'importe qui pourrait se dire quelqu'un d'autre et envoyer n'importe quelle image.
+- **Règle Firebase** `photoProps` : le visiteur écrit la sienne (3 champs, image de moins de 80 Ko), seul le bureau lit et efface. Tant qu'elle n'est pas publiée, l'envoi échoue avec un message clair et le joueur peut réessayer. Le contrôle `?diag=1` la vérifie (16 essais visiteur, 8 bureau).
