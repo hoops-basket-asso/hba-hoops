@@ -1,7 +1,7 @@
 // Le film : « ton dimanche » s'ouvre une seule fois après un dimanche récent, dit des choses mesurées (note contre sa moyenne, place avant/après), se ferme d'un geste ; la bienvenue s'ouvre quand un joueur choisit son nom pour la première fois.
 const { chromium } = require('playwright'); const fs=require('fs');
 (async()=>{ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const fake=fs.readFileSync('tests/fake-firebase.js','utf8'); const errs=[]; const E=(c,m)=>{ if(!c) errs.push(m); };
- const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}); await ctx.addInitScript(()=>{ try{ localStorage.setItem('hs-fact-off','1'); }catch(e){} }); /* le fait du jour en plein écran a son propre test (faitdujour.js) */
  await ctx.route(/gstatic\.com\/firebasejs\//, r=>r.fulfill({contentType:'application/javascript',body:'/* noop */'})); await ctx.route(/gstatic\.com\/firebasejs\/.*firebase-app-compat/, r=>r.fulfill({contentType:'application/javascript',body:fake}));
  const p=await ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror',e=>errs.push(e.message)); p.on('dialog',d=>d.accept());
  await p.goto('http://127.0.0.1:8099/index.html'); await p.waitForTimeout(1000); await p.click('[data-act="show-login"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(300); await p.fill('#fbEmail','claude.test@example.org'); await p.fill('#fbPass','x'); await p.click('[data-act="fb-login"]'); await p.waitForTimeout(500);
