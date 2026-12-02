@@ -14,7 +14,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
   // create target player
   await p.evaluate(()=>{ window.__hs.S.players['wk1']={id:'wk1',name:'Wilfried K.',member:false,active:true,createdAt:Date.now()}; });
   await p.evaluate(id=>{ window.__hs.S.sheet={type:'pedit',pid:id}; window.__hs.render(); },SRCID); await p.waitForTimeout(200);
-  const has=await p.$('#mergeInto'); if(!has) errs.push('no merge select'); else { await p.click('details summary'); await p.waitForTimeout(100); await p.selectOption('#mergeInto','wk1'); await p.click('[data-act="merge-player"]'); await p.waitForTimeout(800); }
+  const has=await p.$('#mergeInto'); if(!has) errs.push('no merge select'); else { await p.click('.sheet details summary'); await p.waitForTimeout(100); await p.selectOption('#mergeInto','wk1'); await p.click('[data-act="merge-player"]'); await p.waitForTimeout(800); }
   const after=await agg(); console.log('after Wilfried K.', after['Wilfried K.'], 'source still?', !!after[SRC]);
   if(!after['Wilfried K.']||after['Wilfried K.'].pts!==before[SRC].pts||after['Wilfried K.'].s!==before[SRC].s) errs.push('merge stats mismatch');
   const left=await p.evaluate(id=>!!window.__hs.S.players[id],SRCID); if(left) errs.push('source not deleted');
