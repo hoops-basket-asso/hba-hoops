@@ -557,3 +557,21 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 - **Dimanche dernier** : le MVP du jour avec sa photo, le nombre de matchs et de joueurs, l'équipe du jour, le 5 du jour.
 - **Les meilleurs de la saison** : MVP, marqueur, passeur, tireur à 3 points, avec deux boutons vers le classement complet et le mur de la saison.
 - Dès qu'un nom est choisi, la vitrine laisse la place à l'accueil personnel. Pendant une séance en cours, c'est la carte de la séance qui passe devant.
+
+## Meilleur tireur à 3 points : à la moyenne par match (02/12/2026)
+- Le trophée va au joueur qui marque **le plus de paniers à 3 points par match**, parmi les joueurs réguliers (même seuil que le meilleur marqueur et le meilleur passeur : la moitié des dimanches et le minimum de matchs). Avant : le total de la saison.
+- Affichage à deux décimales (« 0,50 panier à 3 pts par match (11 en 22 matchs) »), le total reste écrit à côté. L'égalité se juge sur ces deux décimales, puis le départage habituel.
+- Pourquoi : la NBA compte au total, mais tout le monde y joue à peu près le même nombre de matchs. Chez nous l'écart de présence va du simple au double, et la présence a déjà son trophée. Marqueur, passeur et tireur suivent maintenant la même logique.
+
+## Chiffres qui défilent (02/12/2026)
+- En plus des tuiles « Mon dernier dimanche » et « Ma saison » (déjà animées) : le bandeau d'accueil (victoires, points, passes), le haut d'une fiche joueur et la vitrine du visiteur. Une fois par ouverture de l'appli et par endroit.
+- Le texte de la page garde toujours la vraie valeur : c'est un calque qui compte. Pas de défilement dans le classement, les tableaux ni la table de marque. Respecte « réduire les animations ».
+
+## Mon objectif de dimanche (02/12/2026)
+- Sur l'accueil du joueur identifié. Il choisit un objectif parmi ceux que proposent ses chiffres : **sa moyenne par dimanche arrondie au-dessus** en points, en passes et en victoires, plus « battre mon record de points » quand c'est plus haut. Proposé à partir de 2 dimanches joués.
+- Le premier dimanche qu'il joue ensuite répond : « Objectif tenu » ou « manqué de N », sur l'accueil et dans une page du film. Un compteur discret : « Objectifs tenus : 2 sur 3 ».
+- Tout reste sur l'appareil du joueur. Le bureau ne voit pas les objectifs, et le joueur ne les retrouve pas sur un autre téléphone.
+
+## Paliers à décrocher (02/12/2026)
+- Un palier atteint attend que le joueur le touche (carte dorée sur l'accueil, ou médaille « à décrocher » dans sa propre fiche) : plein écran, anneau qui se ferme, confettis, puis il est rangé.
+- À la première ouverture, les paliers déjà atteints sont rangés d'office, sauf un, pour que chacun voie le geste une fois. Mémorisé sur l'appareil.
