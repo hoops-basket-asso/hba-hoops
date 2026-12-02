@@ -583,3 +583,17 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 - **La cause** : la table d'entraînement écrivait le journal de reprise après coupure (`hs-journal`) au même endroit que la vraie table. À l'ouverture suivante de l'appli en bureau, ce journal était rejoué dans la vraie base (« Actions hors ligne récupérées »). Le défaut existait avant le 02/12 ; il ne se voit que si l'entraînement et le compte bureau sont sur le même appareil.
 - **Les quatre corrections** : 1. la table d'entraînement n'écrit plus de journal de reprise ; 2. un journal d'entraînement resté sur un appareil est ignoré et effacé ; 3. l'appli refuse d'écrire une séance d'entraînement dans la vraie base ; 4. une séance d'entraînement déjà dans la base est masquée pour tout le monde et effacée dès qu'un membre du bureau ouvre l'appli.
 - La reprise après coupure d'une vraie séance n'est pas touchée. Test : `tests/fuite.js`.
+
+## Le lot « pratique » (décembre 2026)
+
+Huit petites choses pour la gestion et la consultation. Aucune ne touche aux stats.
+
+- **Trace des séances** : le lancement et la clôture sont notés dans `corrections` (`what`, `by`, `t`), comme les corrections. `by` = le prénom du membre du bureau connecté, ou « le marqueur (lien) ». La liste se lit dans Débrief → « Corriger les résultats ». But : savoir qui a lancé une séance (incident du 02/12).
+- **Outils du bureau** (accueil, bureau seulement, `bureauTools()`) :
+  - bouton « Table d'entraînement » (`?mode=test&demo=table&niveau=complet`, nouvel onglet) ;
+  - joueurs **sans photo** : seulement ceux vus cette saison (inutile de courir après un inconnu) ;
+  - **pas venus depuis 3 mois** (`SLEEP_DAYS=90`) : joueurs actifs sans match depuis 90 jours. La liste ne s'affiche que si l'appli a au moins 90 jours de séances. « Mettre en sommeil » = `active:false`, rien n'est effacé ;
+  - **réguliers hors adhérents** : les 15 non-adhérents les plus présents de la saison, avec « Copier la liste » (invitations du barbecue).
+- **Prochaine séance** : « Ajouter à mon agenda » (fichier .ics, heures lues dans le champ horaire, 10h30–12h30 par défaut) et « Itinéraire » (recherche du lieu sur la carte).
+- **Nos règles** (`rulesHtml()`) : synthèse en 6 rubriques. Les chiffres viennent des réglages (points, minutes, fautes d'équipe, carafe). Tant que le bureau n'a pas coché « Afficher Nos règles aux joueurs » (`config.rulesOn`), seul le bureau la voit, marquée « brouillon ». Le règlement intérieur complet fait foi.
+- **Rappel d'installation** (`a2hsCard()`) : une carte, pour le joueur identifié qui ouvre l'appli dans le navigateur d'un téléphone. Fermée une fois, elle ne revient pas (`hs-a2hs`).

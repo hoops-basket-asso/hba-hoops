@@ -80,6 +80,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
   E(/Clôturer quand même/.test(await p.evaluate(()=>document.querySelector('.sheet').innerText)),'bouton clôturer quand même absent');
   const dl2=p.waitForEvent('download',{timeout:6000}).catch(()=>null); await p.click('[data-act="close-session-confirm"]'); const d2=await dl2; await p.waitForTimeout(800);
   console.log('sauvegarde auto ->', d2&&d2.suggestedFilename()); E(!!d2&&/hba-sauvegarde-/.test(d2.suggestedFilename()),'sauvegarde auto non téléchargée');
+  { const tr=await p.evaluate(()=>{ const c=Object.values(window.__hs.S.sessions).filter(x=>x.status==='closed').sort((a,b)=>(b.closedAt||0)-(a.closedAt||0))[0]; return (c.corrections||[]).map(x=>x.what+'|'+x.by); }); E(tr.some(x=>/^Séance lancée\|.+/.test(x))&&tr.some(x=>/^Séance clôturée\|.+/.test(x)),'trace : lancement et clôture notés avec leur auteur ('+tr.join(' ; ')+')'); }
   const lb=await p.evaluate(()=>window.__hs.S.config.lastBackupAt); E(!!lb,'lastBackupAt non enregistré');
 
   // ---- 6. point d'équilibre ----
