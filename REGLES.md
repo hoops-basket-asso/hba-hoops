@@ -567,11 +567,6 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 - En plus des tuiles « Mon dernier dimanche » et « Ma saison » (déjà animées) : le bandeau d'accueil (victoires, points, passes), le haut d'une fiche joueur et la vitrine du visiteur. Une fois par ouverture de l'appli et par endroit.
 - Le texte de la page garde toujours la vraie valeur : c'est un calque qui compte. Pas de défilement dans le classement, les tableaux ni la table de marque. Respecte « réduire les animations ».
 
-## Mon objectif de dimanche (02/12/2026)
-- Sur l'accueil du joueur identifié. Il choisit un objectif parmi ceux que proposent ses chiffres : **sa moyenne par dimanche arrondie au-dessus** en points, en passes et en victoires, plus « battre mon record de points » quand c'est plus haut. Proposé à partir de 2 dimanches joués.
-- Le premier dimanche qu'il joue ensuite répond : « Objectif tenu » ou « manqué de N », sur l'accueil et dans une page du film. Un compteur discret : « Objectifs tenus : 2 sur 3 ».
-- Tout reste sur l'appareil du joueur. Le bureau ne voit pas les objectifs, et le joueur ne les retrouve pas sur un autre téléphone.
-
-## Paliers à décrocher (02/12/2026)
-- Un palier atteint attend que le joueur le touche (carte dorée sur l'accueil, ou médaille « à décrocher » dans sa propre fiche) : plein écran, anneau qui se ferme, confettis, puis il est rangé.
-- À la première ouverture, les paliers déjà atteints sont rangés d'office, sauf un, pour que chacun voie le geste une fois. Mémorisé sur l'appareil.
+## Objectif de dimanche et paliers à décrocher : essayés puis retirés (02/12/2026)
+- Les deux ont été codés puis retirés le jour même, avant publication. Raison : ils alourdissaient l'accueil et la fiche sans apporter de valeur réelle, pour un groupe qui vient surtout consulter ses stats.
+- Les paliers restent comme avant : affichés dans la fiche et dans le film, sans geste à faire. À ne pas refaire sans une demande claire des joueurs.

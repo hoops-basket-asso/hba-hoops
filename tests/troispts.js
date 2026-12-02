@@ -1,4 +1,4 @@
-// Tireur à 3 points à la moyenne par match, chiffres qui défilent (sans jamais changer le texte de la page), objectif de dimanche, palier à décrocher.
+// Tireur à 3 points à la moyenne par match, et chiffres qui défilent sans jamais changer le texte de la page.
 const { chromium } = require('playwright'); const fs=require('fs');
 (async()=>{ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const fake=fs.readFileSync('tests/fake-firebase.js','utf8'); const errs=[]; const E=(c,m)=>{ if(!c) errs.push(m); };
  const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'no-preference'}); await ctx.addInitScript(()=>{ try{ localStorage.setItem('hs-fact-off','1'); localStorage.setItem('hs-film-off','1'); }catch(e){} });
@@ -20,22 +20,5 @@ const { chromium } = require('playwright'); const fs=require('fs');
  E(C1.cu.length>=2,'bandeau d\'accueil : les chiffres défilent à l\'ouverture : '+C1.cu.length); E(C1.cu.every(x=>x[0]===x[1]),'le texte de la page garde la vraie valeur pendant le défilement : '+JSON.stringify(C1.cu)); E(C1.hero.length===3&&/^\d+\/\d+$/.test(C1.hero[0]),'le bandeau se lit toujours « victoires/matchs » : '+C1.hero.join(' '));
  await p.waitForTimeout(1100); await p.evaluate(()=>window.__hs.render()); await p.waitForTimeout(150); E(await p.evaluate(()=>document.querySelectorAll('.cu,.cupop').length)===0,'une seule fois par ouverture : plus de défilement au rendu suivant');
  await p.evaluate(()=>{ const h=window.__hs; h.S.view='stats'; h.S.period='season'; h.S.statsSeg='ladder'; h.S._cuT={}; h.render(); }); await p.waitForTimeout(200); E(await p.evaluate(()=>document.querySelectorAll('#main .cu').length)===0,'jamais dans le classement');
- // ---- palier à décrocher ----
- await p.evaluate(()=>{ const h=window.__hs; h.S.view='home'; h.render(); }); await p.waitForTimeout(300);
- const P0=await p.evaluate((me)=>{ const h=window.__hs; return {pend:h.palPending(me).map(x=>x.k+':'+x.reached),stored:JSON.parse(localStorage.getItem('hs-pal-'+me))}; },me); E(P0.pend.length===1,'première ouverture : un seul palier à décrocher, les autres déjà rangés : '+JSON.stringify(P0));
- E(await p.$('#palCard'),'accueil : la carte « un palier t\'attend »'); await p.click('#palCard'); await p.waitForSelector('#story .st-body[data-k="palier"]'); E(/Palier décroché/.test(await p.textContent('#story')),'le plein écran du palier'); await p.click('#story [data-st="close"]'); await p.waitForTimeout(300);
- E(!(await p.$('#palCard'))&&await p.evaluate((me)=>window.__hs.palPending(me).length===0,me),'une fois décroché, il n\'attend plus');
- // ---- objectif de dimanche ----
- const O=await p.evaluate((me)=>{ const h=window.__hs; const se=h.seasonLadderSessions().map(s=>h.sessionStats(s).pl[me]).filter(r=>r&&r.gp>0); const avg=k=>se.reduce((t,r)=>t+(r[k]||0),0)/se.length; return {opts:h.goalOptions(me),avg:{pts:avg('pts'),ast:avg('ast'),w:avg('w')},n:se.length}; },me);
- E(O.opts.length>=3&&['pts','ast','w'].every((k,i)=>O.opts[i].k===k&&O.opts[i].target===Math.floor(O.avg[k]+1e-9)+1),'trois objectifs : la moyenne par dimanche arrondie au-dessus : '+JSON.stringify(O));
- await p.waitForSelector('#goalCard .goalo'); await p.click('#goalCard .goalo'); await p.waitForSelector('#goalCur'); const G1=await p.evaluate((me)=>JSON.parse(localStorage.getItem('hs-goal-'+me)),me); E(G1.cur.k==='pts'&&G1.cur.target===O.opts[0].target&&G1.cur.after,'objectif noté sur l\'appareil : '+JSON.stringify(G1.cur)); E(new RegExp('Marquer '+O.opts[0].target+' point').test(await p.textContent('#goalCur')),'la carte rappelle l\'objectif en cours');
- E(await p.evaluate((me)=>window.__hs.goalResult(me,window.__hs.goalGet(me).cur)===null,me),'pas de réponse tant qu\'aucun dimanche n\'a été joué depuis');
- // un dimanche de plus (copie du premier) : le joueur y marque ce qu'il a marqué le premier dimanche
- await addDay('cp2',1); await p.waitForTimeout(400); await p.evaluate(()=>{ const h=window.__hs; h.S.view='home'; h.render(); });
- const R=await p.evaluate((me)=>{ const h=window.__hs; const G=h.goalGet(me); const r=h.goalResult(me,G.cur); const got=h.sessionStats(h.S.sessions.cp2).pl[me].pts; const sl=h.storySlides(h.storyData(me,'cp2')).map(x=>x.k); return {r,got,target:G.cur.target,sl}; },me);
- E(R.r&&R.r.sid==='cp2'&&R.r.got===R.got&&R.r.ok===(R.got>=R.target),'le dimanche suivant répond, sur les vrais chiffres : '+JSON.stringify(R)); await p.waitForSelector('#goalRes'); E((R.r.ok?/Objectif tenu/:/Objectif manqué/).test(await p.textContent('#goalRes')),'la carte dit tenu ou manqué'); E(R.sl.includes('objectif'),'le film du dimanche a sa page « Ton objectif » : '+R.sl.join());
- await p.click('[data-act="goal-next"]'); await p.waitForSelector('#goalCard .goalo'); await p.waitForTimeout(450); await p.click('#goalCard .goalo:nth-child(2)'); await p.waitForSelector('#goalCur'); const G2=await p.evaluate((me)=>JSON.parse(localStorage.getItem('hs-goal-'+me)),me); E(G2.hist.length===1&&G2.hist[0].ok===R.r.ok&&G2.cur.k==='ast','le précédent passe dans l\'historique, le nouveau prend sa place : '+JSON.stringify(G2)); E(new RegExp('Objectifs tenus : '+(R.r.ok?1:0)+' sur 1').test((await p.textContent('#goalCard')).replace(/\s+/g,' ')),'le compteur d\'objectifs tenus');
- // un joueur sans assez de dimanches : pas d'objectif proposé
- E(await p.evaluate(()=>{ const h=window.__hs; h.S.players.zz={id:'zz',name:'Nouveau N.',active:true}; const n=h.goalOptions('zz').length; delete h.S.players.zz; return n; })===0,'moins de 2 dimanches joués : aucun objectif proposé');
  console.log('errors',errs); await b.close(); process.exit(errs.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});
