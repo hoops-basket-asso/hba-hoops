@@ -597,3 +597,10 @@ Huit petites choses pour la gestion et la consultation. Aucune ne touche aux sta
 - **Prochaine séance** : « Ajouter à mon agenda » (fichier .ics, heures lues dans le champ horaire, 10h30–12h30 par défaut) et « Itinéraire » (recherche du lieu sur la carte).
 - **Nos règles** (`rulesHtml()`) : synthèse en 6 rubriques, tirée du règlement intérieur v3 (adopté le 1er octobre 2026). Rien n'y figure qui ne soit pas dans le règlement. Les chiffres viennent des réglages (points, minutes, fautes d'équipe, carafe). Tant que le bureau n'a pas coché « Afficher Nos règles aux joueurs » (`config.rulesOn`), seul le bureau la voit, marquée « brouillon ». Le règlement intérieur complet fait foi.
 - **Rappel d'installation** (`a2hsCard()`) : une carte, pour le joueur identifié qui ouvre l'appli dans le navigateur d'un téléphone. Fermée une fois, elle ne revient pas (`hs-a2hs`).
+
+## La photo de la salle sur l'accueil visiteur (décembre 2026)
+
+- L'accueil du visiteur (`#guestHero`) montre la salle entière : `img/salle-sombre.webp` et `img/salle-clair.webp` (1080×637, 56 et 71 Ko). La photo est posée en haut du bandeau, entière, et le texte commence dessous : rien d'écrit sur le logo du mur.
+- Les autres bandeaux (joueur identifié, Débrief, images WhatsApp) gardent la photo du panier, `terrain-*.webp`, prise par nous.
+- Retouche : recadrage sur le mur au logo et la charpente (le premier plan avec les marques au sol est hors cadre), puis le même traitement que `terrain-*` (noir chaud en sombre, sépia orangé en clair).
+- La photo d'origine vient du Hoops Factory, pas de nous : accord à demander à la salle.
