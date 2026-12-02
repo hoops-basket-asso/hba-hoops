@@ -508,3 +508,19 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 - **Accueil, « Mon dernier dimanche »** : le demi-terrain du jour dans « Le détail ».
 - **Fiche, « Tirs, rebonds, interceptions »** : le demi-terrain de la saison et trois lignes. Zone la plus utilisée : à partir de 20 tirs avec zone. Zone la plus adroite : seulement parmi les zones à 10 tirs et plus. Tirs à 3 points : nombre, et part à partir de 10 tirs. Les ex æquo sont cités ensemble. Sous les seuils, la ligne dit ce qu'il manque.
 - **Le demi-terrain** : plus une zone est foncée, plus on y tire. La couleur d'adresse (vert à 50 % et plus, orange de 33 à 50 %, rouge en dessous) et le pourcentage n'apparaissent qu'à partir de 10 tirs dans la zone. En dessous, la zone reste grise avec réussis/tentés.
+
+## Le fait du jour (02/12/2026)
+- À chaque ouverture de l'appli, un joueur qui a choisi son nom voit **un fait**, personnel ou d'équipe. Le fait change à chaque ouverture : tous les faits possibles passent une fois avant qu'un seul revienne (ordre mémorisé sur l'appareil).
+- **Plein écran une fois par jour**, à la première ouverture. Les autres fois, le fait est en carte sous le bandeau d'accueil ; la toucher rouvre le plein écran. Réglage dans le code : `FACT_FULL` ('day' ou 'each').
+- **Le film du dimanche passe avant** : tant qu'il n'a pas été vu (6 jours), pas de plein écran du fait du jour. « Ne plus l'ouvrir tout seul » vaut pour les deux ; la carte reste.
+- Les faits et leurs seuils : prochain palier (à mi-chemin ou plus) · record à battre · série (3 dimanches et plus) · écart avec le joueur devant au ladder, ou avance du premier · ce qu'il manque pour entrer au ladder (2 dimanches et 8 matchs au plus) · duel (seulement dans les 3 premiers aux points, passes ou victoires) · forme (au moins 5 notes, +0,5 sur les 3 dernières) · duo gagnant (10 matchs ensemble, plus de 50 % de victoires) · meilleur dimanche en équipe (4 matchs joués, 60 % de victoires et plus) · même profil (même poste, note de saison à 0,7 près, et 7 ou plus de note au dernier dimanche) · zone de tir la plus adroite (10 tirs dans la zone).
+- L'accueil ne montre que des faits neutres ou encourageants. Les chiffres moins flatteurs restent dans la fiche et le film, sans filtre.
+- Aucun fait possible (nouveau joueur) : rien ne s'affiche.
+
+## La course aux trophées, la clôture et la cérémonie (02/12/2026)
+- **Clôture** : les trophées de la saison ne comptent que les dimanches jusqu'à une date. Pour 2026-2027 : **dimanche 4 juillet 2027 inclus** (décision du 02/12/2026 ; remise au barbecue, le 10 ou le 17 juillet). La date se change dans Réglages. Les dimanches suivants comptent toujours pour le ladder, les records et les paliers.
+- **J-21** : l'accueil de tous affiche « La course aux trophées » : compte à rebours, dimanches restants, et pour chaque trophée le premier et ses deux poursuivants (ou les ex æquo). La carte des trophées donne la même date.
+- **Après la clôture** : les joueurs voient « Les jeux sont faits », sans le classement des trophées. Le bureau le voit et dispose du bouton « Proclamer les lauréats », avec le choix du fair-play parmi les joueurs sans technique ni sanction.
+- **Proclamation** : le palmarès est figé (`config.awardsLock`). Une correction de saisie ne le change plus. « Rouvrir » existe pour le bureau en cas d'erreur.
+- **Cérémonie** : un film pour tous, à la première ouverture après la proclamation (une fois par appareil, pendant 45 jours) : une page par trophée, 3e, 2e, puis le lauréat avec sa photo. Les ex æquo sont cités ensemble. Elle se rejoue depuis l'accueil ou la carte des trophées.
+- Pas encore fait : le vote du fair-play dans l'appli (il demande de nouvelles règles Firebase) et le MVP de mi-saison.
