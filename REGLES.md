@@ -501,3 +501,10 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 
 ## Accueil sur PC, vue joueur du bureau (02/12/2026)
 - Quand un membre du bureau ouvre « ma vue joueur », les onglets Mon dimanche / Ma saison et la carte affichée sont centrés sur toute la largeur. Avant, les onglets occupaient seuls la colonne de gauche et laissaient un grand vide. La vue d'un joueur non connecté au bureau ne change pas.
+
+## Les tirs par zone, pour chaque joueur (02/12/2026)
+- Tout part de la zone notée sur le tir (saisie au terrain, ou option « Zones de tir »). Un tir sans zone n'entre dans aucun de ces affichages.
+- **Film du dimanche** : une page « Tes tirs » juste après les chiffres, à partir de **5 tirs avec zone** ce jour-là. Elle donne réussis sur tentés, le demi-terrain du jour et la zone du jour (celle où le joueur a le plus marqué, s'il y a au moins 2 paniers et pas d'ex æquo). Le pourcentage n'apparaît qu'à partir de 10 tirs.
+- **Accueil, « Mon dernier dimanche »** : le demi-terrain du jour dans « Le détail ».
+- **Fiche, « Tirs, rebonds, interceptions »** : le demi-terrain de la saison et trois lignes. Zone la plus utilisée : à partir de 20 tirs avec zone. Zone la plus adroite : seulement parmi les zones à 10 tirs et plus. Tirs à 3 points : nombre, et part à partir de 10 tirs. Les ex æquo sont cités ensemble. Sous les seuils, la ligne dit ce qu'il manque.
+- **Le demi-terrain** : plus une zone est foncée, plus on y tire. La couleur d'adresse (vert à 50 % et plus, orange de 33 à 50 %, rouge en dessous) et le pourcentage n'apparaissent qu'à partir de 10 tirs dans la zone. En dessous, la zone reste grise avec réussis/tentés.
