@@ -615,3 +615,9 @@ Règles communes : on n'anime que `transform` et `opacity` (pas de recalcul de l
 - **Score du direct** (`scorePop`) : pour le spectateur seulement (`.lvspect`), le chiffre saute et un « +2 » s'envole ; saut plus marqué à +3.
 - **Photo de la salle** : zoom de 7 % en 18 s, une fois, sur une couche à part (`.gph i`).
 - **Fiche joueur** : barres et zones de tir se dessinent à l'ouverture (classe `an` posée une seule fois, pas rejouée aux rafraîchissements).
+
+## Incidents : l'échéance des 7 jours (décembre 2026)
+
+Le règlement (art. 4) dit que le bureau décide dans les 7 jours. Chaque incident ouvert de la page Discipline affiche donc « À décider avant le … · il reste N jours », en orange à 2 jours, en rouge une fois le délai dépassé (`incDeadline`, `INC_DAYS=7`, compté depuis la date de la séance).
+
+La page Bureau avait déjà le reste : compteur de récidive (3 sanctions graves = radiation), signalement d'incident depuis la table, barème du règlement v3, inscription bloquée pour carafe ou participation impayée. Rien n'a été ajouté là-dessus.

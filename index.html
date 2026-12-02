@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-02 19:46';</script>
+window.HS_VERSION = '2026-12-02 19:49';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -864,6 +864,9 @@ function sanctionStatus(pid){ const all=playerSanctions(pid,true); const grave=a
   let level=0, msg=''; if(grave.length>=3){ level=2; msg='3 sanctions graves cette saison : radiation prévue par le règlement'; } else if(grave.length===2){ level=1; msg='2 sanctions graves cette saison : la prochaine = radiation'; }
   return {all,grave:grave.length,susp,fineDue,blocked:!!susp||fineDue.length>0,byType,level,msg}; }
 function attendance(pid){ return Object.values(S.sessions).filter(s=>s.status!=='setup'&&((s.present&&s.present.includes(pid))||TEAMS.some(t=>s.teams&&s.teams[t]&&s.teams[t].players.includes(pid)))).sort((a,b)=>a.date<b.date?1:-1); }
+// Règlement, art. 4 : le bureau décide dans les 7 jours qui suivent la séance. On affiche l'échéance sur chaque incident ouvert.
+const INC_DAYS=7;
+function incDeadline(i){ try{ const d=new Date(i.date+'T12:00:00'); d.setDate(d.getDate()+INC_DAYS); const iso=new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); const left=Math.round((d-new Date(today()+'T12:00:00'))/864e5); return `<div class="small incdl" style="margin-top:4px;${left<0?'color:var(--bad);font-weight:700':left<=2?'color:var(--warn);font-weight:700':'color:var(--muted)'}">${left<0?'⏰ Délai de 7 jours dépassé de '+(-left)+' jour'+(left<-1?'s':''):left===0?'⏰ À décider aujourd\'hui':'À décider avant le '+esc(fmtShort(iso))+' · il reste '+left+' jour'+(left>1?'s':'')}</div>`; }catch(e){ return ''; } }
 function openIncidents(){ const out=[]; Object.values(S.sessions).forEach(s=>(s.incidents||[]).forEach(i=>{ if(i.status==='open') out.push({...i,sid:s.id,date:s.date}); })); return out.sort((a,b)=>b.t-a.t); }
 function findIncident(iid){ for(const s of Object.values(S.sessions)){ const i=(s.incidents||[]).find(x=>x.id===iid); if(i) return {s,i}; } return null; }
 const pname = id => (S.players[id]&&S.players[id].name) || (S.demo&&DEMO.players[id]&&DEMO.players[id].name) || '?';
@@ -2156,7 +2159,7 @@ function vDiscipline(){
   const byP={}; sanc.forEach(x=>{ (byP[x.pid]=byP[x.pid]||[]).push(x); }); const multi=Object.entries(byP).filter(([pid,l])=>l.length>1||l.some(x=>x.cat!=='A'));
   let h=bureauSeg('discipline')+`<div class="card"><div class="row"><h2 class="grow">Discipline</h2>${rw?`<button class="btn sm danger" data-act="add-sanction">+ Sanction</button>`:''}</div>
   <p class="muted small">Saison ${esc(seasonBounds().start.slice(0,4))}-${esc(seasonBounds().end.slice(0,4))}. Le compteur de récidive suit le barème : 3 sanctions graves (B ou C) = radiation. Amende : carafe sur place ou ${S.config.fineAmount||45} € sur le compte de l'association.</p>
-  ${(()=>{ const oi=openIncidents(); if(!oi.length) return ''; return `<h3 style="margin:6px 0">À traiter : ${oi.length} incident${oi.length>1?'s':''}</h3>`+oi.map(i=>`<div class="alert warn"><b>${esc(pname(i.pid))}</b> · ${esc(fmtShort(i.date))}${i.matchN?' · match '+i.matchN:''} · ${esc((INCIDENTS.find(x=>x[0]===i.kind)||[])[1]||i.kind)}${i.note?' · '+esc(i.note):''}${rw?`<div class="row" style="margin-top:8px"><button class="btn sm primary" data-act="sanction-from" data-id="${i.id}">Créer la sanction</button><button class="btn sm ghost" data-act="incident-dismiss" data-id="${i.id}">Classer sans suite</button></div>`:''}</div>`).join(''); })()}
+  ${(()=>{ const oi=openIncidents(); if(!oi.length) return ''; return `<h3 style="margin:6px 0">À traiter : ${oi.length} incident${oi.length>1?'s':''}</h3>`+oi.map(i=>`<div class="alert warn"><b>${esc(pname(i.pid))}</b> · ${esc(fmtShort(i.date))}${i.matchN?' · match '+i.matchN:''} · ${esc((INCIDENTS.find(x=>x[0]===i.kind)||[])[1]||i.kind)}${i.note?' · '+esc(i.note):''}${incDeadline(i)}${rw?`<div class="row" style="margin-top:8px"><button class="btn sm primary" data-act="sanction-from" data-id="${i.id}">Créer la sanction</button><button class="btn sm ghost" data-act="incident-dismiss" data-id="${i.id}">Classer sans suite</button></div>`:''}</div>`).join(''); })()}
   ${(()=>{ const flt=S.dFilter||'all'; const shown=sanc.filter(x=>flt==='all'?true:flt==='due'?(x.fine&&!x.finePaid):flt==='active'?(x.until&&x.until>=today()):x.cat===flt); const cnt=k=>sanc.filter(x=>k==='all'?true:k==='due'?(x.fine&&!x.finePaid):k==='active'?(x.until&&x.until>=today()):x.cat===k).length;
     const shortS=x=>{ const m=(x.sanction||'').match(/(\d+)\s*séance/); return (m?m[1]+' séance'+(m[1]>1?'s':''):(x.sanction||'—').replace(/\s*\+\s*carafe/i,'').slice(0,22))+(x.until?' → '+fmtShort(x.until):''); };
     const _=0;

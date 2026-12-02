@@ -29,6 +29,10 @@ const { chromium } = require('playwright'); const fs=require('fs');
  E(/brouillon/.test(await p.textContent('#rulesBtn')),'bureau : bouton « Nos règles (brouillon) »'); await p.waitForTimeout(500); await p.click('#rulesBtn'); await p.waitForTimeout(500); const rt=await p.textContent('#rulesSheet');
  E(/Brouillon/.test(rt)&&/mardi à 13 h/.test(rt)&&/liste des 21/.test(rt)&&/une carafe ou 45 €/.test(rt)&&/12 points/.test(rt)&&/mort subite/.test(rt)&&/20 secondes/.test(rt)&&/Seul le capitaine/.test(rt)&&/collectiveestannoncéeàla5e/.test(rt.replace(/\s/g,''))&&/partirdela6e:2lancers/.test(rt.replace(/\s/g,'')),'règles : les points clés y sont'); E((await p.$$eval('#rulesSheet .rsec',e=>e.length))===6,'règles : 6 rubriques');
  await p.click('#rulesSheet [data-act="sheet-close"]'); await p.waitForTimeout(500);
+ // ---- incident ouvert : l'échéance des 7 jours ----
+ await p.evaluate(()=>{ const d=JSON.parse(localStorage.getItem('fakefs')); const sx=Object.values(d.sessions).find(x=>x.date==='2026-10-04'); const pid=sx.teams.A.players[0]; sx.incidents=[{id:'inc1',pid,kind:'blocage',note:'',matchN:2,t:1,status:'open'}]; sx.updatedAt=Date.now(); localStorage.setItem('fakefs',JSON.stringify(d)); window.dispatchEvent(new StorageEvent('storage',{key:'fakefs'})); }); await p.waitForTimeout(700);
+ await p.evaluate(()=>{ window.__hs.S.view='discipline'; window.__hs.render(); }); await p.waitForTimeout(300); { const t=await p.textContent('.incdl').catch(()=>''); E(/Délai de 7 jours dépassé de \d+ jours/.test(t),'incident ancien : délai dépassé affiché ('+t+')'); }
+ await p.evaluate(()=>{ window.__hs.S.view='home'; window.__hs.render(); }); await p.waitForTimeout(300);
  // ---- trace : qui a lancé, qui a clôturé ----
  const tr=await p.evaluate(()=>{ const S=window.__hs.S; return Object.values(S.sessions).length; }); E(tr>0,'séances chargées');
  // visiteur identifié sur téléphone : pas de règles tant que non publiées, rappel d'installation
