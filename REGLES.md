@@ -494,5 +494,10 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 - Sécurités : après chaque tir, le terrain affiche en grand « +3 · Prénom » ou « Raté à 2 · Prénom » ; « Annuler dernière action » retire le tir ; corriger +2/+3 dans le journal retire une zone devenue fausse.
 - Le reste ne change pas : passe décisive, rebond, interception, contre, lancers (+1 / LF) et fautes (F) à côté des noms, remplacements en touchant un nom. Toucher une autre zone ferme une question restée ouverte (passe, rebond).
 - Chaque zone affiche ses réussis/tentés du match en cours. Le terrain prend la hauteur disponible pour que tableau de marque, terrain et choix du tireur tiennent sur un écran sans défiler.
-- **Interception, contre, balle perdue en un geste** (ajout du 01/12 au soir) : dans ce mode, chaque joueur sur le terrain a six boutons sous son nom : +1, LF, F, INT, CTR, BP. Les questions qui suivent sont les mêmes qu'avant (« ballon pris à qui ? », « qui a été contré ? »). Le banc passe sur deux colonnes pour garder la place.
+- **Terrain au centre, en grand** (02/12/2026) : le tableau de marque tient sur une ligne (score, chrono, Reprise), les colonnes d'équipes sont étroites, le terrain prend tout le reste. Sur une tablette de 1200 × 750, il fait environ 740 × 390 (au lieu de 560 × 300).
+- **À côté de chaque nom, en un geste** : F (faute), INT (interception), BP (balle perdue). Ce sont les actions fréquentes hors tirs.
+- **Sous le terrain, en deux gestes** : « Lancer franc » (puis ✓ ou ✗ sous le nom du tireur) et « Contre » (puis le contreur), plus rares. Sur la même ligne : Annuler dernière action, cinq de départ, ⋯. Les lancers qui suivent une faute restent proposés tout seuls, comme avant.
 - **Tirs par zone, équipe par équipe** : dans Stats → Une séance → Récompenses, sous le terrain du jour, un demi-terrain par équipe. Une équipe n'apparaît qu'à partir de 10 tirs avec une zone notée, et la carte ne s'affiche que si au moins deux équipes passent ce seuil.
+
+## Accueil sur PC, vue joueur du bureau (02/12/2026)
+- Quand un membre du bureau ouvre « ma vue joueur », les onglets Mon dimanche / Ma saison et la carte affichée sont centrés sur toute la largeur. Avant, les onglets occupaient seuls la colonne de gauche et laissaient un grand vide. La vue d'un joueur non connecté au bureau ne change pas.
