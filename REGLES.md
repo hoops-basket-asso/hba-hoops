@@ -577,3 +577,9 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 - **Connecté au bureau** : 7 lectures, toutes doivent passer.
 - Les écritures de test visent des fiches « __diag ». Si l'une passe (donc un trou), elle est signalée en rouge et effacée aussitôt.
 - À relancer après chaque publication de règles Firebase.
+
+## Incident du 02/12/2026 : la table d'entraînement est arrivée dans la vraie base
+- **Ce qui s'est passé** : une séance fictive (Bleu contre Sans chasuble, match à 100 points) est apparue « en cours » chez tous les joueurs. Elle venait de la table d'entraînement ouverte sur le PC du bureau.
+- **La cause** : la table d'entraînement écrivait le journal de reprise après coupure (`hs-journal`) au même endroit que la vraie table. À l'ouverture suivante de l'appli en bureau, ce journal était rejoué dans la vraie base (« Actions hors ligne récupérées »). Le défaut existait avant le 02/12 ; il ne se voit que si l'entraînement et le compte bureau sont sur le même appareil.
+- **Les quatre corrections** : 1. la table d'entraînement n'écrit plus de journal de reprise ; 2. un journal d'entraînement resté sur un appareil est ignoré et effacé ; 3. l'appli refuse d'écrire une séance d'entraînement dans la vraie base ; 4. une séance d'entraînement déjà dans la base est masquée pour tout le monde et effacée dès qu'un membre du bureau ouvre l'appli.
+- La reprise après coupure d'une vraie séance n'est pas touchée. Test : `tests/fuite.js`.
