@@ -666,3 +666,11 @@ But : que le joueur soit fier de ce que l'appli a compté, et qu'il puisse le mo
 - **Logo** : `img/logo-hba.webp` (détouré, fond sombre) en signature, `img/logo-filigrane.webp` en filigrane. Chargés seulement quand une carte est dessinée.
 
 - **Photos à valider** : dès qu'un joueur propose une photo, une ligne « 📸 N photo(s) de joueur à valider » s'ajoute à la carte « À traiter » en haut de l'accueil du bureau. Pas de notification sur le téléphone : il faut ouvrir l'appli.
+
+## Données hostiles (décembre 2026)
+
+`tests/hostile.js` remplit noms, surnoms, phrases fétiches, notes, lieu, horaire, journal de séance et photos proposées avec du code, puis parcourt l'accueil (bureau, joueur, visiteur), les pages, les fiches, tout le film, les cartes et les outils du bureau : rien ne doit s'exécuter ni s'insérer dans la page.
+
+Deux durcissements faits à cette occasion :
+- **Agenda** : un retour à la ligne dans le lieu ne peut plus ajouter de ligne au fichier .ics.
+- **Photos proposées** : l'appli n'affiche au bureau que de vraies images JPEG, PNG ou WebP en base64, même si la règle Firebase laissait passer autre chose.
