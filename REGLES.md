@@ -641,3 +641,23 @@ En saisie au terrain, l'appli note aussi **où** le doigt a touché la zone : `x
 - Un tir saisi sans appui réel dans la zone (table habituelle, clavier) n'a pas de position : il reste valide, compté par zone.
 - Si on corrige la zone ou la valeur d'un tir après coup, la position est effacée (elle ne correspondrait plus).
 - Précision : celle du doigt du marqueur, soit un mètre ou deux. Assez pour une carte de tirs de loisir, pas pour de l'analyse fine.
+
+## Les cartes d'exploit, format story (décembre 2026)
+
+But : que le joueur soit fier de ce que l'appli a compté, et qu'il puisse le montrer **s'il le veut**. Pas de carte, pas de bouton : un dimanche moyen ne propose rien.
+
+| Carte | Qui l'obtient | Seuil |
+|---|---|---|
+| **MVP** | Le MVP du jour (`mvpOf`) | séance clôturée |
+| **Record** | Qui bat son record de points, de passes ou de paniers à 3 | un record précédent existe |
+| **Mes tirs** | Qui a au moins 5 tirs situés (`FEAT_SHOTS`) | saisie au terrain |
+| **Classement** | Top 5 du ladder (`FEAT_TOP`), ou montée de 2 places (`FEAT_CLIMB`) | joueur classé |
+| **Mon profil** | Une étiquette méritée (`profLabel`) | seulement à la mi-saison (21 jours) et après la clôture des trophées, sur la dernière séance |
+
+- **Étiquettes du profil** (la mieux classée gagne) : Le Sniper (≥ 15 tirs à 3 points, ≥ 35 %), Le Mur (≥ 6 contres), Le Maestro (≥ 12 passes, top 3 par match), Le Patron (top 3 aux points par match), Le Winner (≥ 8 matchs, ≥ 60 % de victoires, top 3), Le Métronome (≥ 5 dimanches et 80 % de présence).
+- **Où** : bouton « Ma carte à partager » (fin du film, accueil). Les cartes d'exploit passent devant la carte habituelle du dimanche, chacune avec son bouton Partager (partage natif du téléphone, sinon enregistrement). Image 1080 × 1920, dessinée sur l'appareil au moment de la demande : rien de plus à charger à l'ouverture.
+- **Sur la carte Classement**, les voisins n'ont pas de nom : on ne montre que celui qui partage.
+- **Le MVP du jour dans le film de tous** : une page, avant le ladder. Le film ne s'ouvre seul qu'une fois par séance, donc chacun la voit une fois. Pour le MVP lui-même : « MVP du dimanche ».
+- **Les phrases** (`QT`) : citations réelles et courtes du basket américain, avec leur auteur (Iverson, Mutombo, Bird, Kobe Bryant, Garnett, LeBron James, Rasheed Wallace, Paul Pierce, Mike Breen). « Who's the King now? » et « Showtime. » sont des formules, sans auteur. On n'invente jamais une citation. Le choix dépend du contexte : 3e titre de MVP → « Not one, not two, not three… », deux dimanches de suite → « Job's not finished. », moins de 35 % au tir → « We talkin' about practice? ».
+- **Tirs du film** : quand les tirs du jour sont situés, la page « Tes tirs » les montre un par un (rond = panier, croix = manqué) ; sinon, les zones comme avant.
+- **Logo** : `img/logo-hba.webp` (détouré, fond sombre) en signature, `img/logo-filigrane.webp` en filigrane. Chargés seulement quand une carte est dessinée.
