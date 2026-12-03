@@ -632,3 +632,12 @@ Seul le bureau met une photo en ligne. Le joueur, lui, peut en **proposer** une.
 - **Validation** : la photo attend dans « Outils du bureau ». « Valider » la copie sur la fiche du joueur et efface la proposition ; « Refuser » l'efface. Rien ne s'affiche avant.
 - **Pourquoi valider** : « Je suis… » est déclaratif. N'importe qui pourrait se dire quelqu'un d'autre et envoyer n'importe quelle image.
 - **Règle Firebase** `photoProps` : le visiteur écrit la sienne (3 champs, image de moins de 80 Ko), seul le bureau lit et efface. Tant qu'elle n'est pas publiée, l'envoi échoue avec un message clair et le joueur peut réessayer. Le contrôle `?diag=1` la vérifie (16 essais visiteur, 8 bureau).
+
+## L'endroit du tir (décembre 2026)
+
+En saisie au terrain, l'appli note aussi **où** le doigt a touché la zone : `x`, `y` sur l'évènement de tir (`pt` ou `miss`), dans le repère du demi-terrain (300 × 280, panier en bas au centre : 150, 267), quel que soit le côté ou le sens d'affichage (`crtXY`). La zone `z` reste la référence pour les pourcentages ; `x`, `y` servent aux comptes-rendus de tirs (un point par tir, gauche et droite distinguées).
+
+- Rien ne change pour le marqueur : même geste, même écran.
+- Un tir saisi sans appui réel dans la zone (table habituelle, clavier) n'a pas de position : il reste valide, compté par zone.
+- Si on corrige la zone ou la valeur d'un tir après coup, la position est effacée (elle ne correspondrait plus).
+- Précision : celle du doigt du marqueur, soit un mètre ou deux. Assez pour une carte de tirs de loisir, pas pour de l'analyse fine.
