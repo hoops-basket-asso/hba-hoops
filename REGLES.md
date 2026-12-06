@@ -674,3 +674,12 @@ But : que le joueur soit fier de ce que l'appli a compté, et qu'il puisse le mo
 Deux durcissements faits à cette occasion :
 - **Agenda** : un retour à la ligne dans le lieu ne peut plus ajouter de ligne au fichier .ics.
 - **Photos proposées** : l'appli n'affiche au bureau que de vraies images JPEG, PNG ou WebP en base64, même si la règle Firebase laissait passer autre chose.
+
+## La fiche joueur en image (décembre 2026)
+
+Remplace l'ancienne « carte du dimanche » (`myCardImage` appelle désormais `ficheImage`). Image 1080 × 1920, format story.
+
+- **Qui** : le joueur pour lui-même (« Ma fiche à partager » sur l'accueil, fin du film, Débrief, bouton « Fiche en image » sur sa fiche) ; le bureau pour n'importe quel joueur (bouton sur la fiche). Les autres joueurs n'ont que « Partager le lien ».
+- **Son dimanche** : note /10, niveau et place du jour ; ses matchs en pastilles V/D avec le score ; points, victoires, passes en gros ; puis tirs, 3 points, lancers, rebonds offensifs, interceptions, balles perdues, contres, fautes ; ses tirs placés sur le demi-terrain ; un record battu.
+- **Sa saison** : place au ladder et mouvement du jour (ou « pas encore classé » et le nombre de dimanches requis), matchs, % de victoires, points, passes ; la courbe de sa note dimanche après dimanche (moyenne, meilleur dimanche) ; ou ses records si la place le permet.
+- **Précision** (`ficheData`) : chaque chiffre vient du même calcul que les stats de l'appli (`matchState`, `sessionStats`). Une stat n'est comptée que dans les matchs où elle a été saisie (niveau du match) ; si elle ne l'a pas été dans tous, une ligne le dit (« saisis sur 2 de ses 5 matchs »). En gros caractères, seulement des stats saisies dans tous ses matchs : sinon la 4e case devient « paniers à 3 ». Un vainqueur corrigé à la main sans score : la pastille montre « — » au lieu d'un score qui le contredirait.
