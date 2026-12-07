@@ -48,7 +48,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
   await p.evaluate(sund=>{ const days={}; sund.slice(0,10).forEach(d=>{ days[d]={h:2,at:d}; }); days[sund[5]]={h:2,free:true,at:sund[5]}; window.__hs.saveCalendar(days); },sund); await p.waitForTimeout(300);
   const hu2=await p.evaluate(()=>window.__hs.hoursUsed()); E(hu2.packDays===9&&hu2.offered===1&&hu2.used===18,'offert manuel non compté: '+JSON.stringify({used:hu2.used,packDays:hu2.packDays,offered:hu2.offered}));
   // calendrier : cycle tenue → +1h → offert → pas de séance → à venir
-  await p.click('[data-tre-seg="cal"]'); await p.waitForTimeout(300); const d0=sund[12]; const st=async()=>p.evaluate(d=>{ const i=window.__hs.dayInfo(d); return i?(i.h===0?'off':i.free?'free':i.h>2?'extra':'held'):'todo'; },d0);
+  await p.click('[data-tre-seg="cal"]'); await p.waitForTimeout(300); const td=await p.evaluate(()=>{ const n=new Date(); return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'); }); const d0=sund.find(d=>d>td&&sund.indexOf(d)>=10)||sund[12]; /* un dimanche à venir, visible dans la fenêtre du calendrier, hors des 10 déjà cochés */ const st=async()=>p.evaluate(d=>{ const i=window.__hs.dayInfo(d); return i?(i.h===0?'off':i.free?'free':i.h>2?'extra':'held'):'todo'; },d0);
   const seq=[await st()]; for(let i=0;i<5;i++){ await p.click(`[data-act="cal-cycle"][data-id="${d0}"]`).catch(()=>{}); await p.waitForTimeout(150); seq.push(await st()); } console.log('cycle', seq.join(' → '));
   E(seq.join(',')==='todo,held,extra,free,off,todo','cycle calendrier faux');
   await p.click('[data-tre-seg="over"]'); await p.waitForTimeout(300);
