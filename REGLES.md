@@ -680,6 +680,16 @@ Deux durcissements faits à cette occasion :
 Remplace l'ancienne « carte du dimanche » (`myCardImage` appelle désormais `ficheImage`). Image 1080 × 1920, format story.
 
 - **Qui** : le joueur pour lui-même (« Ma fiche à partager » sur l'accueil, fin du film, Débrief, bouton « Fiche en image » sur sa fiche) ; le bureau pour n'importe quel joueur (bouton sur la fiche). Les autres joueurs n'ont que « Partager le lien ».
-- **Son dimanche** : note /10, niveau et place du jour ; ses matchs en pastilles V/D avec le score ; points, victoires, passes en gros ; puis tirs, 3 points, lancers, rebonds offensifs, interceptions, balles perdues, contres, fautes ; ses tirs placés sur le demi-terrain ; un record battu.
+- **Son dimanche** : note /10, niveau et place du jour ; ses matchs en pastilles V/D avec le score ; points, victoires, passes en gros ; puis tirs, 3 points, lancers, rebonds offensifs, interceptions, contres, fautes (les balles perdues restent dans les tableaux de l'appli, pas sur l'image) ; ses tirs placés sur le demi-terrain ; un record battu.
 - **Sa saison** : place au ladder et mouvement du jour (ou « pas encore classé » et le nombre de dimanches requis), matchs, % de victoires, points, passes ; la courbe de sa note dimanche après dimanche (moyenne, meilleur dimanche) ; ou ses records si la place le permet.
 - **Précision** (`ficheData`) : chaque chiffre vient du même calcul que les stats de l'appli (`matchState`, `sessionStats`). Une stat n'est comptée que dans les matchs où elle a été saisie (niveau du match) ; si elle ne l'a pas été dans tous, une ligne le dit (« saisis sur 2 de ses 5 matchs »). En gros caractères, seulement des stats saisies dans tous ses matchs : sinon la 4e case devient « paniers à 3 ». Un vainqueur corrigé à la main sans score : la pastille montre « — » au lieu d'un score qui le contredirait.
+
+## Zones de tir et stats avancées mises en valeur (décembre 2026)
+
+- **Gauche / droite** (`zoneStats` → `side`, `split`) : corners et 45° sont montrés côté par côté, vus du tireur face au panier (gauche = `x > 150` dans le repère de saisie). Une zone n'est séparée que si **tous** ses tirs ont une position ; sinon ses deux côtés restent réunis, comme avant.
+- **Prix du jour** (`dayPrizes`, `PRIZES`) : Roi du rebond 💪 (3 rebonds mini), Pickpocket 🕵️ (2 interceptions mini), Le mur 🧱 (2 contres mini). Seuls comptent les matchs saisis en complet ; il faut en avoir joué au moins 2 (`PRIZE_MIN_MS`). Classement à la moyenne par match suivi ; en cas d'égalité parfaite, pas de prix. Visibles dans Récompenses, « Mon dimanche » et la page « chiffres » du film.
+- **Fiche joueur** : la carte de ses tirs placés de la saison est dans « Stats détaillées », ouvert par défaut. Le bloc « Ses paliers de la saison » reste.
+- **Compte rendu par match** (`matchBox`) : sous chaque match de la chronologie, par équipe : tirs et %, 3 points, rebonds dont offensifs, balles perdues (complet seulement) et une mini-carte des tirs. Rien pour un match en saisie simple ; « Tirs seulement » pour le niveau tirs.
+- **Balles perdues** : seulement dans les tableaux, pas sur la fiche en image ni dans les prix.
+
+Test : `tests/zones.js`.
