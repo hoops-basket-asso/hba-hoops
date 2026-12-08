@@ -631,6 +631,7 @@ Seul le bureau met une photo en ligne. Le joueur, lui, peut en **proposer** une.
 - **Envoi** : accord demandé, photo réduite à 200 px (JPEG), déposée dans `photoProps/{identifiant anonyme de l'appareil}`. Une fiche par appareil : renvoyer remplace.
 - **Validation** : la photo attend dans « Outils du bureau ». « Valider » la copie sur la fiche du joueur et efface la proposition ; « Refuser » l'efface. Rien ne s'affiche avant.
 - **Pourquoi valider** : « Je suis… » est déclaratif. N'importe qui pourrait se dire quelqu'un d'autre et envoyer n'importe quelle image.
+- **Champs photo permanents** (8 déc. 2026) : les champs `#phProp` (joueur) et `#phFile` (bureau) sont dans la page, hors de `#main`, et les boutons sont des libellés `for=`. Avant, le champ vivait dans la zone redessinée : si l'appli se réaffichait pendant que le téléphone avait son sélecteur de photos ouvert, la photo choisie était perdue sans message (cas signalé sur iPhone). Pour le bureau, le joueur concerné est retenu au clic (`S._phPid`).
 - **Règle Firebase** `photoProps` : le visiteur écrit la sienne (3 champs, image de moins de 80 Ko), seul le bureau lit et efface. Tant qu'elle n'est pas publiée, l'envoi échoue avec un message clair et le joueur peut réessayer. Le contrôle `?diag=1` la vérifie (16 essais visiteur, 8 bureau).
 
 ## L'endroit du tir (décembre 2026)
