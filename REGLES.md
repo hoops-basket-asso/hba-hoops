@@ -694,3 +694,14 @@ Remplace l'ancienne « carte du dimanche » (`myCardImage` appelle désormais `f
 - **Balles perdues** : seulement dans les tableaux, pas sur la fiche en image ni dans les prix.
 
 Test : `tests/zones.js`.
+
+## Lot du 8 décembre 2026 : photo, accueil, liste des joueurs, outils du bureau
+
+- **Aperçu avant envoi de la photo** (`phPreview`) : après le choix, l'appli montre la photo recadrée en rond, le texte d'accord, et trois boutons (Envoyer ou Enregistrer, Une autre photo, Annuler). Plus de fenêtre système `confirm()` : sur iPhone elle peut ne pas s'ouvrir juste après le sélecteur de photos. L'aperçu vit dans la page, hors de `#main`, et arrête ses clics (sinon le gestionnaire général fermait la fiche ouverte derrière). Vaut pour le joueur et pour le bureau. Messages d'échec distincts : photo illisible / envoi impossible / envoi pas encore ouvert.
+- **Bouton « Ma photo » permanent** (`#phChip`) : sur l'accueil du joueur sans photo, quand le rappel n'est pas affiché (rappels épuisés ou repoussé). Il disparaît une fois la photo envoyée.
+- **Bilan équipe / joueur** (`#myVsTeam`) : dans « Mon dernier dimanche », si le bilan de l'équipe diffère de celui du joueur (il n'a pas joué tous les matchs), une ligne le dit : « Bilan de ton équipe sur la journée. Toi : 3 victoires en 5 matchs joués. »
+- **Accueil joueur et visiteur** : plus de carte « Table de marque ». Un lien « Accès bureau » en bas de page ouvre la connexion.
+- **Liste des joueurs** : deux filtres pour les joueurs (Ont joué, Tous). Adhérents, Participants, Étudiants, Archivés : bureau seulement. Un ancien choix mémorisé retombe sur « Ont joué ».
+- **Outils du bureau** : repliés par défaut (`data-fold="btools"`, le choix est gardé). Ils s'ouvrent seuls s'il y a une photo à valider, et l'alerte « À traiter » les ouvre.
+
+Tests : `tests/simplif.js`, `tests/photoprop.js`, `tests/photo.js`, `tests/pratique.js`.

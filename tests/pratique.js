@@ -11,7 +11,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
  await p.evaluate(()=>{ const d=JSON.parse(localStorage.getItem('fakefs')); const src=Object.values(d.sessions)[0]; const c=JSON.parse(JSON.stringify(src)); c.id='old1'; c.date='2026-08-02'; d.sessions.old1=c; localStorage.setItem('fakefs',JSON.stringify(d)); window.dispatchEvent(new StorageEvent('storage',{key:'fakefs'})); });
  await p.goto(base); await p.waitForTimeout(1800);
  // ---- outils du bureau ----
- E(await p.$('#bureauTools'),'bureau : carte « Outils du bureau » sur l\'accueil');
+ E(await p.$('#bureauTools'),'bureau : carte « Outils du bureau » sur l\'accueil'); E(await p.evaluate(()=>!document.querySelector('#bureauTools').open),'outils du bureau repliés par défaut'); await p.click('#bureauTools>summary'); await p.waitForTimeout(300); E(await p.evaluate(()=>document.querySelector('#bureauTools').open&&JSON.parse(localStorage.getItem('hs-fold')).includes('btools')),'outils ouverts : le choix est gardé');
  const href=await p.getAttribute('#trainBtn','href'); E(/mode=test/.test(href)&&/demo=table/.test(href),'bouton table d\'entraînement : lien en mode test ('+href+')');
  const nPh=await p.$$eval('#toolPhotos [data-act="edit-player"]',e=>e.length); const seen=await p.evaluate(()=>{ const S=window.__hs.S; const ids=new Set(); Object.values(S.sessions).filter(s=>s.date>='2026-09-01').forEach(s=>Object.values(s.teams||{}).forEach(t=>(t.players||[]).forEach(i=>ids.add(i)))); return ids.size; });
  E(nPh>0&&nPh<=seen,'sans photo : seulement des joueurs vus cette saison ('+nPh+' / '+seen+')');
