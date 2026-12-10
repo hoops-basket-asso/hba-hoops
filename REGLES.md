@@ -705,3 +705,17 @@ Test : `tests/zones.js`.
 - **Outils du bureau** : repliés par défaut (`data-fold="btools"`, le choix est gardé). Ils s'ouvrent seuls s'il y a une photo à valider, et l'alerte « À traiter » les ouvre.
 
 Tests : `tests/simplif.js`, `tests/photoprop.js`, `tests/photo.js`, `tests/pratique.js`.
+
+## Lot du 10 décembre 2026 : lisibilité, onglet « Moi », accueil qui suit la semaine, face-à-face
+
+- **Échelle de texte** : 12 / 14 / 16 / 20 / 26 / 32 / 40 px. Plus aucun texte sous 12 px. Les tailles d'origine ont été ramenées à la valeur la plus proche ; le film (pages plein écran) et les grands chiffres d'affiche gardent les leurs. Les initiales d'avatar suivent la taille du rond.
+- **Cibles au doigt** : boutons, pastilles, onglets, listes déroulantes et blocs dépliables font 44 px de haut au minimum (`.btn.sm`, `.seg button`, `.hchip`, `select`, `summary`). Le bouton clair / sombre garde sa taille mais sa zone de tap est élargie.
+- **Table de marque** : les règles ci-dessus sont écrites `body:not(:has(.lvc))`. La table garde ses boutons et ses tailles de saisie ; seuls ses titres et son bandeau suivent la nouvelle échelle (quelques pixels).
+- **Page Stats** : l'en-tête ne garde que le choix séance / saison et la date. « Comment c'est calculé » passe par le bouton 📖 à côté du titre. Classement : les `LROW_FULL` (5) premiers en cartes, les suivants en lignes fines (`.lrow.slim`). Carte MVP : la ligne sous le nom n'est plus coupée.
+- **Effectif** : plus de « – non classé » sur les joueurs sans note. « dimanches · pts par match » devient « dim. · pts/match ».
+- **Tutoiement** côté joueur et visiteur (accueil, ma saison, « Comment c'est calculé »). Les consignes au bureau et au marqueur restent au vous.
+- **Onglet « Moi »** (`meTabOn`, `vMe`) : pour le joueur identifié qui n'est pas connecté au bureau, le 4e onglet s'appelle « Moi » : sa saison, sa fiche complète, son film, sa fiche à partager, le face-à-face, puis les images du groupe. Bureau et visiteurs gardent « Débrief ».
+- **Accueil qui suit la semaine** (`homeDayFirst`, `NEXT_AFTER_DAYS` = 2) : jusqu'à 2 jours après une séance que le joueur a jouée, « Mon dimanche » passe avant « Prochaine séance ». Ensuite la prochaine séance repasse devant. Jamais le jour d'une séance, jamais pour le bureau ni les visiteurs.
+- **Face-à-face** (`duelData`, `duelHtml`, feuille `duel`) : deux joueurs, saison en cours. Note, dimanches joués, points et passes par match, % de victoires ; puis le bilan des matchs l'un contre l'autre et, à part, des matchs dans la même équipe. Un joueur compte dans un match selon la même règle que les stats (dans l'effectif, et sur le terrain si le match est chronométré). Accès : onglet « Moi » (adversaire proposé : celui juste devant au ladder) et toute fiche joueur. Pas de compteur d'audience : il faudrait une règle Firebase de plus.
+
+Test : `tests/polish.js`.

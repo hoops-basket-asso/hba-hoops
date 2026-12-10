@@ -32,7 +32,7 @@ const { chromium } = require('playwright');
   // stats : two modes
   await p.click('[data-go="stats"]'); await p.waitForTimeout(200); await p.click('[data-period="season"]'); await p.waitForTimeout(150);
   let t=await p.textContent('#main'); if(!/Saison · ladder/.test(t)) errs.push('no season explanation'); if(!/[23] dimanches/.test(t)) errs.push('season count: '+(t.match(/\d+ dimanches?/)||[])[0]);
-  await p.click('[data-period="session"]'); await p.waitForTimeout(150); t=await p.textContent('#main'); if(!/cette séance seulement/.test(t)) errs.push('no session explanation');
+  await p.click('[data-period="session"]'); await p.waitForTimeout(150); t=await p.textContent('#main'); if(!(await p.$('#refSess'))) errs.push('pas de choix de séance'); if(/cette séance seulement/.test(t)) errs.push('l\'en-tête des stats devait être resserré (plus de paragraphe d\'explication)');
   await p.screenshot({path:'out/s_stats.png'});
   // select 04/10 and exclude it
   const id0410=await p.evaluate(()=>Object.values(window.__hs.S.sessions).find(x=>x.date==='2026-10-04').id);
