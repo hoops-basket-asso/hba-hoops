@@ -720,3 +720,16 @@ Tests : `tests/simplif.js`, `tests/photoprop.js`, `tests/photo.js`, `tests/prati
 
 Test : `tests/polish.js`.
 - **Fréquentation** (bureau, `#audTable`) : les neuf colonnes tiennent sur un téléphone sans défilement (en-têtes abrégés : Ouv., App., Id., Fich., Cart., Réc., Films, Liens ; la légende les explique). Une ligne « Total » en tête additionne ouvertures, fiches, cartes, récaps, films et liens. Pas de total pour les appareils ni les identifiés : un même appareil revient plusieurs jours.
+
+## Fichier de corrections (13 décembre 2026)
+
+Après une vérification de la saisie, les corrections arrivent dans un petit fichier `hba-corrections-AAAA-MM-JJ.json` que le bureau charge depuis **Stats → la séance → Équipes → Journal des matchs → « Appliquer un fichier de corrections »**.
+
+- **Format** : `{hbaCorrections:1, session, label, ops:[{match, t, expect:{type,pid}, op:'player'|'delete', to}]}`. Chaque ligne est retrouvée par son numéro de match et son horodatage `t`.
+- **Aperçu obligatoire** (`corrCheck`, `corrSheet`) : l'appli liste chaque changement en clair. Rien n'est écrit avant « Appliquer ».
+- **Garde-fous** : séance clôturée ; la ligne doit être exactement celle attendue (type et joueur), sinon « la ligne a changé depuis la vérification » ; le joueur de remplacement doit être dans l'effectif de la même équipe pour ce match ; on ne supprime jamais un panier ni un lancer réussi (le score et les vainqueurs ne peuvent donc pas changer) ; 60 lignes au plus ; 200 Ko au plus.
+- **Tout ou rien** : une seule ligne refusée bloque tout le fichier. Une ligne déjà corrigée (ou déjà supprimée) est simplement passée : charger deux fois le même fichier ne fait rien.
+- **Trace** (`corrApply`) : « Fichier de corrections : N lignes (libellé) » dans le journal de la séance, avec l'auteur. Les lignes modifiées portent `edited`.
+- **Bureau seulement** : le bouton n'existe pas pour un joueur, et forcer le champ fichier ne fait rien.
+
+Test : `tests/corrfile.js`.
