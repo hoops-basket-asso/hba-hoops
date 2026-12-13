@@ -741,3 +741,15 @@ Test : `tests/corrfile.js`.
 - **Corrigé au passage** : tableau des stats avancées (`.tablewrap` défile, nom du joueur abrégé), libellés « interceptions » et « prochain : N » qui passent à la ligne, titres de carte avec liste déroulante qui passent sur deux lignes, libellé « N % du pack » placé hors de la barre tant qu'elle est trop courte (`PCT_IN`), carte « Les meilleurs de la saison » et tuiles sur une colonne ou deux en dessous de 340 px.
 - **Courbe de la caisse** : l'étiquette du solde du jour essaie huit positions autour du point et prend celle qu'aucune courbe ne traverse.
 - **Leçon** : le contrôle de débordement des tests ne regardait que la page entière, pas l'intérieur des cases, et mes captures de comparaison ne couvraient pas la trésorerie. Le nouveau test couvre les deux.
+
+## Détail d'une zone et carte de tirs de la saison (13 décembre 2026)
+
+- **Corners = tirs à 0°.** « 0° » est écrit dans les deux cases du demi-terrain, et la légende le dit.
+- **Clic sur une zone** (Stats, séance ou saison ; feuille `zone`, `zoneData`, `zoneSheet`) : réussis / tentés, part de nos tirs notés, points par tir comparés à la moyenne, gauche et droite quand tous les tirs de la zone ont leur position, puis « Qui y tire le plus » (5 joueurs, au volume).
+- **« Les plus adroits »** : il faut `ZONE_RANK_MIN` (10) tirs dans la zone pour être classé, et `ZONE_RANK_N` (3) joueurs classés pour que le classement s'ouvre. Avant, la feuille dit où on en est et qui est le plus proche. Le classement se fait sur une adresse prudente (`wilsonLow`, borne basse de Wilson à 1 écart-type) : à adresse égale le plus gros volume passe devant, et un petit échantillon chanceux ne bat pas un gros échantillon solide.
+- **Carte de tirs de la saison** (`shotMapData`, `shotMapCard`, `shotMapImage`, image 1080 × 1920) : le demi-terrain avec chaque tir à son endroit (réussi ou raté), l'adresse par zone, trois constats (zone forte, zone maudite, « là où on s'entête » = la zone peu rentable où l'on tire le plus ; une zone compte à partir de `SHOTMAP_Z_MIN` = 15 tirs) et « Les mains sûres » (3 joueurs, points par tir prudents, à partir de `SHOTMAP_P_MIN` = 20 tirs notés).
+- **Déblocage automatique** : la carte est publiable quand `SHOTMAP_PLAYERS` (5) joueurs ont 10 tirs dans une même zone. Avant, seul le bureau voit le bloc, avec « Voir un aperçu » ; l'image porte alors la mention « APERÇU · DONNÉES ENCORE MINCES » et le podium descend à 10 tirs. Après, tout le monde voit « Créer l'image ».
+- **La maladresse reste collective** : aucun classement des moins adroits, seulement les zones.
+- **Périmètre** : seuls comptent les tirs avec une zone notée, donc les matchs saisis en « Tirs » ou en « Complet ».
+
+Test : `tests/zonedetail.js`.
