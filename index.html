@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-13 13:37';</script>
+window.HS_VERSION = '2026-12-13 21:33';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -507,6 +507,18 @@ textarea.plain{font-family:inherit;font-size:16px;line-height:1.4}
 .lrow .lb i{background:color-mix(in srgb,var(--accent) 80%,var(--panel))}
 .potm{background:linear-gradient(135deg,#15120B 0%,#241D0F 100%)}
 .tile.acc{background:color-mix(in srgb,var(--accent) 13%,var(--panel));color:var(--fg);border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line))} .tile.acc .k{color:var(--accent-ink)} .tile.acc .v,.tile.acc b{color:var(--accent-ink)} .tile.acc .s{color:var(--muted)}
+/* ---- Vérification de mise en page du 13 déc. 2026 (320 à 390 px) : rien ne déborde de sa case */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.advt td:first-child{max-width:30vw;overflow:hidden;text-overflow:ellipsis}
+.mini span{overflow-wrap:anywhere;hyphens:auto}
+.pal small{white-space:normal}
+.tile .k{overflow-wrap:anywhere}
+.row:has(>h2.grow){flex-wrap:wrap;row-gap:6px}.row>h2.grow{min-width:0;overflow-wrap:anywhere}
+.tiles.t3 .v{font-size:clamp(18px,5.6vw,28px)}
+.gbest>div{min-width:0}.gbest>div>*{min-width:0;overflow-wrap:anywhere}
+@media (max-width:340px){.gbest{grid-template-columns:1fr}.tiles:not(.t3){grid-template-columns:repeat(2,minmax(0,1fr))!important}.tiles:not(.t3) .tile{padding:10px}.tiles:not(.t3) .tile .v{font-size:26px}.tiles>.tile{min-width:0}}
+.tile .s{overflow-wrap:anywhere}
+#mySeason .grow>.muted.small{letter-spacing:.04em;overflow-wrap:anywhere}
 /* Fréquentation : les neuf colonnes tiennent sur un téléphone, sans défilement */
 table.aud{table-layout:fixed}table.aud th,table.aud td{padding:9px 2px;font-size:14px;overflow:hidden;text-overflow:clip}table.aud th{font-size:12px;letter-spacing:0;text-transform:none;cursor:default}table.aud th:first-child,table.aud td:first-child{width:19%;position:static}table.aud tr.tot td{font-weight:800;border-bottom:2px solid var(--line)}
 /* Face-à-face et onglet « Moi » */
@@ -522,7 +534,7 @@ body:not(:has(.lvc)) .btn.sm{min-height:44px} body:not(:has(.lvc)) .seg button{m
 body:not(:has(.lvc)) #main summary.small,body:not(:has(.lvc)) #main summary.muted{padding-block:13px!important}
 body:not(:has(.lvc)) .hchip{min-height:44px} body:not(:has(.lvc)) #main select{min-height:44px}
 body:not(:has(.lvc)) .hkick,body:not(:has(.lvc)) .seg.sub button{font-size:14px} body:not(:has(.lvc)) .meseg button,body:not(:has(.lvc)) .letter{font-size:16px} body:not(:has(.lvc)) .hchip i,body:not(:has(.lvc)) .hstats .num i{font-size:20px}
-body:not(:has(.lvc)) .pgband b,body:not(:has(.lvc)) .tile .v{font-size:32px} body:not(:has(.lvc)) #hello .hi{font-size:32px} body:not(:has(.lvc)) .hero .nm{font-size:26px} body:not(:has(.lvc)) .wl li{font-size:16px}
+body:not(:has(.lvc)) .pgband b{font-size:32px} body:not(:has(.lvc)) #hello .hi{font-size:32px} body:not(:has(.lvc)) .hero .nm{font-size:26px} body:not(:has(.lvc)) .wl li{font-size:16px}
 body:not(:has(.lvc)) tr[data-act]>td{height:44px}
 .pill[data-act="theme"]{position:relative} .pill[data-act="theme"]::after{content:'';position:absolute;inset:-10px -4px}
 </style>
@@ -2337,6 +2349,7 @@ function leadersCard(ss,label,sx){ const rows=Object.values(ss.pl); if(!rows.len
   if(!isDay){ const ch=[...rows].sort((a,b)=>(b.chp||0)-(a.chp||0)||b.w-a.w)[0]; if(ch&&ch.gp) L.push(['🏆','Championnat · 2 pts V, 1 pt D, au prorata des minutes',pname(ch.id),fmt1(ch.chp||0)+' pts ('+ch.w+' V · '+(ch.gp-ch.w)+' D)']); const im=[...rows].filter(r=>r.min>0).sort((a,b)=>b.min-a.min)[0]; if(im) L.push(['🦾','Iron Man · le plus de minutes sur le terrain',pname(im.id),Math.round(im.min/60000)+' min']); }
   return `<div class="card"><h2>Récompenses <span class="muted" style="font-size:16px;font-family:var(--body);font-weight:500">${esc(label)}</span></h2><p class="muted small" style="margin-top:-4px">MVP = meilleure note sur 10 du jour (points, passes, poids dans l'équipe, victoires).</p>${L.map(a=>`<div class="lead"><div class="ico">${a[0]}</div><div><div class="who">${esc(a[2])}</div><div class="what">${a[1]}</div></div><div class="big num">${esc(a[3])}</div></div>`).join('')}</div>`; }
 
+const PCT_IN=36; // jauge du pack : en dessous de ce pourcentage, le libellé « N % du pack » ne tient pas dans la barre, il passe à droite
 const LROW_FULL=5; // classement : les 5 premiers en cartes, les suivants en lignes fines
 function vStats(){
   if(['month','quarter','all'].includes(S.period)) S.period='season';
@@ -2502,7 +2515,9 @@ function cashSvg(ser,opts){ const W=360,H=190,L=44,R=14,T=26,B=28; const all=[..
   ${months.map(m=>lab(xi(m.d),H-10,m.l,'tick'))}
   <line x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${T-6}" y2="${H-B}" class="today"/>${lab(tx,T-10,"aujourd'hui",'tick')}
   <path d="${path(ser.proj)}" class="proj"/><path d="${path(ser.pts)}" class="real"/>
-  ${(()=>{ let out=''; if(lastReal){ const x=xi(lastReal.d), y=yi(lastReal.v); const a=x>W-90?'end':'start'; out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" class="now"/>`+lab(a==='end'?x-7:x+7,Math.max(T+8,y-8),fmt(lastReal.v),'vlab',a); }
+  ${(()=>{ let out=''; if(lastReal){ const x=xi(lastReal.d), y=yi(lastReal.v); /* l'étiquette du solde se pose là où aucune courbe ne la traverse : on essaie les quatre coins autour du point */ const tw=fmt(lastReal.v).length*7.2, samples=[]; for(const a of [ser.pts,ser.proj]) for(let i=1;i<a.length;i++){ const x1=xi(a[i-1].d),y1=yi(a[i-1].v),x2=xi(a[i].d),y2=yi(a[i].v); const n=Math.max(2,Math.ceil(Math.hypot(x2-x1,y2-y1)/3)); for(let k=0;k<=n;k++) samples.push([x1+(x2-x1)*k/n,y1+(y2-y1)*k/n]); }
+      const cands=[['start',x+7,y-8],['end',x-7,y-8],['end',x-7,y+16],['start',x+7,y+16],['end',x-7,y-20],['end',x-9,y+30],['middle',x,y+30],['start',x+9,y+30]].map(([a,lx,ly])=>{ ly=Math.min(H-B-4,Math.max(T+8,ly)); const x0=a==='end'?lx-tw:a==='middle'?lx-tw/2:lx, x1=x0+tw; const out=x0<L||x1>W-2?50:0; const hit=samples.filter(([sx,sy])=>sx>=x0-2&&sx<=x1+2&&sy>=ly-11&&sy<=ly+3).length; return {a,lx,ly,cost:hit+out}; }); const best=cands.reduce((m,c)=>c.cost<m.cost?c:m,cands[0]);
+      out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" class="now"/>`+lab(best.lx,best.ly,fmt(lastReal.v),'vlab',best.a); }
     ser.marks.forEach((m,i)=>{ const x=xi(m.d), y=yi(m.v); out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="mark ${m.real?'r':''}"/>`+lab(x,Math.min(H-B-6,y+14),String(i+1),'mnum'); }); return out; })()}
   ${endP&&opts.showEnd?`<circle cx="${xi(endP.d).toFixed(1)}" cy="${yi(endP.v).toFixed(1)}" r="4.5" class="end ${endP.v<0?'bad':''}"/>${(()=>{ let y=Math.max(T+8,yi(endP.v)-10); if(lastReal&&Math.abs(xi(lastReal.d)-xi(endP.d))<110&&Math.abs(Math.max(T+8,yi(lastReal.v)-8)-y)<15) y=yi(endP.v)+18<H-B?yi(endP.v)+18:y-15; return lab(xi(endP.d)+4,y,fmt(endP.v),'vlab','end'); })()}`:''}
   </svg>${endP&&opts.showEnd?`<div class="small" style="margin-top:4px"><b style="color:${endP.v<0?'var(--bad)':'var(--good)'}">●</b> ${esc(opts.endLabel||'Fin de saison prévue')} : <b>${fmt(endP.v)}</b>${opts.endNote?' '+esc(opts.endNote):''}${opts.endPct!=null?`, soit ${opts.endPct} % du prochain pack`:''}</div>`:''}${ser.marks.length?`<div class="small muted" style="margin-top:2px;line-height:1.5">${ser.marks.map((m,i)=>`<div><b style="color:${m.real?'var(--ink)':'var(--accent)'}">${i+1}</b> ${esc(fmtShort(m.d))} · ${esc(m.l)}${m.sub?' · '+esc(m.sub):''}${m.real?'':' <span style="opacity:.7">(prévu)</span>'}</div>`).join('')}</div>`:''}`; }
@@ -2755,7 +2770,7 @@ function vTreasury(){
     // 2. pack
     const pu=100*hu.packDays/packDays, po=100*hu.offered/packDays; const costPerDay=pk.cost/(packDays+hu.offered); const remainPack=Math.max(0,packDays-hu.packDays);
     R.over+=`<details class="fold cardf" data-fold="tpack" ${foldSet().has('tpack')?'open':''} id="packCard"><summary><h2>Le pack d'heures <span class="muted" style="display:block;font-size:14px;font-family:var(--body);font-weight:500">${pk.hours} h = ${packDays} dimanches · ${eur(pk.cost)}</span></h2></summary><div class="fb">
-    <div class="gauge pbar" style="height:18px;position:relative;overflow:visible;margin-top:4px" title="${hu.packDays} dimanches sur le pack, ${hu.offered} offerts"><i class="u" style="width:${Math.min(100,pu)}%"></i><i style="width:${Math.min(100-Math.min(100,pu),po)}%;background:var(--good)"></i><span class="pct ${pu<18?'out':''}" style="left:${pu<18?'calc('+Math.min(100,pu)+'% + 6px)':'calc('+Math.min(100,pu)+'% - 6px)'}">${Math.round(pu)} % du pack</span></div>
+    <div class="gauge pbar" style="height:18px;position:relative;overflow:visible;margin-top:4px" title="${hu.packDays} dimanches sur le pack, ${hu.offered} offerts"><i class="u" style="width:${Math.min(100,pu)}%"></i><i style="width:${Math.min(100-Math.min(100,pu),po)}%;background:var(--good)"></i><span class="pct ${pu<PCT_IN?'out':''}" style="left:${pu<PCT_IN?'calc('+Math.min(100,pu)+'% + 6px)':'calc('+Math.min(100,pu)+'% - 6px)'}">${Math.round(pu)} % du pack</span></div>
     <div class="row small muted" style="justify-content:space-between;margin-top:6px;flex-wrap:wrap;gap:6px"><span>■ ${hu.packDays} joué${hu.packDays>1?'s':''} sur le pack (${hu.used} h${hu.extra?', dont '+hu.extra+' h sup.':''})</span><span><i class="dot" style="background:var(--good)"></i> ${hu.offered} offert${hu.offered>1?'s':''} par le Hoops</span><span>${remainPack} restant${remainPack>1?'s':''}</span></div>
     <div class="tiles" style="margin-top:10px"><div class="tile"><div class="k">Heures consommées</div><div class="v num">${hu.used}<span style="font-size:16px;font-weight:600"> / ${pk.hours} h</span></div><div class="s">chiffre à rapprocher avec le Hoops</div></div><div class="tile"><div class="k">Coût par dimanche</div><div class="v num">${eur(costPerDay)}</div><div class="s">${eur(pk.cost)} ÷ (${packDays} dimanches du pack${hu.offered?' + '+hu.offered+' offert'+(hu.offered>1?'s':''):''}) · baisse à chaque dimanche offert</div></div></div>
     <p class="muted small" style="margin-top:8px">Au-delà du ${packDays}e dimanche joué, les séances passent d'elles-mêmes en « offert ». Dimanches à venir d'ici fin de saison : ${remainSund}${remainSund>remainPack?' (dont '+(remainSund-remainPack)+' au-delà du pack)':''}.</p>

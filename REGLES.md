@@ -733,3 +733,11 @@ Après une vérification de la saisie, les corrections arrivent dans un petit fi
 - **Bureau seulement** : le bouton n'existe pas pour un joueur, et forcer le champ fichier ne fait rien.
 
 Test : `tests/corrfile.js`.
+
+## Vérification de mise en page (13 décembre 2026)
+
+- **Cause du défaut signalé** : une règle du lot du 10 déc. forçait les chiffres des tuiles à 32 px, y compris dans les rangées de trois (`.tiles.t3`), où la taille doit suivre la largeur de l'écran. Les montants de « La caisse » sortaient de leurs cases. La règle est retirée : les tuiles gardent leur taille adaptative.
+- **Contrôle automatique** (`tests/miseenpage.js`) : sur 85 écrans (bureau, joueur, joueur sans photo, visiteur, onglets internes, blocs dépliés, fiches, face-à-face, règles, table de marque) et à 360 et 320 px, aucun texte ne déborde de sa case, ne sort de sa carte, n'est coupé sans « … » ; aucune tuile n'en chevauche une autre ; pas de défilement horizontal. Sur un vrai export : `node tests/miseenpage.js <export.json> <dossier> 360,320,390,412`.
+- **Corrigé au passage** : tableau des stats avancées (`.tablewrap` défile, nom du joueur abrégé), libellés « interceptions » et « prochain : N » qui passent à la ligne, titres de carte avec liste déroulante qui passent sur deux lignes, libellé « N % du pack » placé hors de la barre tant qu'elle est trop courte (`PCT_IN`), carte « Les meilleurs de la saison » et tuiles sur une colonne ou deux en dessous de 340 px.
+- **Courbe de la caisse** : l'étiquette du solde du jour essaie huit positions autour du point et prend celle qu'aucune courbe ne traverse.
+- **Leçon** : le contrôle de débordement des tests ne regardait que la page entière, pas l'intérieur des cases, et mes captures de comparaison ne couvraient pas la trésorerie. Le nouveau test couvre les deux.
