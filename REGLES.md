@@ -796,3 +796,4 @@ Test : `tests/dimanche.js`.
 - **Record d'adresse personnel** : cinquième record de la fiche, à partir de `REC_ADR_MIN` (8) tirs notés dans la journée ; annoncé dans le film quand il tombe.
 
 Test : `tests/norme.js`.
+- **Image du Débrief en deux parties** (`summaryImage(sess,'poster'|'detail')`) : l'ancienne image unique (1 080 × 3 673 le 13 déc.) était illisible sur WhatsApp. **L'affiche** fait 1 080 × 1 920 pile, un écran de téléphone : équipes, MVP, 5 du jour, et le fait du dimanche quand il y en a un ; l'espace libre est réparti entre les blocs. **Le détail** porte le reste : leaders, zoom, jauges, chiffres du jour, résultats, fair-play. Le bouton « Image du Débrief » produit les deux, chacune avec son bouton d'enregistrement. Les résultats des matchs sont dans le détail seulement (choix du bureau).
