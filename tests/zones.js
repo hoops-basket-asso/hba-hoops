@@ -40,8 +40,8 @@ const { chromium } = require('playwright'); const fs=require('fs');
  await q.evaluate(()=>{ const S=window.__hs.S; S.view='stats'; S.period='session'; window.__hs.render(); }); await q.waitForTimeout(400); await q.click('text="Équipes"').catch(()=>{}); await q.waitForTimeout(600);
  E(await q.$('.mboxes .mbox'),'la chronologie affiche le compte rendu des matchs'); E(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'téléphone : pas de débordement');
  // ---- fiche joueur : carte des tirs ouverte par défaut
- await q.evaluate(id=>{ const S=window.__hs.S; S.sheet={type:'detail',pid:id}; window.__hs.render(); },info.reb); await q.waitForTimeout(500);
- const det=await q.evaluate(()=>{ const d=document.querySelector('.sheet details[data-fold="det"]'); return d?{open:d.open,txt:d.textContent}:null; }); E(det&&det.open,'le bloc des stats détaillées est ouvert par défaut'); E(det&&/tirs placés/.test(det.txt),'la carte des tirs de la saison est sur la fiche');
+ await q.evaluate(id=>{ const S=window.__hs.S; S.sheet={type:'detail',pid:id,tab:'all'}; window.__hs.render(); },info.reb); await q.waitForTimeout(500);
+ const det=await q.evaluate(()=>{ const d=document.querySelector('.sheet #shotsBlock'); return d?{open:!!d.offsetParent,txt:d.textContent}:null; }); E(det&&det.open,'le bloc « Ses tirs » est visible sans rien déplier'); E(det&&/tirs placés/.test(det.txt),'la carte des tirs de la saison est sur la fiche');
  E(await q.evaluate(()=>/Ses paliers/.test(document.querySelector('.sheet').textContent)),'le bloc des paliers reste sur la fiche');
  // ---- fiche en image : sans balles perdues
  const fd=await q.evaluate(sid=>JSON.stringify(window.__hs.ficheData(window.__hs.S.me,sid)),info.sid); E(!/Balles perdues/i.test(fd),'la fiche en image ne parle pas des balles perdues');

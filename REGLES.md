@@ -754,3 +754,17 @@ Test : `tests/corrfile.js`.
 
 Test : `tests/zonedetail.js`.
 - **Fiche joueur, « Part de tirs à 3 points »** (14 déc. 2026) : l'ancienne case « Tirs à 3 points · 0 sur 4 » se lisait comme une adresse (0 réussi sur 4 tentés) alors qu'elle donnait la part de ses tirs pris à 3 points. Elle s'appelle maintenant « Part de tirs à 3 points », affiche un pourcentage et « N de ses M tirs avec zone », et ne dit rien sous 10 tirs avec zone (« à partir de 10 tirs avec zone (4 pour l'instant) »).
+
+## Fiche joueur en trois onglets (14 décembre 2026)
+
+- **Onglets** (`#ficheTabs`, `sh.tab`) : **Résumé** (`season`, par défaut : alertes, présences / points / victoires, courbe de note, d'où vient la note), **Son jeu** (`game` : activité, tirs, moyennes, jeu collectif, duos), **Parcours** (`history` : paliers, records, victoires / défaites, présences, sanctions). Rien n'a été supprimé : tout est rangé. `sh.tab==='all'` affiche les trois à la suite ; ce n'est pas proposé dans l'appli, les tests s'en servent.
+- **Portes** (`ficheDoor`, `ficheHooks`, `#ficheDoors`) : en bas de chaque onglet, une carte vers chacun des deux autres, avec une accroche tirée des chiffres du joueur (« Rebondeur : 3 rebonds par match », « Record : 12 points le 18 oct. · 9 dimanches joués »). La porte ouvre l'onglet et remonte en haut.
+- **Son activité** (`activityData`, `activityCard`, `actHead`) : rebonds, rebonds offensifs, interceptions, contres, passes par balle perdue. Chiffres **par match saisi en complet**, jamais en total. Chaque ligne est une barre : remplie jusqu'à la valeur du joueur (pleine = le meilleur du groupe), avec un repère à la médiane ; orange au-dessus de la médiane, gris en dessous.
+  - Le joueur entre dans le groupe de comparaison à partir de `ACT_MIN` (5) matchs complets, comptés comme partout ailleurs (dans l'effectif, et sur le terrain si le match est chronométré). En dessous, les barres sont verrouillées et la carte dit ce qui est déjà noté.
+  - Le rang (« 👑 1er », « 3e ») n'est affiché que pour le premier tiers du groupe, et jamais pour une valeur nulle. Les autres voient seulement leur barre face à la médiane.
+  - « Passes par balle perdue » = passes ÷ balles perdues (÷ 1 s'il n'en a perdu aucune), à partir de `ACT_ATR_MIN` (4) passes + pertes notées. Une ligne dont le meilleur du groupe est à zéro (souvent les contres) n'est pas affichée.
+  - Le titre (`ACT_TAG` : Rebondeur, Chasseur de rebonds offensifs, Voleur de ballons, Protecteur du cercle, Gestionnaire) est sa meilleure ligne s'il y est dans le premier tiers ; sinon « Joueur d'équilibre ».
+- **Détail au clic** : une barre ouvre le classement du groupe sur cette ligne (`act`, `actSheet` : top 5, sa ligne surlignée, sa position s'il est plus bas). Une zone du demi-terrain ouvre la feuille de zone avec **sa ligne en tête** (`#zoneMe` : ses réussis / tentés, son rang au volume, le groupe). Dans les deux cas « ← Retour à la fiche » ramène à la fiche, sur le même onglet (`sh.back`).
+- **Ses tirs** : le bloc n'est plus replié. Quand les barres d'activité sont affichées, les petits totaux rebonds / interceptions / balles perdues ne sont pas répétés dessous.
+
+Test : `tests/fiche3.js`.

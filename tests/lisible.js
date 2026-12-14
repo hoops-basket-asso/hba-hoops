@@ -16,7 +16,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
    S.statsSeg='top'; h.render(); o.partial=/Saisie partielle/.test(document.querySelector('#main').textContent);
    S.view='players'; S.pFilter='all'; h.render(); o.pnote=document.querySelectorAll('#plist .pnote').length; o.ptsCol=/\d+\s*pts\s*$/m.test([...document.querySelectorAll('#plist .big')].map(x=>x.textContent).join('\n'));
    S.view='home'; h.render(); o.streak=h.streakOf?h.streakOf(me):-1; o.hStreak=!!document.querySelector('#hStreak'); o.tileWord=!!document.querySelector('#mySeason .tile.acc .nlw'); o.chips=document.querySelectorAll('#myLast .mchip').length;
-   S.sheet={type:'detail',pid:me}; h.render(); const sh=document.querySelector('.sheet'); o.curve=!!sh.querySelector('#noteCurve'); o.brk=sh.querySelectorAll('#noteBreak .nbrow').length; o.duo=!!sh.querySelector('[data-fold="duo"]');
+   S.sheet={type:'detail',pid:me,tab:'all'}; h.render(); const sh=document.querySelector('.sheet'); o.curve=!!sh.querySelector('#noteCurve'); o.brk=sh.querySelectorAll('#noteBreak .nbrow').length; o.duo=!!sh.querySelector('[data-fold="duo"]');
    S.sheet=null; const sid=Object.values(S.sessions).filter(s=>s.status==='closed').sort((a,b)=>a.date<b.date?1:-1)[0].id; const c=await h.myCardImage(me,sid); o.card=c?[c.width,c.height]:null;
    S.unlocked=true; S.view='treasury'; h.render(); o.verdict=(document.querySelector('#cashVerdict')||{}).textContent||'';
    return o; });
