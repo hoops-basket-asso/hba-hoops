@@ -783,3 +783,16 @@ Test : `tests/fiche3.js`.
 - **Ménage** : 7 fonctions jamais appelées et le style `.pcard` retirés (1,5 Ko). Les 11 générateurs d'images pèsent 86 Ko sur 908 : aucun retrait sans chiffres d'usage.
 
 Test : `tests/dimanche.js`.
+
+## La norme du dimanche : comparer une séance aux autres (14 décembre 2026)
+
+- **Principe.** Le collectif se compare en taux, jamais en totaux : un match s'arrête à 12 points ou 9 minutes, donc les points par match ne distinguent pas un dimanche d'un autre (15 à 18 sur toute la saison). Le joueur, lui, se lit sur la séance entière, en totaux ; le ladder et les trophées restent par match.
+- **Une fiche par séance** (`sessProfile`) : adresse (réussis / tentés sur les matchs en Tirs ou Complet), passes pour 10 paniers, part de paniers à 3 points, écart moyen au score, meilleur total de points. Le bloc de Stats, l'image du Débrief, le film et les records lisent tous dedans. Ajouter un chiffre = une ligne dans `SN`.
+- **Seuils** : `SN_MATCHES` (3) matchs pour qu'une séance compte ; `SN_SHOTS` (60) tirs notés pour parler d'adresse ; sous `SN_AST_FLOOR` (2) passes pour 10 paniers, la table ne notait pas les passes : la séance est absente de cette comparaison. Une séance saisie en simple est absente de l'adresse, jamais comptée comme mauvaise. Le match à 100 n'entre pas dans les jauges.
+- **Ouverture d'une jauge** : `SN_MIN` (5) dimanches notés, celui du jour compris. Avant, la ligne est grise et dit « N dimanches notés sur 5 ». Elle s'ouvre seule.
+- **« D'habitude »** = la moyenne des `SN_WIN` (5) dimanches notés précédents. États : record (bat le meilleur dimanche précédent d'au moins `SN_REC`, 5 %), au-dessus ou en dessous (écart d'au moins `SN_NET`, 15 %), dans la norme. Pour l'écart moyen, plus bas = plus serré ; les mots sont neutres (« plus serré », « plus large »).
+- **Le fait du dimanche** (`sessNorm().fact`) : un seul, et seulement pour un record. Ordre : record de points d'un joueur sur un dimanche (tous formats, au moins 5 % au-dessus), puis adresse, passes, paniers à 3 points, matchs les plus serrés. Un simple « au-dessus » reste une pastille sur sa ligne. Simulé sur la saison : 2 faits sur les 4 dimanches éligibles (29 nov. et 13 déc.).
+- **Où ça s'affiche** : Stats → séance → Récompenses, bloc « Ce dimanche face aux autres » (`normCard`, une jauge par chiffre : un point par dimanche, le trait = d'habitude, le point orange = ce dimanche ; un tap ouvre la saison, feuille `norm`) ; l'image du Débrief (bandeau du fait + jauges ouvertes) ; le film (diapo `norme`, seulement s'il y a un fait, avec la part du joueur). Rien sur l'accueil.
+- **Record d'adresse personnel** : cinquième record de la fiche, à partir de `REC_ADR_MIN` (8) tirs notés dans la journée ; annoncé dans le film quand il tombe.
+
+Test : `tests/norme.js`.
