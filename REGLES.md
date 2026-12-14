@@ -768,3 +768,18 @@ Test : `tests/zonedetail.js`.
 - **Ses tirs** : le bloc n'est plus replié. Quand les barres d'activité sont affichées, les petits totaux rebonds / interceptions / balles perdues ne sont pas répétés dessous.
 
 Test : `tests/fiche3.js`.
+
+## Le dimanche : « Qui es-tu ? », relecture de la saisie, niveau de saisie (14 décembre 2026)
+
+- **« Qui es-tu ? »** (`whoDay`, `whoOn`, `whoCard`, `setMe`) : pour un visiteur qui n'a pas choisi son nom, la question passe tout en haut de l'accueil le jour d'une séance (en cours, préparée ou clôturée le jour même) et `WHO_DAYS` (1) jour après. Les joueurs du jour sont en pastilles : un tap identifie. La liste complète reste dessous. « Je regarde seulement » range la carte pour la journée (`hs-who-off`). Le choix habituel dans le bandeau d'accueil n'est alors pas répété.
+  - **Lien `?moi=1`** : affiche la carte quel que soit le jour. Bouton « Lien Qui es-tu ? » dans les outils du bureau (partage ou copie). Sans effet pour quelqu'un de déjà identifié.
+  - Rien ne change sur le fond : le choix est mémorisé sur l'appareil seulement, et seul le bureau ajoute des noms.
+- **Relecture de la saisie** (`entryChecks`, feuille `chk`, `chkLine`) : à la clôture et dans « Journal des matchs », l'appli signale les lignes qui ressemblent à une erreur de doigt. Elle ne corrige rien seule. Chaque ligne a « Corriger » (ouvre la ligne dans le journal, puis revient à la liste) et « C'est bon » (gardé dans la séance, champ `chkOk`, bureau seulement).
+  - Doublon : même action, même joueur, à `CHK_DUP_MS` (2 s) ou moins. Deux fautes de la même équipe, deux joueurs, à `CHK_FOUL_MS` (3 s) ou moins. Deux lancers collés à un panier du même joueur (`CHK_AND1_MS`, 25 s) : and-one probable. Passe sans panier juste avant, ou passe à soi-même. En complet seulement : rebond sans tir raté avant, interception sans balle perdue en face. Joueur hors du terrain (si le 5 est renseigné). `CHK_STOP_N` (4) actions ou plus au même instant du chrono : chrono resté arrêté, signalé mais non rattrapable.
+  - Calé sur la saison : 11 séances, environ 3 400 actions, 20 lignes signalées, dont le doublon et l'and-one connus du 13 décembre. Les lignes ajoutées après coup ne sont pas contrôlées.
+- **Coût de la saisie allégée** (`simpleCost`) : quand une séance mélange des matchs en complet et d'autres non, l'appli estime les actions hors points non notées, d'après la moyenne des matchs en complet du même jour (arrondi à 5). Affiché à la clôture et dans le journal.
+- **Rappel du niveau** (`#lvlWarn`, action `lvl-back`) : entre deux matchs, si le niveau de saisie est plus bas que celui d'un match déjà joué ce jour-là, un bandeau le dit avec un bouton pour repasser au niveau le plus haut. Le niveau du match précédent était déjà repris par défaut : le trou venait d'un passage en simple jamais annulé.
+- **Chrono arrêté** : l'alerte « touchez ▶ » comptait seulement les paniers. Elle compte aussi les tirs ratés, rebonds, balles perdues, interceptions et contres (deuxième action chrono arrêté).
+- **Ménage** : 7 fonctions jamais appelées et le style `.pcard` retirés (1,5 Ko). Les 11 générateurs d'images pèsent 86 Ko sur 908 : aucun retrait sans chiffres d'usage.
+
+Test : `tests/dimanche.js`.
