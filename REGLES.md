@@ -753,3 +753,4 @@ Test : `tests/corrfile.js`.
 - **Périmètre** : seuls comptent les tirs avec une zone notée, donc les matchs saisis en « Tirs » ou en « Complet ».
 
 Test : `tests/zonedetail.js`.
+- **Fiche joueur, « Part de tirs à 3 points »** (14 déc. 2026) : l'ancienne case « Tirs à 3 points · 0 sur 4 » se lisait comme une adresse (0 réussi sur 4 tentés) alors qu'elle donnait la part de ses tirs pris à 3 points. Elle s'appelle maintenant « Part de tirs à 3 points », affiche un pourcentage et « N de ses M tirs avec zone », et ne dit rien sous 10 tirs avec zone (« à partir de 10 tirs avec zone (4 pour l'instant) »).

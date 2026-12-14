@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-13 22:22';</script>
+window.HS_VERSION = '2026-12-14 14:25';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -1388,7 +1388,8 @@ function shotFacts(zs){ if(!zs||!zs.n) return null; const z=zs.z; const made=ZKE
 function shotFactsHtml(zs){ const f=shotFacts(zs); if(!f) return ''; const z=zs.z; const nm=ks=>ks.map(k=>ZART[k]).join(' et '); const L=[];
   L.push(f.top?`<div><span class="k">Zone la plus utilisée</span><b>${nm(f.top.keys)}</b><span class="muted small">${f.top.a} tirs sur ${f.n} · ${Math.round(100*f.top.a/f.n)} %${f.top.keys.length>1?' chacune':''}</span></div>`:`<div><span class="k">Zone la plus utilisée</span><span class="muted small">à partir de ${ZONE_MIN} tirs avec zone (${f.n} pour l'instant)</span></div>`);
   L.push(f.best?`<div><span class="k">Zone la plus adroite</span><b>${nm(f.best.keys)}</b><span class="muted small">${f.best.keys.map(k=>z[k][0]+'/'+z[k][1]).join(' et ')} · ${Math.round(100*f.best.p)} %${f.best.rows===1?' · seule zone à '+SHOT_MIN+' tirs et plus':''}</span></div>`:`<div><span class="k">Zone la plus adroite</span><span class="muted small">à partir de ${SHOT_MIN} tirs dans une même zone</span></div>`);
-  L.push(`<div><span class="k">Tirs à 3 points</span><b>${f.a3} sur ${f.n}</b><span class="muted small">${f.n>=SHOT_MIN?Math.round(100*f.a3/f.n)+' % des tirs avec zone':'tirs avec zone'}</span></div>`);
+  // Part de ses tirs pris à 3 points (pas son adresse à 3 points) : dite seulement à partir de SHOT_MIN tirs avec zone, et libellée sans ambiguïté.
+  L.push(f.n>=SHOT_MIN?`<div><span class="k">Part de tirs à 3 points</span><b>${Math.round(100*f.a3/f.n)} %</b><span class="muted small">${f.a3} de ses ${f.n} tirs avec zone</span></div>`:`<div><span class="k">Part de tirs à 3 points</span><span class="muted small">à partir de ${SHOT_MIN} tirs avec zone (${f.n} pour l'instant)</span></div>`);
   return `<div class="zfacts" id="zoneFacts">${L.join('')}</div>`; }
 // Saisie au terrain (essai, niveau Complet, écran large) : on touche la zone du tir sur le terrain, puis le tireur (réussi ou raté).
 // La zone donne la valeur (2 ou 3 points) et se note sur le tir (champ z). Le reste de la table ne change pas : passe, rebond, lancers, fautes, annulation.
