@@ -813,3 +813,12 @@ Test : `tests/norme.js`.
 - **Fautes** : à la table au terrain, le bouton F est neutre (dix boutons rouges ne signalaient plus rien) et les fautes du joueur sont des pastilles orange à côté de son nom. Pas de rouge « à la limite » : nos règles n'ont pas de limite de fautes personnelles.
 - **Relecture dès la fin du match** (`#chkLast`) : entre deux matchs, le bureau voit « N lignes à vérifier sur le match X » et la feuille de relecture limitée à ce match. Les contrôles sont ceux de la clôture.
 - « Tir raté sorti » existait déjà (bouton du bandeau de rebond, action `out` avec `miss`) : rien à ajouter.
+
+## Capitaine de la saison (15 décembre 2026)
+
+- Nouveau trophée de la course, une petite distinction de fin de saison. Les capitaines choisissent leurs joueurs à tour de rôle parmi les présents : le bilan de leurs équipes dit ce qu'ils ont composé et mené.
+- **Critère** : le meilleur pourcentage de victoires avec ses équipes (`captainStats`, `captainAward`). **Seuil** : `CAP_MIN` (4) dimanches comme capitaine. **Départage** : dimanches finis premier, puis écart de points. Le match à 100 et les séances au classement approximatif ne comptent pas.
+- Il s'affiche avec les autres dans Stats → Saison → Trophées et suit les mêmes règles de clôture et de proclamation. Sous le seuil, il est listé dans « pas encore attribués ».
+- Écarté : « faire mieux que le niveau de l'équipe ». Comme le capitaine compose lui-même son équipe, ce critère aurait puni celui qui choisit bien.
+
+Test : `tests/capitaine.js`.
