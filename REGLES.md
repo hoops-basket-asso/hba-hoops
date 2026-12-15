@@ -813,3 +813,13 @@ Test : `tests/norme.js`.
 - **Fautes** : à la table au terrain, le bouton F est neutre (dix boutons rouges ne signalaient plus rien) et les fautes du joueur sont des pastilles orange à côté de son nom. Pas de rouge « à la limite » : nos règles n'ont pas de limite de fautes personnelles.
 - **Relecture dès la fin du match** (`#chkLast`) : entre deux matchs, le bureau voit « N lignes à vérifier sur le match X » et la feuille de relecture limitée à ce match. Les contrôles sont ceux de la clôture.
 - « Tir raté sorti » existait déjà (bouton du bandeau de rebond, action `out` avec `miss`) : rien à ajouter.
+
+## Table au terrain, version 2 : un terrain plus grand, où rien ne recouvre rien (15 décembre 2026)
+
+- **Le terrain est dessiné avec ses vraies lignes** : ligne à 3 points, raquette, cercle des lancers, demi-cercle sous le panier, rond central. Les zones gardent leurs formes (`CRT_SHAPES`) ; les limites entre zones à 3 points (corner, 45°, axe) sont en pointillé.
+- **Plus grand** : étiré de `CRT_K` (1,16) en hauteur, colonnes de joueurs un peu plus étroites, ligne « X attaque » passée dans le terrain. Sur une tablette de 1200 × 750 : 752 × 467 au lieu de 742 × 394, soit 19 % de surface en plus. Les cercles sont légèrement ovales : la taille des cibles passe avant les proportions.
+- **La couleur a trois rôles** : la teinte de l'équipe dit la valeur du tir (`CRT_OP` : raquette soutenue, mi-distance moyenne, tout le 3 points sombre) ; le blanc dessine les lignes ; l'orange est réservé à ce qu'on vient de toucher (zone choisie, dernier tir cerclé) et au panier. Une équipe en noir est éclaircie sur le terrain, sinon les trois teintes se confondent.
+- **Les `CRT_SHOTS` (15) derniers tirs** restent marqués à l'endroit du doigt : point = réussi, croix = raté.
+- **Rangée du bas unique** : dernière action (la toucher ouvre sa correction), Annuler, Lancer franc, Contre, plein écran, ⋯. Boutons de 56 px. **Le choix du tireur prend la place de cette rangée** (✓ et ✗ de 54 px) : il ne s'ouvre plus par-dessus l'écran, le terrain reste entièrement visible et rien ne bouge au-dessus.
+- « Inverser » devient un bouton rond ⇄ en haut du terrain, sur la ligne médiane.
+- **Animations** : la marque du tir apparaît en grossissant (0,26 s), l'anneau du dernier tir se pose une fois (0,7 s). Rien ne boucle ; tout est coupé si l'appareil demande moins d'animations.
