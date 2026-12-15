@@ -842,4 +842,4 @@ Test : `tests/capitaine.js`.
 
 Test : `tests/temps.js`.
 - **Sur la saison ou un mois** (`timeBoardSeason`, Stats → Saison → Classement, en bas, carte repliée, bureau seulement) : dimanches chronométrés, temps cumulé en barres, moyenne par dimanche joué. Un dimanche compte dès que le 5 de départ ou des changements y sont saisis.
-- **Colonne « Min » du tableau du classement** : réservée au bureau elle aussi. Elle était visible de tous depuis l'origine ; elle donnait déjà le temps de chacun côte à côte, sur la séance comme en cumul.
+- **Colonne « Min » du tableau du classement** : visible de tous, comme depuis l'origine (cachée quelques heures le 15 décembre, puis remise : « il n'y a pas de gros enjeu »). Les cartes « Temps de jeu · vue du bureau », elles, restent au bureau.
