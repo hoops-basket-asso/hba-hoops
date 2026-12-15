@@ -814,12 +814,11 @@ Test : `tests/norme.js`.
 - **Relecture dès la fin du match** (`#chkLast`) : entre deux matchs, le bureau voit « N lignes à vérifier sur le match X » et la feuille de relecture limitée à ce match. Les contrôles sont ceux de la clôture.
 - « Tir raté sorti » existait déjà (bouton du bandeau de rebond, action `out` avec `miss`) : rien à ajouter.
 
-## Table au terrain, version 2 : un terrain plus grand, où rien ne recouvre rien (15 décembre 2026)
+## Capitaine de la saison (15 décembre 2026)
 
-- **Le terrain est dessiné avec ses vraies lignes** : ligne à 3 points, raquette, cercle des lancers, demi-cercle sous le panier, rond central. Les zones gardent leurs formes (`CRT_SHAPES`) ; les limites entre zones à 3 points (corner, 45°, axe) sont en pointillé.
-- **Plus grand** : étiré de `CRT_K` (1,16) en hauteur, colonnes de joueurs un peu plus étroites, ligne « X attaque » passée dans le terrain. Sur une tablette de 1200 × 750 : 752 × 467 au lieu de 742 × 394, soit 19 % de surface en plus. Les cercles sont légèrement ovales : la taille des cibles passe avant les proportions.
-- **La couleur a trois rôles** : la teinte de l'équipe dit la valeur du tir (`CRT_OP` : raquette soutenue, mi-distance moyenne, tout le 3 points sombre) ; le blanc dessine les lignes ; l'orange est réservé à ce qu'on vient de toucher (zone choisie, dernier tir cerclé) et au panier. Une équipe en noir est éclaircie sur le terrain, sinon les trois teintes se confondent.
-- **Les `CRT_SHOTS` (15) derniers tirs** restent marqués à l'endroit du doigt : point = réussi, croix = raté.
-- **Rangée du bas unique** : dernière action (la toucher ouvre sa correction), Annuler, Lancer franc, Contre, plein écran, ⋯. Boutons de 56 px. **Le choix du tireur prend la place de cette rangée** (✓ et ✗ de 54 px) : il ne s'ouvre plus par-dessus l'écran, le terrain reste entièrement visible et rien ne bouge au-dessus.
-- « Inverser » devient un bouton rond ⇄ en haut du terrain, sur la ligne médiane.
-- **Animations** : la marque du tir apparaît en grossissant (0,26 s), l'anneau du dernier tir se pose une fois (0,7 s). Rien ne boucle ; tout est coupé si l'appareil demande moins d'animations.
+- Nouveau trophée de la course, une petite distinction de fin de saison. Les capitaines choisissent leurs joueurs à tour de rôle parmi les présents : le bilan de leurs équipes dit ce qu'ils ont composé et mené.
+- **Critère** : le meilleur pourcentage de victoires avec ses équipes (`captainStats`, `captainAward`). **Seuil** : `CAP_MIN` (4) dimanches comme capitaine. **Départage** : dimanches finis premier, puis écart de points. Le match à 100 et les séances au classement approximatif ne comptent pas.
+- Il s'affiche avec les autres dans Stats → Saison → Trophées et suit les mêmes règles de clôture et de proclamation. Sous le seuil, il est listé dans « pas encore attribués ».
+- Écarté : « faire mieux que le niveau de l'équipe ». Comme le capitaine compose lui-même son équipe, ce critère aurait puni celui qui choisit bien.
+
+Test : `tests/capitaine.js`.
