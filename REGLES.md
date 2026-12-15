@@ -841,3 +841,5 @@ Test : `tests/capitaine.js`.
 - Vérifié sur le 13 décembre : 388 actions, aucune par un joueur que l'appli croyait sur le banc ; temps de 11 à 58 minutes selon les joueurs. Avant le 8 novembre, le 5 de départ n'était pas saisi : pas de temps fiable.
 
 Test : `tests/temps.js`.
+- **Sur la saison ou un mois** (`timeBoardSeason`, Stats → Saison → Classement, en bas, carte repliée, bureau seulement) : dimanches chronométrés, temps cumulé en barres, moyenne par dimanche joué. Un dimanche compte dès que le 5 de départ ou des changements y sont saisis.
+- **Colonne « Min » du tableau du classement** : réservée au bureau elle aussi. Elle était visible de tous depuis l'origine ; elle donnait déjà le temps de chacun côte à côte, sur la séance comme en cumul.
