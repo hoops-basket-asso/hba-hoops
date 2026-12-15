@@ -832,3 +832,12 @@ Test : `tests/norme.js`.
 - Écarté : « faire mieux que le niveau de l'équipe ». Comme le capitaine compose lui-même son équipe, ce critère aurait puni celui qui choisit bien.
 
 Test : `tests/capitaine.js`.
+
+## Temps de jeu (15 décembre 2026)
+
+- Le temps de jeu vient du 5 de départ et des changements saisis (`r.min`, `r.tGp`). `minTxt(r)` : rien si aucun de ses matchs n'est chronométré, « ≈ » si une partie seulement l'est.
+- **Chacun voit le sien** : sur sa carte du dimanche à l'accueil (ligne « N min sur le terrain », sortie du volet replié), sur la fiche en image (« 5 matchs joués · 38 min ») et dans le film (« 38 minutes sur le terrain »). Pas sur l'affiche du Débrief.
+- **La vue de tous les temps est réservée au bureau** (`timeBoard`, Stats → séance → Équipes, carte repliée) : matchs, minutes en barres, points pour 10 minutes (à partir de 5 minutes jouées). Décision du bureau : le temps de jeu comparé entre joueurs est une information sensible dans un groupe loisir.
+- Vérifié sur le 13 décembre : 388 actions, aucune par un joueur que l'appli croyait sur le banc ; temps de 11 à 58 minutes selon les joueurs. Avant le 8 novembre, le 5 de départ n'était pas saisi : pas de temps fiable.
+
+Test : `tests/temps.js`.
