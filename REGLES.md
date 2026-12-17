@@ -941,3 +941,16 @@ Test : `tests/temps.js`.
 - Lecture et écriture : bureau uniquement (règle `match /voice/{id}` dans `firestore.rules`). Le texte n'est jamais public.
 - Sur un autre appareil, les journaux de la séance qui manquent sont récupérés à l'ouverture, et les actions sont recalculées.
 - La fenêtre de la voix indique l'état : sauvegardé à telle heure, refusé (règle manquante), ou gardé sur l'appareil seulement (marqueur sans compte bureau).
+
+### Lexique du commentaire de basket
+
+- L'appli ramène les synonymes et les anglicismes aux mots qu'elle connaît, avant de lire la phrase :
+  - **tirs** : floater, step-back, fadeaway, pull-up, jump shot, tir en suspension, bras roulé ; lay-up, double pas, claquette (dans la raquette) ; dunk, smash, alley-oop (comptés marqués) ; tir primé, derrière l'arc, longue distance (3 points) ;
+  - **résultat** : ficelle, filoche, swish, ça rentre, c'est dedans, fait mouche, inscrit (marqué) ; air ball, brique (tir raté) ; ça sort, ça ressort, trop court, trop long, gamelle (raté) ;
+  - **passes** : kick-out, extra passe, renversement, main à main, caviar, offrande, assist, lob, alimente, écarte, trouve, transmet, donne, sert, ressort, décale ;
+  - **pertes et récupérations** : turnover, perd la balle, marcher, reprise de dribble, retour en zone, 3 secondes, passage en force (balle perdue) ; steal, vole / pique / chipe la balle (interception) ; block, bâche (contre) ;
+  - **zones** : 0 degré (corner) ; tête de raquette, plein axe, face au cercle (axe) ; poste bas, dans la peinture, sous le cercle (raquette) ; à 4 ou 5 mètres (mi-distance) ; gauche et droite.
+- **Étiquettes de jeu.** Chaque action garde, dans le journal, la façon dont elle s'est jouée : drive, kick-out, extra passe, main à main, backdoor, pick and roll, contre-attaque, panier avec la faute, floater, step-back, alley-oop, dunk, lay-up, et le nombre de dribbles annoncé. Elles ne changent aucune statistique officielle.
+- « Panier avec la faute » est un panier, pas une faute du tireur. « Contre-attaque » n'est pas un contre.
+- **Qui subit.** « Cyril contre Hugo », « faute de Cyril sur Hugo » : le prénom introduit par « sur » ou placé après le verbe est celui qui subit, pas l'auteur.
+- Un prénom dit mais pas reconnu (« 3 points de GO ») bloque toute déduction : l'appli demande de qui il s'agit au lieu de deviner.
