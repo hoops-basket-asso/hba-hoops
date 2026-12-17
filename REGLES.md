@@ -904,3 +904,13 @@ Test : `tests/temps.js`.
 - **Déformations corrigées avant lecture** : « tiens / tire / pierre de… » = tir ; « tu es raté » = tir raté ; « tu as mis distance » = tir à mi-distance ; « shot / chute / chauds » = shoot ; « place de… » = passe ; « val perdu » = balle perdue.
 - **Mots jamais pris pour un prénom** : les mots du jeu et leurs formes (« marqués » n'est pas Marc), les petits mots du français parlé, les chiffres.
 - Le bouton « Copier le journal » est visible en bas de la fenêtre, hors du volet.
+
+## Match simulé (`simu.html`)
+
+- Page à part, sans lien depuis l'appli. Elle anime un match de 3 minutes vu du dessus (14 possessions, 2 équipes de 5, deux remplaçants chacune) pour que le marqueur le commente à voix haute.
+- L'écoute et la compréhension sont celles de l'appli : la table d'entraînement tourne dans un cadre caché et c'est sa voix témoin qui travaille. Rien ne part dans la base.
+- Le scénario contient tous les types d'actions, un remplacement et trois décisions de l'arbitre (3 points ramenés à 2, faute réattribuée, panier annulé pour faute offensive).
+- Les passes, tirs et rebonds se lisent sur le terrain. Fautes, contres, interceptions, remplacements et décisions de l'arbitre sont annoncés en un mot au-dessus du terrain.
+- Bilan de fin : chaque action réelle est marquée comprise, pas comprise, mauvaise valeur, ou « rôle de l'IA » (corrections et remplacements). Une action est comprise si l'appli a entendu le même type et le même joueur entre 3 secondes avant et 16 secondes après. Les actions entendues sans équivalent sont listées « en trop ».
+- « Copier le rapport » donne la chronologie mêlée du réel et de l'entendu.
+- Trois vitesses : lente (×0,7), normale, rapide (×1,4).

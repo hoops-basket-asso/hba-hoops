@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hoops Stats · match simulé pour tester la voix</title>
+<style>
+:root{--bg:#0D1015;--panel:#161A21;--line:#262C37;--fg:#F2F3F5;--mut:#9AA3B2;--accent:#E4692B;--ok:#3FB37F;--warn:#E0B341;--bad:#E5484D;--A:#3B6CF6;--B:#D9DDE5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:21px;margin:0 0 2px} h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+p{margin:0 0 8px} .mut{color:var(--mut)} .small{font-size:13px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:#0F1318;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+select{background:#0F1318;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:10px;font:inherit}
+#court{display:block;width:100%;height:auto;background:#1B2029;border-radius:12px}
+#cap{min-height:46px;margin-top:8px;padding:10px 12px;border-radius:10px;background:#0F1318;border:1px solid var(--line);font-weight:700;font-size:18px;text-align:center}
+#cap.note{background:rgba(228,105,43,.16);border-color:var(--accent)}
+#live{min-height:24px;font-style:italic;color:var(--mut);margin-top:8px}
+#bar{height:6px;background:#0F1318;border-radius:4px;overflow:hidden;margin-top:8px} #bar i{display:block;height:100%;width:0;background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+#table{position:absolute;left:-9999px;top:0;width:1200px;height:750px;border:0}
+.pl text{font:700 15px system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#1B2029;stroke-width:4px;fill:#F2F3F5}
+</style>
+</head>
+<body>
+<main>
+<h1>Match simulé</h1>
+<p class="mut small">Regarde le match et commente-le à voix haute, comme en salle. L'appli écoute en arrière-plan avec la vraie voix témoin. À la fin, tu vois ce qu'elle a compris, action par action. Rien ne part dans la base.</p>
+
+<section>
+<div class="row"><button class="btn go" id="start">Démarrer le match</button><button class="btn" id="pause" disabled>Pause</button>
+<select id="speed"><option value="0.7">Vitesse lente</option><option value="1" selected>Vitesse normale</option><option value="1.4">Vitesse rapide</option></select>
+<span id="state" class="small mut"></span></div>
+<div id="bar"><i id="barI"></i></div>
+</section>
+
+<section>
+<div id="cap" style="margin:0 0 8px">Clique sur « Démarrer le match », autorise le micro, puis commente ce que tu vois.</div>
+<div id="live" style="margin:0 0 8px"></div>
+<svg id="court" viewBox="0 0 1000 624" role="img" aria-label="Terrain de basket vu du dessus">
+  <g fill="none" stroke="#5B6474" stroke-width="3">
+    <rect x="20" y="20" width="960" height="520" rx="4"/><line x1="500" y1="20" x2="500" y2="540"/><circle cx="500" cy="280" r="60"/>
+    <rect x="20" y="200" width="170" height="160"/><rect x="810" y="200" width="170" height="160"/>
+    <path d="M20 70 H110 A250 250 0 0 1 110 490 H20"/><path d="M980 70 H890 A250 250 0 0 0 890 490 H980"/>
+    <circle cx="190" cy="280" r="60"/><circle cx="810" cy="280" r="60"/>
+  </g>
+  <g stroke="#E4692B" stroke-width="4" fill="none"><circle id="hoopL" cx="60" cy="280" r="13"/><circle id="hoopR" cx="940" cy="280" r="13"/></g>
+  <line x1="40" y1="250" x2="40" y2="310" stroke="#F2F3F5" stroke-width="4"/><line x1="960" y1="250" x2="960" y2="310" stroke="#F2F3F5" stroke-width="4"/>
+  <text id="score" x="500" y="52" text-anchor="middle" fill="#F2F3F5" font-size="26" font-weight="800" font-family="system-ui,sans-serif"></text>
+  <text x="500" y="612" text-anchor="middle" fill="#9AA3B2" font-size="13" font-family="system-ui,sans-serif">bancs</text>
+  <g id="players"></g>
+  <circle id="ball" cx="500" cy="280" r="10" fill="#E4692B" stroke="#1B2029" stroke-width="2"/>
+  <text id="pop" x="0" y="0" text-anchor="middle" font-size="30" font-weight="900" font-family="system-ui,sans-serif" opacity="0"></text>
+</svg>
+</section>
+
+<section id="resBox" hidden>
+<h2>Ce que l'appli a compris</h2>
+<p id="sum" style="font-weight:700"></p>
+<table id="res"></table>
+<div class="row" style="margin-top:10px"><button class="btn go" id="copy">Copier le rapport pour Claude</button><button class="btn" id="again">Rejouer un match</button><span id="copyTxt" class="small mut"></span></div>
+</section>
+
+<section>
+<h2>Bon à savoir</h2>
+<p class="small mut">Les passes, les tirs et les rebonds se voient sur le terrain. Ce qui ne se dessine pas bien (faute, contre, interception, remplacement, décision de l'arbitre) est annoncé en un mot sous le terrain. Dis-le avec tes mots à toi, pas forcément avec celui affiché.</p>
+<p class="small mut">Le match dure environ 3 minutes. Il contient des corrections de l'arbitre : commente-les comme tu le ferais en vrai (« non, annule », « c'était plutôt… »). Utilise Chrome, avec le micro du casque choisi par défaut.</p>
+</section>
+</main>
+<iframe id="table" title="Table d'entraînement" src="index.html?mode=test&demo=table&niveau=complet" allow="microphone"></iframe>
+
+<script>
+const $=id=>document.getElementById(id); const NS='http://www.w3.org/2000/svg';
+const ifr=$('table'); let H=null, S0=null, M0=null, LU=null, names={};
+const first=pid=>String(names[pid]||'?').split(' ')[0];
+/* ---------- la table d'entraînement tourne dans un cadre caché : c'est elle qui écoute et qui comprend ---------- */
+function hook(){ try{ const w=ifr.contentWindow; if(!w||!w.__hs) return false; H=w.__hs; S0=Object.values(H.S.sessions).find(x=>x.status==='live'&&x.demoTable); if(!S0) return false; M0=S0.matches.find(x=>x.status==='live'); if(!M0||!M0.lineup) return false;
+  for(const p of Object.values(H.S.players)) names[p.id]=p.name; const bench=t=>S0.teams[t].players.filter(x=>!M0.lineup[t].includes(x)); LU={A:M0.lineup.A.slice(0,5),B:M0.lineup.B.slice(0,5),benchA:bench('A'),benchB:bench('B')}; return LU.A.length===5&&LU.B.length===5; }catch(e){ return false; } }
+function listenOn(){ try{ const w=ifr.contentWindow, d=w.document; if(!(w.SpeechRecognition||w.webkitSpeechRecognition)) return 'Ce navigateur ne propose pas la reconnaissance vocale. Utilise Chrome.';
+  if(!(H.S.vx&&H.S.vx.on)){ const b=d.getElementById('vxBtn'); if(!b) return 'La table d\'entraînement n\'est pas prête. Recharge la page.'; b.click(); const t=d.getElementById('vxToggle'); if(t) t.click(); const c=d.querySelector('#vxSheet button[data-act="sheet-close"]'); if(c) c.click(); }
+  return ''; }catch(e){ return 'Impossible d\'activer l\'écoute : '+e.message; } }
+const jKey=()=>'hs-vx:'+S0.id+':'+M0.n;
+function heardLines(){ try{ const j=JSON.parse(localStorage.getItem(jKey())||'null'); return (j&&j.lines||[]).filter(l=>l.w>=T0-500); }catch(e){ return []; } }
+
+/* ---------- terrain ---------- */
+const SPOT=[[690,280],[770,130],[862,252],[770,430],[915,72]]; const HOOP={R:[940,280],L:[60,280]};
+const mir=(p,side)=>side==='R'?p:[1000-p[0],p[1]];
+const def=(p)=>{ const dx=940-p[0], dy=280-p[1], n=Math.hypot(dx,dy)||1; return [p[0]+dx/n*58,p[1]+dy/n*58]; };
+let pos={}, el={}, ball={x:500,y:280,holder:null}, tw=[], T0=0, truth=[], running=false, paused=false, speed=1, steps=[], si=0, st=0, sd=0, done=false;
+function mkPlayers(){ const g=$('players'); g.textContent=''; el={}; for(const t of ['A','B']) for(const pid of LU[t].concat(LU['bench'+t])){ const k=document.createElementNS(NS,'g'); k.setAttribute('class','pl'); const c=document.createElementNS(NS,'circle'); c.setAttribute('r',19); c.setAttribute('fill',t==='A'?'#3B6CF6':'#D9DDE5'); c.setAttribute('stroke','#0D1015'); c.setAttribute('stroke-width',3); const x=document.createElementNS(NS,'text'); x.setAttribute('y',t==='A'?40:-27); /* bleus : prénom dessous ; blancs : dessus, pour ne pas se recouvrir */ x.textContent=first(pid); k.appendChild(c); k.appendChild(x); g.appendChild(k); el[pid]=k; }
+  place('A',null,true); }
+function benchPos(t,i){ return [t==='A'?380-i*80:620+i*80,578]; }
+function place(off,side,instant){ const set=(pid,p)=>{ if(instant||!pos[pid]) pos[pid]={x:p[0],y:p[1]}; else tw.push({pid,fx:pos[pid].x,fy:pos[pid].y,tx:p[0],ty:p[1]}); };
+  const other=off==='A'?'B':'A'; const sd0=side||(off==='A'?'R':'L');
+  LU[off].forEach((pid,i)=>set(pid,mir(SPOT[i],sd0))); LU[other].forEach((pid,i)=>set(pid,mir(def(SPOT[i]),sd0)));
+  for(const t of ['A','B']) LU['bench'+t].forEach((pid,i)=>set(pid,benchPos(t,i))); }
+function draw(){ for(const pid in el){ const p=pos[pid]; if(p) el[pid].setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')'); } if(ball.holder&&pos[ball.holder]&&!ball.fly){ ball.x=pos[ball.holder].x+16; ball.y=pos[ball.holder].y-14; } $('ball').setAttribute('cx',ball.x.toFixed(1)); $('ball').setAttribute('cy',ball.y.toFixed(1));
+  const pts=t=>truth.filter(x=>!x.cancel&&x.team===t&&(x.type==='pt'||(x.type==='ft'&&x.made))).reduce((a,x)=>a+(x.type==='pt'?x.v:1),0); $('score').textContent='Bleu '+pts('A')+' – '+pts('B')+' Blanc'; }
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+function cap(t,note){ $('cap').textContent=t||' '; $('cap').className=note?'note':''; }
+function pop(txt,xy,col){ const p=$('pop'); p.textContent=txt; p.setAttribute('x',xy[0]); p.setAttribute('y',xy[1]-34); p.setAttribute('fill',col); p.setAttribute('opacity',1); setTimeout(()=>p.setAttribute('opacity',0),900/speed); }
+const say=(type,team,pid,extra)=>{ truth.push(Object.assign({t:Date.now(),type,team,pid},extra||{})); };
+
+/* ---------- le scénario : 14 possessions, avec des corrections de l'arbitre ---------- */
+function script(){ const q=[]; let off='A', side='R'; const O=i=>LU[off][i], D=i=>LU[off==='A'?'B':'A'][i], dt=()=>off==='A'?'B':'A';
+  const poss=(t)=>q.push({d:1500,on(){ off=t; side=t==='A'?'R':'L'; place(off,side); ball.holder=O(0); ball.fly=null; cap(''); }});
+  const wait=d=>q.push({d,on(){}});
+  const pass=(i,j)=>{ q.push({d:650,on(){ const a=pos[O(i)], b=pos[O(j)]; ball.fly={fx:a.x+16,fy:a.y-14,tx:b.x+16,ty:b.y-14}; ball.holder=null; },end(){ ball.fly=null; ball.holder=O(j); }}); wait(550); };
+  const move=(i,p)=>q.push({d:800,on(){ const m=mir(p,side); tw.push({pid:O(i),fx:pos[O(i)].x,fy:pos[O(i)].y,tx:m[0],ty:m[1]}); }});
+  const shot=(i,made,v,astBy)=>{ q.push({d:950,on(){ const a=pos[O(i)], h=HOOP[side]; ball.fly={fx:a.x,fy:a.y,tx:h[0],ty:h[1],arc:1}; ball.holder=null; },end(){ const h=HOOP[side]; say(made?'pt':'miss',off,O(i),{v}); if(made&&astBy!=null) say('ast',off,O(astBy)); pop(made?'+'+v:'raté',h,made?'#3FB37F':'#E5484D'); if(!made){ ball.fly=null; ball.x=h[0]+(side==='R'?-46:46); ball.y=h[1]+38; } }}); wait(1300); };
+  const reb=(team,i)=>{ q.push({d:600,on(){ const pid=LU[team][i]; const b=pos[pid]; ball.fly={fx:ball.x,fy:ball.y,tx:b.x+16,ty:b.y-14}; },end(){ const pid=LU[team][i]; ball.fly=null; ball.holder=pid; say('reb',team,pid,{off:team===off}); }}); wait(900); };
+  const steal=(j)=>{ q.push({d:500,on(){ const b=pos[D(j)]; ball.fly={fx:ball.x,fy:ball.y,tx:b.x+16,ty:b.y-14}; ball.holder=null; cap('Interception'); },end(){ ball.fly=null; ball.holder=D(j); say('stl',dt(),D(j)); }}); wait(1100); };
+  const block=(j,i)=>{ q.push({d:700,on(){ const a=pos[O(i)], b=pos[D(j)]; tw.push({pid:D(j),fx:b.x,fy:b.y,tx:a.x+(side==='R'?30:-30),ty:a.y}); ball.fly={fx:a.x,fy:a.y,tx:a.x+(side==='R'?60:-60),ty:a.y-90}; ball.holder=null; cap('Contre'); },end(){ ball.fly=null; say('blk',dt(),D(j)); say('miss',off,O(i),{v:2,opt:true}); pop('contré',[ball.x,ball.y],'#E0B341'); }}); wait(1500); };
+  const foul=(j,i)=>{ q.push({d:400,on(){ cap('Faute sifflée'); },end(){ say('foul',dt(),D(j)); pop('faute',[pos[D(j)].x,pos[D(j)].y],'#E0B341'); }}); wait(1700); };
+  const ft=(i,made)=>{ q.push({d:700,on(){ const m=mir([810,280],side); tw.push({pid:O(i),fx:pos[O(i)].x,fy:pos[O(i)].y,tx:m[0],ty:m[1]}); ball.holder=O(i); cap('Lancer franc'); }}); q.push({d:850,on(){ const a=pos[O(i)], h=HOOP[side]; ball.fly={fx:a.x,fy:a.y,tx:h[0],ty:h[1],arc:1}; ball.holder=null; },end(){ const h=HOOP[side]; say('ft',off,O(i),{made}); pop(made?'+1':'raté',h,made?'#3FB37F':'#E5484D'); ball.fly=null; ball.x=h[0]+(side==='R'?-40:40); ball.y=h[1]+30; }}); wait(1200); };
+  const lose=(i,why)=>{ q.push({d:700,on(){ const a=pos[O(i)]; ball.fly={fx:a.x,fy:a.y,tx:a.x,ty:8}; ball.holder=null; cap(why); },end(){ ball.fly=null; say('to',off,O(i)); }}); wait(1500); };
+  const sub=(t,i,bi)=>{ q.push({d:1400,on(){ const out=LU[t][i], inn=LU['bench'+t][bi]; cap('Remplacement : '+first(out)+' sort, '+first(inn)+' entre',true); const a=pos[out], b=pos[inn]; tw.push({pid:out,fx:a.x,fy:a.y,tx:b.x,ty:b.y},{pid:inn,fx:b.x,fy:b.y,tx:a.x,ty:a.y}); LU[t][i]=inn; LU['bench'+t][bi]=out; say('sub',t,out,{pid2:inn}); }}); wait(2200); };
+  const note=(txt,fn)=>{ q.push({d:300,on(){ cap(txt,true); fn(); }}); wait(3600); };
+  const lastOf=(type)=>truth.slice().reverse().find(x=>x.type===type&&!x.cancel);
+
+  poss('A'); pass(0,1); pass(1,2); shot(2,true,2,1);                                              // 1. panier dans la raquette sur une passe
+  poss('B'); pass(0,1); shot(1,false,3); reb('A',3);                                              // 2. tir à 3 points raté, rebond défensif
+  poss('A'); pass(3,0); pass(0,4); shot(4,true,3,0);                                              // 3. trois points dans le corner
+  poss('B'); pass(0,3); steal(0); q.push({d:1000,on(){ off='A'; side='R'; place('A','R'); ball.holder=LU.A[0]; cap(''); }}); move(0,[880,300]); shot(0,true,2); // 4. interception et contre-attaque
+  poss('B'); pass(0,4); move(4,[800,200]); shot(4,false,2); reb('B',2); shot(2,true,2);            // 5. raté, rebond offensif, panier
+  poss('A'); pass(0,1); move(1,[850,230]); foul(0,1); ft(1,true); ft(1,false); reb('B',2);         // 6. faute, deux lancers, rebond
+  poss('B'); pass(0,1); shot(1,true,3); note('L\'arbitre corrige : pied sur la ligne, 2 points seulement',()=>{ const x=lastOf('pt'); if(x){ x.v=2; x.fix='3 → 2'; } }); // 7. correction de valeur
+  poss('A'); pass(0,2); block(4,2);                                                               // 8. contre
+  sub('A',4,0);                                                                                   // 9. remplacement
+  poss('A'); pass(0,4); lose(4,'Marcher');                                                        // 10. balle perdue
+  poss('B'); pass(0,3); q.push({d:400,on(){ cap('Faute sifflée'); },end(){ say('foul','A',LU.A[3]); pop('faute',[pos[LU.A[3]].x,pos[LU.A[3]].y],'#E0B341'); }}); wait(1700);
+  note('L\'arbitre corrige : la faute est pour '+first(LU.A[2])+', pas pour '+first(LU.A[3]),()=>{ const x=lastOf('foul'); if(x){ x.cancel=true; x.fix='annulée'; } say('foul','A',LU.A[2],{corr:true}); }); // 11. faute réattribuée
+  poss('B'); pass(0,4); move(4,[700,280]); shot(4,true,3,0); note('Panier annulé : faute offensive de '+first(LU.B[4]),()=>{ const p=lastOf('pt'), a=lastOf('ast'); if(p){ p.cancel=true; p.fix='annulé'; } if(a){ a.cancel=true; a.fix='annulée'; } say('foul','B',LU.B[4],{corr:true}); }); // 12. panier annulé
+  poss('A'); pass(0,3); move(3,[900,270]); shot(3,true,2,0);                                      // 13. passe et panier près du cercle
+  poss('B'); pass(0,2); pass(2,1); shot(1,false,3); reb('A',2);                                   // 14. dernier tir raté
+  q.push({d:600,on(){ cap('Fin du match. Regarde ce que l\'appli a compris, plus bas.'); }});
+  return q; }
+
+/* ---------- moteur ---------- */
+function frame(now){ if(!running) return; if(!paused){ if(si>=steps.length){ finish(); return; } const s=steps[si]; if(!st){ st=now; tw=[]; s.on(); sd=s.d/speed; }
+    const u=Math.min(1,(now-st)/sd), e=ease(u); for(const t of tw){ pos[t.pid]={x:t.fx+(t.tx-t.fx)*e,y:t.fy+(t.ty-t.fy)*e}; }
+    if(ball.fly&&ball.fly.tx!==undefined){ const f=ball.fly; ball.x=f.fx+(f.tx-f.fx)*u; ball.y=f.fy+(f.ty-f.fy)*u-(f.arc?Math.sin(Math.PI*u)*60:0); }
+    if(u>=1){ if(s.end) s.end(); si++; st=0; }
+    $('barI').style.width=(si/steps.length*100).toFixed(1)+'%'; }
+  else if(st) st+=16; draw();
+  try{ const v=H.S.vx||{}; $('live').textContent=v.on?(v.say?'Entendu : « '+v.say+' »':'J\'écoute… dis ce que tu vois.'):''; $('state').textContent=v.on?(v.live?'Micro ouvert':'Micro en cours de relance…'):'Écoute coupée'; }catch(e){}
+  requestAnimationFrame(frame); }
+function start(){ if(!hook()){ cap('La table d\'entraînement se charge encore. Réessaie dans deux secondes.'); return; } const err=listenOn(); if(err){ cap(err,true); return; }
+  speed=+(new URLSearchParams(location.search).get('v'))||+$('speed').value||1; truth=[]; T0=Date.now(); pos={}; mkPlayers(); steps=script(); si=0; st=0; done=false; running=true; paused=false; $('resBox').hidden=true; $('start').disabled=true; $('pause').disabled=false; $('speed').disabled=true; requestAnimationFrame(frame); }
+function finish(){ running=false; done=true; $('start').disabled=false; $('start').textContent='Rejouer un match'; $('pause').disabled=true; $('speed').disabled=false; $('barI').style.width='100%'; setTimeout(report,2500); }
+$('start').onclick=start; $('again').onclick=()=>{ window.scrollTo(0,0); start(); };
+$('pause').onclick=()=>{ paused=!paused; $('pause').textContent=paused?'Reprendre':'Pause'; };
+
+/* ---------- comparaison : ce qui s'est passé contre ce que l'appli a compris ---------- */
+const LAB={pt:'Panier',miss:'Tir raté',reb:'Rebond',ast:'Passe décisive',stl:'Interception',to:'Balle perdue',blk:'Contre',foul:'Faute',ft:'Lancer franc',sub:'Remplacement'};
+const tl=x=>{ let s=LAB[x.type]; if(x.type==='pt') s='Panier à '+x.v+' points'; if(x.type==='miss') s='Tir à '+x.v+' raté'; if(x.type==='reb') s+=x.off?' offensif':' défensif'; if(x.type==='ft') s+=x.made?' réussi':' raté'; s+=' · '+first(x.pid); if(x.type==='sub') s='Remplacement · '+first(x.pid)+' sort, '+first(x.pid2)+' entre'; return s; };
+function compare(){ const lines=heardLines(); const heard=[]; lines.forEach(l=>(l.acts||[]).forEach(a=>{ if(a.pid) heard.push({a,w:l.w,txt:l.txt}); }));
+  const rows=truth.map(x=>{ if(x.type==='sub') return {x,res:'ia'}; const same=h=>!h.used&&h.a.type===x.type&&h.a.pid===x.pid&&h.w>=x.t-3000&&h.w<=x.t+16000;
+    if(x.cancel){ const un=heard.find(h=>!h.used&&h.a.undo&&h.a.type===x.type&&h.a.pid===x.pid&&h.w>=x.t&&h.w<=x.t+30000); const said=heard.find(h=>same(h)&&!h.a.undo); if(said) said.used=true; if(un) un.used=true; return {x,res:un?'ok':'ia'}; }
+    const h=heard.find(h=>same(h)&&!h.a.undo&&((x.type!=='pt'&&x.type!=='miss')||h.a.v===x.v)); if(h){ h.used=true; return {x,res:'ok',h}; }
+    const near=heard.find(h=>same(h)&&!h.a.undo); if(near){ near.used=true; return {x,res:x.fix?'ia':'val',h:near}; } return {x,res:x.opt?'opt':(x.corr?'ia':'no')}; });
+  return {rows,extra:heard.filter(h=>!h.used&&!h.a.undo),lines}; }
+function report(){ const c=compare(); const main=c.rows.filter(r=>r.res!=='opt'&&r.res!=='ia'); const ok=main.filter(r=>r.res==='ok').length; const ia=c.rows.filter(r=>r.res==='ia').length;
+  $('sum').innerHTML=`<span class="${ok>=main.length*.8?'ok':ok>=main.length*.5?'warn':'bad'}">${ok} actions comprises sur ${main.length}</span> · ${c.extra.length} action${c.extra.length>1?'s':''} en trop · ${ia} correction${ia>1?'s':''} à lire par l'IA`;
+  const T=r=>'+'+Math.round((r.x.t-T0)/1000)+' s'; const V={ok:'<span class="ok">✓ comprise</span>',no:'<span class="bad">✗ pas comprise</span>',val:'<span class="warn">≈ mauvaise valeur</span>',ia:'<span class="warn">→ correction ou remplacement : rôle de l\'IA</span>',opt:'<span class="mut">facultatif</span>'};
+  let h='<tr><th>Quand</th><th>Ce qui s\'est passé</th><th>Résultat</th><th>Entendu</th></tr>'; for(const r of c.rows) h+='<tr><td>'+T(r)+'</td><td>'+esc(tl(r.x))+(r.x.fix?' <span class="mut">('+esc(r.x.fix)+')</span>':'')+'</td><td>'+V[r.res]+'</td><td class="mut">'+(r.h?'« '+esc(r.h.txt)+' »':'')+'</td></tr>';
+  for(const e of c.extra) h+='<tr><td>+'+Math.round((e.w-T0)/1000)+' s</td><td class="mut">(rien de tel)</td><td><span class="bad">en trop : '+esc(tl(Object.assign({v:2},e.a)))+'</span></td><td class="mut">« '+esc(e.txt)+' »</td></tr>';
+  $('res').innerHTML=h; $('resBox').hidden=false; $('resBox').scrollIntoView({behavior:'smooth'}); }
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function reportText(){ const c=compare(); const ev=[]; for(const r of c.rows) ev.push({t:r.x.t,s:'VRAI    | '+tl(r.x)+(r.x.fix?' ('+r.x.fix+')':'')+' | '+r.res}); for(const l of c.lines) ev.push({t:l.w,s:'ENTENDU | « '+l.txt+' » → '+((l.acts||[]).map(a=>(a.undo?'ANNULE ':'')+LAB[a.type]+(a.v?' '+a.v:'')+' '+(a.pid?first(a.pid):'?('+(a.left||'')+')')).join(' ; ')||'rien')});
+  ev.sort((a,b)=>a.t-b.t); return 'Match simulé Hoops Stats · vitesse '+speed+' · '+navigator.userAgent+'\n'+$('sum').textContent+'\n\n'+ev.map(e=>'+'+String(Math.round((e.t-T0)/1000)).padStart(3,' ')+' s | '+e.s).join('\n'); }
+$('copy').onclick=async()=>{ const t=reportText(); try{ await navigator.clipboard.writeText(t); $('copyTxt').textContent='Copié. Colle-le dans la conversation.'; }catch(e){ const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='width:100%;height:200px;margin-top:8px'; $('resBox').appendChild(ta); ta.select(); $('copyTxt').textContent='Copie le texte ci-dessous.'; } };
+window.__simu={get truth(){ return truth; },get done(){ return done; },get T0(){ return T0; },compare,reportText};
+</script>
+</body>
+</html>
