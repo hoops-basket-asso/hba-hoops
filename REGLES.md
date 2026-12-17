@@ -851,3 +851,16 @@ Test : `tests/temps.js`.
 - Le retour d'un détail vers la fiche d'origine (bouton retour) ne change pas : il reste immédiat.
 - L'ouverture ne change pas : montée de la fiche et photo qui vole depuis la liste existaient déjà.
 - Sous pilotage automatique (tests), la transition est coupée pour que l'écran soit lu juste après le clic. Le réglage `hs-vt` à 1 la force : `tests/transitions.js` s'en sert.
+
+## Page d'essai de saisie vocale (`voix.html`)
+
+- Page à part, sans lien depuis l'appli. Elle ne lit et n'écrit rien dans Hoops Stats : les essais restent sur l'appareil.
+- But : mesurer si la voix est assez fiable pour la table de marque, avant de l'y intégrer.
+- On écrit les dix prénoms. L'appli ne cherche que parmi eux. Les mots du jeu sont retirés avant de chercher le prénom (« lancer franc » ne doit pas donner « Franck »).
+- Un prénom est accepté à partir de 72 % de ressemblance de son. Si deux joueurs sont à moins de 8 points l'un de l'autre, l'appli hésite et n'enregistre rien.
+- « Panier » et « points » = tir marqué. « Tir » seul = tir raté. Corner, 45° et tête de raquette = 3 points.
+- Trois issues par essai : juste, hésite (rien d'enregistré), faux (mauvaise action enregistrée). Le taux de faux est celui qui compte.
+- Les essais sont comptés par conditions : au calme ou en salle, micro de la tablette ou oreillette. Le bruit ambiant se mesure à part, sur 3 secondes, de 0 à 100.
+- Un appui ouvre le micro, qui se ferme seul à la fin de la phrase ou après 6 secondes. Une touche de clavier (pédale ou télécommande Bluetooth) fait la même chose sans toucher l'écran.
+- Quand l'action est bonne mais le prénom mal entendu, un bouton retient ce son pour ce joueur.
+- Seuil pour intégrer à la table : au moins 9 essais justes sur 10 en salle, et moins de 1 faux sur 30.

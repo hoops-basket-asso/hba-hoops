@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hoops Stats · essai de saisie vocale</title>
+<style>
+:root{--bg:#0D1015;--panel:#161A21;--line:#262C37;--fg:#F2F3F5;--mut:#9AA3B2;--accent:#E4692B;--ok:#3FB37F;--warn:#E0B341;--bad:#E5484D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:22px;margin:0 0 2px} h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+p{margin:0 0 10px} .mut{color:var(--mut)} .small{font-size:13px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.col b{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+input[type=text]{width:100%;background:#0F1318;border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:9px 10px;font:inherit;margin-bottom:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button,.btn{background:#0F1318;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.ghost{color:var(--mut)} .btn:disabled{opacity:.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#say{font-size:26px;font-weight:700;line-height:1.2;margin:6px 0 2px;min-height:64px}
+#mic{display:block;width:100%;margin:12px 0;padding:26px 10px;border-radius:18px;border:2px solid var(--accent);background:rgba(228,105,43,.12);color:var(--fg);font:700 20px/1 system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+#mic.rec{background:var(--accent);color:#fff}
+#heard{min-height:24px;color:var(--mut);font-style:italic}
+#verdict{font-weight:700;min-height:24px;margin-top:4px}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+.bar{height:8px;background:#0F1318;border-radius:5px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)} th:first-child,td:first-child{text-align:left}
+#log{font-size:13px;color:var(--mut);max-height:220px;overflow:auto;margin-top:8px}
+#log div{padding:3px 0;border-bottom:1px dashed var(--line)}
+#state b{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Essai de saisie vocale</h1>
+<p class="mut small">Page à part, hors de l'appli. Rien n'est enregistré dans Hoops Stats : les essais restent sur cet appareil.</p>
+
+<section id="state"><h2>1 · Cet appareil</h2><div id="stateTxt"></div></section>
+
+<section><h2>2 · Les dix joueurs sur le terrain</h2>
+<p class="small mut">Écris les prénoms comme tu les dis à voix haute. L'appli ne cherchera que parmi ces dix-là.</p>
+<div class="grid"><div class="col"><b>Équipe A</b><div id="tA"></div></div><div class="col"><b>Équipe B</b><div id="tB"></div></div></div>
+</section>
+
+<section><h2>3 · Les conditions de l'essai</h2>
+<div class="seg" id="segLieu"><button data-v="calme">Au calme</button><button data-v="salle">En salle, pendant un match</button></div>
+<div class="seg" id="segMic"><button data-v="tablette">Micro de la tablette</button><button data-v="oreillette">Oreillette ou kit piéton</button></div>
+<div class="row"><button class="btn" id="noiseBtn">Mesurer le bruit ambiant (3 s)</button><span id="noiseTxt" class="small mut"></span></div>
+<div class="bar"><i id="noiseBar"></i></div>
+<p class="small mut">Mesure sans parler. Le chiffre va de 0 (silence) à 100 (micro saturé). Il sert à comparer tes essais entre eux.</p>
+</section>
+
+<section><h2>4 · L'essai</h2>
+<div class="seg" id="segMode"><button data-v="impose">Phrase imposée</button><button data-v="libre">Parole libre</button></div>
+<div class="small mut" id="prog"></div>
+<div id="say"></div>
+<button id="mic">Appuie une fois, puis parle</button>
+<div id="heard"></div>
+<div id="verdict"></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="next">Phrase suivante</button><button class="btn ghost" id="learn" hidden></button></div>
+<p class="small mut" style="margin-top:10px">Règle de l'essai : « panier » et « points » = tir marqué, « tir » seul = tir raté. Un appui, tu parles, le micro se ferme tout seul à la fin de la phrase (au plus tard après 6 secondes). Tu peux aussi le maintenir, ou le déclencher avec une pédale ou une télécommande Bluetooth. <span id="keyTxt"></span></p>
+</section>
+
+<section><h2>5 · Résultats</h2>
+<table id="res"></table>
+<p class="small mut" style="margin-top:8px"><b class="ok">Juste</b> : la bonne action serait enregistrée. <b class="warn">Hésite</b> : l'appli n'enregistre rien et te demande. <b class="bad">Faux</b> : une mauvaise action serait enregistrée. C'est le chiffre à surveiller.</p>
+<div class="row"><button class="btn" id="copy">Copier les résultats</button><button class="btn ghost" id="reset">Effacer les essais</button><span id="copyTxt" class="small mut"></span></div>
+<div id="log"></div>
+</section>
+</main>
+
+<script>
+/* ---------- comprendre une phrase ---------- */
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/quarante[ -]cinq/g,'45').replace(/zero/g,'0').replace(/['’\-]/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+/* clé de son : deux écritures qui se prononcent presque pareil donnent presque la même clé */
+const key=s=>norm(s).replace(/ /g,'').replace(/(?<=..)[estdx]+$/,'').replace(/g(?=[eiy])/g,'j').replace(/ph/g,'f').replace(/qu/g,'k').replace(/ck/g,'k').replace(/c(?=[eiy])/g,'s').replace(/[cq]/g,'k').replace(/x/g,'ks').replace(/y/g,'i').replace(/h/g,'').replace(/eau|au/g,'o').replace(/ai|ei/g,'e').replace(/ou/g,'u').replace(/w/g,'v').replace(/z/g,'s').replace(/(.)\1+/g,'$1');
+const lev=(a,b)=>{ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=Array.from({length:n+1},(_,i)=>i); for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; };
+const sim=(a,b)=>{ if(!a||!b) return 0; return 1-lev(a,b)/Math.max(a.length,b.length); };
+/* mots du jeu : on les retire avant de chercher le prénom (sinon « lancer franc » ressemble à « Franck ») */
+const VOCAB=new Set('de du des d la le les l a au aux pour par et en un une sur dans son sa c est il y avec tir tire tirs panier paniers marque reussi reussit rate ratee rates manque loupe points point pts 2 3 deux trois rebond rebonds offensif offensive defensif defensive passe passes decisive interception intercepte balle ballon perdue perdu perte contre contres faute fautes lancer lancers franc francs raquette mi distance midistance corner coin 45 degre degres aile tete axe face droite droit gauche 0 shoot dunk lay up layup'.split(' '));
+const NAME_OK=.72, NAME_GAP=.08;
+function findPlayer(t,players){ const toks=t.split(' ').filter(w=>w&&!VOCAB.has(w)); const left=toks.join(' '); if(!toks.length) return {p:null,why:'aucun prénom entendu',left};
+  const cands=[]; for(let i=0;i<toks.length;i++) for(let n=1;n<=3&&i+n<=toks.length;n++) cands.push(key(toks.slice(i,i+n).join('')));
+  const sc=players.map(p=>{ let best=0; for(const k of p.keys) for(const c of cands){ const s=sim(c,k); if(s>best) best=s; } return {p,s:best}; }).sort((a,b)=>b.s-a.s);
+  if(!sc.length||sc[0].s<NAME_OK) return {p:null,why:'prénom non reconnu',left,best:sc[0]};
+  if(sc[1]&&sc[0].s-sc[1].s<NAME_GAP) return {p:null,why:'hésite entre '+sc[0].p.name+' et '+sc[1].p.name,left};
+  return {p:sc[0].p,s:sc[0].s,left}; }
+function findAction(t){ const has=r=>r.test(t); const three=has(/\b(3|trois)\b/); const missed=has(/\b(rat|manqu|loup)/);
+  const zone=has(/raquette/)?'r':has(/mi ?distance/)?'m':has(/\b(corner|coin)\b|\b0 degre/)?'c':has(/\b45\b|\baile\b/)?'w':has(/\btete\b|\baxe\b|\bface\b/)?'t':null;
+  const side=has(/\bdroite?\b/)?'D':has(/\bgauche\b/)?'G':null;
+  let a=null;
+  if(has(/\blancers?\b/)) a={a:'ft',made:!missed};
+  else if(has(/\brebonds?\b/)) a={a:'reb',off:has(/offensi/)?true:has(/defensi/)?false:null};
+  else if(has(/\bintercept/)) a={a:'stl'};
+  else if(has(/\bballe perdue\b|\bballon perdu\b|\bperte\b/)) a={a:'to'};
+  else if(has(/\bcontres?\b/)) a={a:'blk'};
+  else if(has(/\bfautes?\b/)) a={a:'foul'};
+  else if(has(/\bpasses?\b/)) a={a:'ast'};
+  else if(missed) a={a:'miss',v:(three||zone==='c'||zone==='w'||zone==='t')?3:(zone?2:null)};
+  else if(has(/\bpaniers?\b|\bmarque|\bpoints?\b|\breussi|\bdunk\b|\blay/)) a={a:'pt',v:three?3:2};
+  else if(has(/\btirs?\b|\btire\b|\bshoot\b/)) a={a:'miss',v:(three||zone==='c'||zone==='w'||zone==='t')?3:(zone?2:null)};
+  if(a&&(a.a==='pt'||a.a==='miss')){ a.z=zone; a.side=(zone==='c'||zone==='w')?side:null; }
+  return a; }
+function understand(text,players){ const t=norm(text); const a=findAction(t); const pl=findPlayer(t,players); return {t,a,p:pl.p,why:!a?'action non reconnue':pl.why,left:pl.left}; }
+/* on lit toutes les propositions du navigateur et on garde la plus complète (joueur, action, zone) */
+function best(alts,players){ let top=null,ts=-1; for(const x of alts){ const u=understand(x,players); u.raw=x; const sc=(u.a?2:0)+(u.p?2:0)+(u.a&&u.a.z?.5:0)+(u.a&&u.a.side?.25:0)+(u.a&&u.a.v?.1:0); if(sc>ts){ ts=sc; top=u; } } return top; }
+const LAB={pt:'Panier',miss:'Tir raté',reb:'Rebond',ast:'Passe',stl:'Interception',to:'Balle perdue',blk:'Contre',foul:'Faute',ft:'Lancer franc'};
+const ZL={r:'raquette',m:'mi-distance',c:'corner',w:'45°',t:'tête de raquette'};
+function label(u){ if(!u||!u.a) return '—'; const a=u.a; let s=LAB[a.a]; if(a.a==='pt') s=(a.v===3?'Panier à 3 points':'Panier à 2 points'); if(a.a==='miss'&&a.v) s+=' à '+a.v+' points'; if(a.a==='reb'&&a.off!==null) s+=a.off?' offensif':' défensif'; if(a.a==='ft') s+=a.made?' réussi':' raté'; if(a.z) s+=' · '+ZL[a.z]+(a.side?(a.side==='D'?' droite':' gauche'):''); return s+(u.p?' · '+u.p.name:''); }
+
+/* ---------- les phrases de l'essai ---------- */
+const TPL=[['Panier raquette de X',{a:'pt',v:2,z:'r'}],['Panier mi-distance de X',{a:'pt',v:2,z:'m'}],['Trois points de X',{a:'pt',v:3}],['Trois points corner gauche de X',{a:'pt',v:3,z:'c',side:'G'}],['Trois points à 45 droite de X',{a:'pt',v:3,z:'w',side:'D'}],['Tir raté de X',{a:'miss'}],['Tir raté à trois points de X',{a:'miss',v:3}],['Rebond offensif de X',{a:'reb',off:true}],['Rebond défensif de X',{a:'reb',off:false}],['Passe de X',{a:'ast'}],['Interception de X',{a:'stl'}],['Balle perdue de X',{a:'to'}],['Contre de X',{a:'blk'}],['Faute de X',{a:'foul'}],['Lancer franc réussi de X',{a:'ft',made:true}]];
+const N_TRIALS=30;
+function sameAct(e,g){ if(!g||e.a!==g.a) return false; for(const k of ['v','z','side','off','made']) if(e[k]!==undefined&&e[k]!==g[k]) return false; return true; }
+
+/* ---------- état, gardé sur l'appareil ---------- */
+const KEY='hs-voix'; let D={names:Array(10).fill(''),alias:{},trials:[],lieu:'calme',mic:'tablette',mode:'impose',noise:{}};
+try{ const j=JSON.parse(localStorage.getItem(KEY)||'null'); if(j) D=Object.assign(D,j); }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} };
+const $=id=>document.getElementById(id);
+const players=()=>D.names.map((n,i)=>({i,name:n.trim(),team:i<5?'A':'B',keys:[key(n)].concat((D.alias[i]||[]).map(key)).filter(Boolean)})).filter(p=>p.name);
+let cur=null, deck=[];
+function newDeck(){ const ps=players(); deck=[]; if(!ps.length) return; let k=0; const t=TPL.slice().sort(()=>Math.random()-.5); for(let i=0;i<N_TRIALS;i++){ deck.push({tpl:t[i%t.length],p:ps[k%ps.length]}); k++; } deck.sort(()=>Math.random()-.5); }
+function doneNow(){ return D.trials.filter(t=>t.mode==='impose'&&t.lieu===D.lieu&&t.mic===D.mic).length; }
+function pick(){ $('learn').hidden=true; $('heard').textContent=''; $('verdict').textContent=''; $('verdict').className='';
+  if(D.mode==='libre'){ cur=null; $('say').textContent='Dis ce que tu veux, comme pendant un match.'; $('prog').textContent='Parole libre : rien n\'est compté.'; return; }
+  const ps=players(); if(ps.length<2){ cur=null; $('say').textContent='Écris d\'abord les prénoms à l\'étape 2.'; $('prog').textContent=''; return; }
+  if(!deck.length) newDeck(); const d=deck.pop(); const p=ps.find(x=>x.i===d.p.i)||ps[0]; cur={say:d.tpl[0].replace('X',p.name),exp:d.tpl[1],p};
+  $('say').textContent='« '+cur.say+' »'; const n=doneNow(); $('prog').textContent='Essai '+(n+1)+' sur '+N_TRIALS+' pour ces conditions'+(n>=N_TRIALS?' (série complète, tu peux continuer)':''); }
+
+/* ---------- reconnaissance vocale ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null, on=false, t0=0, got=false, downAt=0, sticky=false, cut=0; const CUT_MS=6000; /* en salle, le silence de fin de phrase n'arrive pas toujours : on coupe au bout de 6 s */
+const ERR={'not-allowed':'Micro refusé. Autorise le micro pour cette page.','service-not-allowed':'Reconnaissance vocale refusée par l\'appareil (sur iPhone et iPad : active Siri et la dictée).','network':'Pas de réseau : la reconnaissance a besoin d\'Internet.','no-speech':'Rien entendu.','audio-capture':'Aucun micro trouvé.','aborted':'','language-not-supported':'Le français n\'est pas disponible sur cet appareil.'};
+function start(){ if(!SR||on) return; got=false; rec=new SR(); rec.lang='fr-FR'; rec.interimResults=true; rec.maxAlternatives=5; rec.continuous=false;
+  rec.onresult=ev=>{ const r=ev.results[ev.results.length-1]; const alts=[]; for(let i=0;i<r.length;i++) alts.push(r[i].transcript); $('heard').textContent='Entendu : « '+alts[0]+' »'; if(r.isFinal){ got=true; finish(alts); } };
+  rec.onerror=ev=>{ const m=ERR[ev.error]; if(m!==''){ $('verdict').textContent=m||('Erreur : '+ev.error); $('verdict').className='warn'; } };
+  rec.onend=()=>{ on=false; sticky=false; $('mic').classList.remove('rec'); $('mic').textContent='Appuie une fois, puis parle'; clearTimeout(cut); if(!got&&!$('verdict').textContent){ $('verdict').textContent='Rien entendu. Recommence.'; $('verdict').className='warn'; } };
+  $('verdict').textContent=''; $('verdict').className=''; $('heard').textContent=''; $('learn').hidden=true;
+  try{ rec.start(); on=true; t0=Date.now(); $('mic').classList.add('rec'); $('mic').textContent='J\'écoute…'; clearTimeout(cut); cut=setTimeout(stop,CUT_MS); }catch(e){ $('verdict').textContent='Impossible de lancer le micro : '+e.message; $('verdict').className='bad'; } }
+function stop(){ if(rec&&on){ try{ rec.stop(); }catch(e){} } }
+function finish(alts){ const ms=Date.now()-t0; const ps=players(); const u=best(alts,ps); const txt=label(u);
+  if(D.mode==='libre'||!cur){ const ok=u&&u.a&&u.p; $('verdict').textContent=ok?('Compris : '+txt):('Pas sûr : '+(u?u.why:'rien')+(u&&u.a?' ('+txt+')':'')); $('verdict').className=ok?'ok':'warn'; D.trials.push({mode:'libre',lieu:D.lieu,mic:D.mic,heard:alts[0],got:txt,out:ok?'compris':'hesite',ms,d:Date.now()}); save(); draw(); return; }
+  let out; if(!u||!u.a||!u.p) out='hesite'; else out=(u.p.i===cur.p.i&&sameAct(cur.exp,u.a))?'juste':'faux';
+  $('verdict').textContent=out==='juste'?('Juste : '+txt):out==='hesite'?('Hésite : '+(u?u.why:'rien entendu')):('Faux : aurait enregistré « '+txt+' »'); $('verdict').className=out==='juste'?'ok':out==='hesite'?'warn':'bad';
+  D.trials.push({mode:'impose',lieu:D.lieu,mic:D.mic,say:cur.say,heard:alts[0],got:txt,out,ms,noise:(D.noise[D.lieu+'/'+D.mic]||null),d:Date.now()}); save(); draw();
+  /* le prénom n'est pas passé alors que l'action est bonne : proposer de retenir ce son pour ce joueur */
+  if(out!=='juste'&&u&&u.a&&sameAct(cur.exp,u.a)&&u.left&&(!u.p||u.p.i!==cur.p.i)){ const b=$('learn'); b.hidden=false; b.textContent='Retenir « '+u.left+' » pour '+cur.p.name; b.onclick=()=>{ (D.alias[cur.p.i]=D.alias[cur.p.i]||[]).push(u.left); save(); b.hidden=true; $('verdict').textContent+=' · son retenu'; }; } }
+const mic=$('mic');
+mic.addEventListener('pointerdown',ev=>{ ev.preventDefault(); if(on&&sticky){ stop(); return; } downAt=Date.now(); start(); });
+const up=ev=>{ if(!on) return; if(Date.now()-downAt<350){ sticky=true; mic.textContent='J\'écoute… ça se ferme tout seul'; return; } stop(); };
+mic.addEventListener('pointerup',up); mic.addEventListener('pointercancel',up); mic.addEventListener('contextmenu',ev=>ev.preventDefault());
+/* déclencheur sans les mains : une pédale ou une télécommande Bluetooth envoie une touche de clavier */
+document.addEventListener('keydown',ev=>{ if(ev.target&&ev.target.tagName==='INPUT') return; if(!['Space','Enter','ArrowRight','ArrowDown','PageDown','ArrowLeft','ArrowUp','PageUp'].includes(ev.code)||ev.repeat) return; ev.preventDefault(); $('keyTxt').textContent='Touche reçue : '+ev.code; if(on){ stop(); } else { sticky=true; start(); if(on) mic.textContent='J\'écoute… ça se ferme tout seul'; } });
+
+/* ---------- bruit ambiant ---------- */
+$('noiseBtn').onclick=async()=>{ const b=$('noiseBtn'); if(on) return; b.disabled=true; $('noiseTxt').textContent='Mesure en cours…';
+  try{ const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); const AC=window.AudioContext||window.webkitAudioContext; const ac=new AC(); const an=ac.createAnalyser(); an.fftSize=2048; ac.createMediaStreamSource(st).connect(an); const buf=new Float32Array(an.fftSize); const vals=[]; const t=Date.now();
+    await new Promise(res=>{ const tick=()=>{ an.getFloatTimeDomainData(buf); let s=0; for(let i=0;i<buf.length;i++) s+=buf[i]*buf[i]; const db=20*Math.log10(Math.sqrt(s/buf.length)+1e-7); const lv=Math.max(0,Math.min(100,Math.round((db+70)/70*100))); vals.push(lv); $('noiseBar').style.width=lv+'%'; if(Date.now()-t<3000) requestAnimationFrame(tick); else res(); }; tick(); });
+    st.getTracks().forEach(x=>x.stop()); ac.close(); vals.sort((a,b)=>a-b); const med=vals[Math.floor(vals.length/2)]||0, hi=vals[Math.floor(vals.length*.95)]||0; D.noise[D.lieu+'/'+D.mic]={med,hi}; save(); drawNoise();
+  }catch(e){ $('noiseTxt').textContent='Mesure impossible : '+(e.message||e.name); } b.disabled=false; };
+function drawNoise(){ const n=D.noise[D.lieu+'/'+D.mic]; $('noiseTxt').textContent=n?('Bruit : '+n.med+' en moyenne, '+n.hi+' en pointe'):'Pas encore mesuré pour ces conditions.'; $('noiseBar').style.width=(n?n.med:0)+'%'; }
+
+/* ---------- affichage ---------- */
+const LIEU={calme:'Au calme',salle:'En salle'}, MIC={tablette:'tablette',oreillette:'oreillette'};
+function stats(){ const g={}; for(const t of D.trials){ if(t.mode!=='impose') continue; const k=t.lieu+'/'+t.mic; const o=g[k]=g[k]||{n:0,juste:0,hesite:0,faux:0,ms:0}; o.n++; o[t.out]++; o.ms+=t.ms; } return g; }
+const pct=(a,n)=>n?Math.round(a/n*100)+' %':'—';
+function draw(){ const g=stats(); let h='<tr><th>Conditions</th><th>Essais</th><th>Juste</th><th>Hésite</th><th>Faux</th><th>Temps</th><th>Bruit</th></tr>'; const ks=Object.keys(g);
+  if(!ks.length) h+='<tr><td colspan="7" class="mut">Aucun essai pour l\'instant.</td></tr>';
+  for(const k of ks){ const o=g[k], [l,m]=k.split('/'), n=D.noise[k]; h+='<tr><td>'+LIEU[l]+', '+MIC[m]+'</td><td>'+o.n+'</td><td class="ok">'+pct(o.juste,o.n)+'</td><td class="warn">'+pct(o.hesite,o.n)+'</td><td class="bad">'+pct(o.faux,o.n)+'</td><td>'+(o.ms/o.n/1000).toFixed(1).replace('.',',')+' s</td><td>'+(n?n.med:'—')+'</td></tr>'; }
+  $('res').innerHTML=h; const L=$('log'); L.textContent=''; D.trials.slice(-40).reverse().forEach(t=>{ const d=document.createElement('div'); d.textContent=(t.out==='juste'||t.out==='compris'?'✓ ':t.out==='hesite'?'? ':'✗ ')+(t.say?'dit « '+t.say+' » · ':'')+'entendu « '+t.heard+' » → '+t.got; L.appendChild(d); }); }
+function seg(id,field,after){ const el=$(id); const paint=()=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===D[field])); el.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; D[field]=b.dataset.v; save(); paint(); after&&after(); }); paint(); }
+function report(){ const g=stats(); let s='Essai de saisie vocale Hoops Stats\n'+navigator.userAgent+'\nAppli installée : '+(standalone()?'oui':'non')+'\n\n'; for(const k of Object.keys(g)){ const o=g[k], n=D.noise[k]; s+=k+' : '+o.n+' essais, juste '+pct(o.juste,o.n)+', hésite '+pct(o.hesite,o.n)+', faux '+pct(o.faux,o.n)+', '+(o.ms/o.n/1000).toFixed(1)+' s, bruit '+(n?n.med+'/'+n.hi:'non mesuré')+'\n'; }
+  s+='\nSons retenus : '+JSON.stringify(D.alias)+'\n\nDétail :\n'; for(const t of D.trials) s+=[t.mode,t.lieu,t.mic,t.out,(t.say||''),'« '+t.heard+' »',t.got,t.ms+' ms'].join(' | ')+'\n'; return s; }
+const standalone=()=>!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone);
+function init(){ const mk=(host,from)=>{ for(let i=from;i<from+5;i++){ const inp=document.createElement('input'); inp.type='text'; inp.placeholder='Joueur '+(i-from+1); inp.value=D.names[i]||''; inp.autocomplete='off'; inp.addEventListener('input',()=>{ D.names[i]=inp.value; save(); deck=[]; if(!on) pick(); }); host.appendChild(inp); } }; mk($('tA'),0); mk($('tB'),5);
+  $('stateTxt').innerHTML=(SR?'<b class="ok">Reconnaissance vocale disponible.</b>':'<b class="bad">Reconnaissance vocale absente de ce navigateur.</b> Essaie Chrome sur Android ou Safari sur iPad.')+'<br><span class="small mut">'+(navigator.onLine?'En ligne':'Hors ligne : la reconnaissance ne marchera pas')+' · '+(standalone()?'ouverte comme une appli installée':'ouverte dans le navigateur')+' · '+(window.isSecureContext?'connexion sécurisée':'connexion non sécurisée : micro bloqué')+'</span>';
+  if(!SR) mic.disabled=true;
+  seg('segLieu','lieu',()=>{ drawNoise(); pick(); }); seg('segMic','mic',()=>{ drawNoise(); pick(); }); seg('segMode','mode',pick);
+  $('next').onclick=pick; $('reset').onclick=()=>{ if($('reset').dataset.sure){ D.trials=[]; save(); draw(); pick(); delete $('reset').dataset.sure; $('reset').textContent='Effacer les essais'; } else { $('reset').dataset.sure='1'; $('reset').textContent='Appuie encore pour confirmer'; } };
+  $('copy').onclick=async()=>{ try{ await navigator.clipboard.writeText(report()); $('copyTxt').textContent='Copié. Colle-le dans la conversation.'; }catch(e){ const ta=document.createElement('textarea'); ta.value=report(); ta.style.cssText='width:100%;height:160px;margin-top:8px'; $('log').before(ta); ta.select(); $('copyTxt').textContent='Copie le texte ci-dessous.'; } };
+  drawNoise(); draw(); pick(); }
+init();
+</script>
+</body>
+</html>
