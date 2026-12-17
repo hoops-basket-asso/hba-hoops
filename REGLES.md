@@ -893,3 +893,14 @@ Test : `tests/temps.js`.
 - Rien n'est appliqué sans un appui. Un remplacement n'est noté que si le sortant est sur le terrain et l'entrant sur le banc de la même équipe ; il est noté à l'heure de l'appui.
 - Le nombre de jetons consommés s'affiche sous le résultat. Si le relais refuse ou tombe, le message s'affiche et la voix témoin à mots-clés continue de marcher.
 - Retour en direct : dans la fenêtre de la voix, les derniers mots entendus s'affichent au fil de l'eau. Si le micro n'entend rien (le navigateur signale « pas de parole »), un message rouge demande de vérifier le micro choisi.
+
+### Compréhension du commentaire (réglée sur un vrai commentaire, `tests/voixreel.js`)
+
+- **Passes.** « Passe de X à Y » décrit le jeu et n'est pas comptée. Elle devient une passe décisive seulement si elle est suivie d'un panier marqué par un autre joueur dans la même phrase, ou si elle arrive juste après (« panier de Y sur une passe de X », en fin de phrase, sans destinataire, à moins de 10 secondes).
+- **Qui fait l'action.** Le prénom cherché est celui qui suit le mot d'action. Pour une passe, le prénom précédé de « à », « pour » ou « vers » est celui qui reçoit.
+- **Tir sans prénom.** Il revient à celui qui vient de recevoir la passe, de prendre le rebond ou d'intercepter dans la même phrase.
+- **Un seul tir pour plusieurs mots.** « Tir de Kevin, deux points marqués » ou « trois points de Loïc à 45, tir raté » font une seule action. Un tir annoncé sans résultat, puis « deux points marqués » à la phrase suivante (moins de 10 secondes), aussi.
+- **Prénoms collés.** Pour un prénom qui commence par une voyelle, l'appli reconnaît aussi la forme collée : « Dylan » = d'Ilan, « dédié » = d'Eddy.
+- **Déformations corrigées avant lecture** : « tiens / tire / pierre de… » = tir ; « tu es raté » = tir raté ; « tu as mis distance » = tir à mi-distance ; « shot / chute / chauds » = shoot ; « place de… » = passe ; « val perdu » = balle perdue.
+- **Mots jamais pris pour un prénom** : les mots du jeu et leurs formes (« marqués » n'est pas Marc), les petits mots du français parlé, les chiffres.
+- Le bouton « Copier le journal » est visible en bas de la fenêtre, hors du volet.
