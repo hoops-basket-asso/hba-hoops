@@ -884,3 +884,11 @@ Test : `tests/temps.js`.
 - Pendant le jeu, aucun message et aucune fenêtre : seul le compteur du bouton change. Les écarts se consultent quand on veut, et la fenêtre de fin de match les rappelle.
 - Le journal de ce qui a été entendu reste sur l'appareil (600 phrases par match au plus). Il ne part pas dans la base. « Copier le journal » le met dans le presse-papiers avec la liste des actions saisies.
 - Non pris en charge : les remplacements et les réattributions dits à voix haute (« c'était plutôt Nicolas »).
+
+### Relecture par l'IA (voix témoin)
+
+- Réservée aux comptes bureau connectés. Elle se lance à la demande, depuis la fenêtre de la voix : jamais toute seule, jamais pendant le jeu.
+- L'appli envoie au relais (`docs/relais-voix-worker.js`, hébergé chez Cloudflare) : les joueurs du match, les 150 dernières phrases entendues et les actions saisies sur la même période. Le relais vérifie la connexion et la liste des e-mails autorisés, puis interroge Claude. La clé de l'API ne quitte pas le relais.
+- L'IA renvoie quatre genres d'écarts : ajouter, corriger (réattribuer une ligne ou changer 2/3 points), supprimer, remplacement. L'appli écarte ceux qui visent un joueur hors match, une ligne inexistante ou un type d'action non suivi à ce niveau de saisie.
+- Rien n'est appliqué sans un appui. Un remplacement n'est noté que si le sortant est sur le terrain et l'entrant sur le banc de la même équipe ; il est noté à l'heure de l'appui.
+- Le nombre de jetons consommés s'affiche sous le résultat. Si le relais refuse ou tombe, le message s'affiche et la voix témoin à mots-clés continue de marcher.

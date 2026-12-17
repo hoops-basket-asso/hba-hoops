@@ -46,6 +46,8 @@
   FB.ready.then(()=>{ if(!auth.currentUser){ auth.signInAnonymously().catch(()=>{}); } });
   // compteur de fréquentation : 1 ouverture par session d'appli, appareil identifié par un jeton aléatoire local (pas de cookie tiers, pas de nom)
   /* compteur anonyme d'usage (cartes, récaps, fiches, liens directs) : un nombre par jour, sans nom ; sans effet tant que les règles ne l'autorisent pas */
+  /* preuve de connexion pour le relais de la voix témoin : il vérifie que l'appel vient d'un compte bureau */
+  FB.idToken = async ()=>{ try{ const u=auth.currentUser; return u&&!u.isAnonymous&&u.getIdToken?await u.getIdToken():null; }catch(e){ return null; } };
   FB.countUse = async (kind)=>{ try{ if(!['cards','recaps','fiches','links','films'].includes(kind)) return; await FB.ready; if(!auth.currentUser) await auth.signInAnonymously(); const day=new Date().toISOString().slice(0,10); await fs.doc('visits/'+day).set({[kind]:firebase.firestore.FieldValue.increment(1)},{merge:true}); }catch(e){} };
   /* Vote du fair-play : un bulletin par appareil (votes/{identifiant anonyme}), relisible par le bureau seulement. */
   FB.vote = async (voter,season,choices)=>{ await FB.ready; if(!auth.currentUser) await auth.signInAnonymously(); await fs.doc('votes/'+auth.currentUser.uid).set({voter:String(voter).slice(0,50),season:String(season).slice(0,18),choices,at:Date.now()}); };
