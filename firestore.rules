@@ -76,6 +76,11 @@ service cloud.firestore {
       allow create: if id.size() < 40 && viewOk();
       allow update: if viewOk() && request.resource.data.day == resource.data.day && request.resource.data.first == resource.data.first;
     }
+    // Voix témoin : le commentaire transcrit du marqueur, une fiche par match (identifiant = séance_match).
+    // Lecture et écriture réservées au bureau : ce texte n'est jamais public.
+    match /voice/{id} {
+      allow read, write: if isBureau();
+    }
     // Votes de fin de saison : un bulletin par appareil (identifiant anonyme). Chacun écrit et relit le sien ; seul le bureau lit l'ensemble.
     match /votes/{uid} {
       allow read: if isBureau() || (signedIn() && request.auth.uid == uid);

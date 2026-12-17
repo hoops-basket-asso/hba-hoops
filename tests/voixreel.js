@@ -1,7 +1,9 @@
-// Voix témoin : un vrai commentaire dicté sur la table d'entraînement (casque, musique en fond), avec ses déformations.
-// Chaque phrase doit donner exactement les actions attendues : prénoms collés (« Dylan » = d'Ilan), « tiens » = tir, passes de jeu gardées à part (jamais comptées comme décisives), tir annoncé puis conclu.
+// Voix témoin : deux vrais commentaires dictés au casque (table d'entraînement, puis match simulé), avec leurs déformations.
+// Chaque phrase doit donner exactement les actions attendues : prénoms collés (« Dylan » = d'Ilan), sujet avant le verbe (« Ilan tire »),
+// passes de jeu gardées à part, tir annoncé puis conclu, phrases de correction qui ne créent aucune action.
 const { chromium } = require('playwright');
-const EXP=["passe déc. Hugo J. ; panier 2 Ilan K.", "passe Jules L. → Kévin M. ; raté 3 Loïc N. ; rebond Eddy F.", "passe déc. David E. ; panier 3 Cyril D.", "passe Jules L. ; passe déc. Jules L. ; panier 3 ?(go) ; passe Alex B. → Bruno C. ; faute Ilan K.", "passe déc. Ilan K. ; panier 2 Kévin M.", "passe David E. → Eddy F.", "interception Jules L. ; passe Jules L. → Ilan K. ; balle perdue Ilan K. ; passe Alex B. → Bruno C. ; passe Bruno C. → Cyril D. ; raté 3 Cyril D. ; rebond David E. ; panier 2 David E.", "panier 2 ?()", "passe Kévin M.", "raté 2 Loïc N.", "panier 2 Loïc N.", "panier 2 Kévin M.", "panier 2 Jules L.", "panier 2 David E.", "passe déc. Bruno C.", "raté 3 Jules L.", "rebond déf Eddy F."];
+const EXP=["passe déc. Hugo J. ; panier 2 Ilan K.", "passe Jules L. → Kévin M. ; raté 3 Loïc N. ; rebond Eddy F.", "passe déc. David E. ; panier 3 Cyril D.", "passe Jules L. → Ilan K. ; passe déc. Jules L. ; panier 3 ?(go) ; passe Alex B. → Bruno C. ; faute Ilan K.", "passe déc. Ilan K. ; panier 2 Kévin M.", "passe David E. → Eddy F.", "interception Jules L. ; passe Jules L. → Ilan K. ; balle perdue Ilan K. ; passe Alex B. → Bruno C. ; passe Bruno C. → Cyril D. ; raté 3 Cyril D. ; rebond David E. ; panier 2 David E.", "panier 2 David E.", "passe déc. Kévin M.", "raté 2 Loïc N.", "panier 2 Loïc N.", "panier 2 Kévin M.", "panier 2 Jules L.", "panier 2 David E.", "passe déc. Bruno C.", "raté 3 Jules L.", "rebond déf Eddy F."];
+const EXP2=["passe Alex B. → Bruno C. ; passe déc. Bruno C. ; panier 2 Cyril D.", "raté 3 ?() ; rebond Cyril D. ; passe Alex B. → David E. ; passe Alex B. → Loïc N. ; raté 3 Loïc N.", "panier 2 Loïc N. ; raté 2 Hugo J. ; rebond Cyril D. ; interception Jules L. ; panier 2 Jules L. ; passe Alex B.", "LF réussi Bruno C. ; LF raté Bruno C. ; rebond Jules L.", "passe Jules L. → Hugo J. ; passe déc. Hugo J. ; panier 3 Ilan K.", "raté 2 Cyril D. ; contre Loïc N.", "", "passe Alex B.", "balle perdue Loïc N. ; passe Hugo J. → Kévin M. ; faute David E.", "", "passe déc. Hugo J. ; panier 3 Loïc N.", "ANNULE panier 3 Loïc N. ; passe déc. Alex B. ; panier 2 David E.", "passe Hugo J. → Jules L. ; raté 3 Ilan K. ; rebond Cyril D.", ""];
 const L=[
 "passe de Hugo à Ilan shot Dylan à deux points qui a marqué",
 "remise en jeu de de Jules place de Jules à Kevin remontée de balle de Kevin je suis à 3 points de Loïc à 45 degrés tu es raté rebond dédie",
@@ -20,10 +22,28 @@ const L=[
 "sur une passe de Bruno",
 "tire à 3 points de Jules manqué",
 "rebond défensif dédié"];
-(async()=>{ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const c=await b.newContext({viewport:{width:1200,height:750},serviceWorkers:'block'}); const p=await c.newPage(); p.on('pageerror',e=>console.log('PAGE',e.message));
+const L2=[
+"passe Alex à Bruno passe de Bruno à Cyril qui a dans la raquette deux points",
+"remise en jeu remontée de balle du groupe page Hugo à Hélène passe tir à trois points ratés robot de Cyril passe à David remonter le bal d'Alex Alex passe la balle David Alex passe la donne à Loïc Loïc tu iras 3 pendant le corner trois poin",
+"deux points marqués augmenter de baljugo passe du Gold dans le corner Hugo remonte à deux points tire raté rebond de Cyril interception de Jules Jules tir à deux points dans la raquette deux points marqués remonter d'Alex Alex passe là-bas",
+"lancer franc de Bruno il marque le premier dans le deuxième lancer franc de Bruno il rate le second rebond de Jules",
+"Jules passe la balle à Hugo qui remonte la balle Hugo transmet la balle à Ilan Ilan tire à 3 points 45 degrés trois points marqués",
+"à correction de l'arbitre le pied était sur la ligne donc c'est pas en 3 points c'est plutôt deux points remonter de balle d'Alex à l'expans là-bas la raquette Cyril seat tirer les contré par Loïc",
+"remplacement et d'histoire Fabien entre",
+"Bala Alex transmet là-bas avec le corner",
+"à gauche bal perdu de Loïc la balle remonte Hugo passe là-bas la Kévin faute de David sur Kevin",
+"à la faute n'est pas sur Kevin la faute est plutôt pour Cyril pas pour David",
+"passe de Hugo à Loïc dans le corner un corps au monde à dans l'axe tir à 3 points trois points valider",
+"faut annuler panier annuler la photo offensive de Loïc se sentir à 3 points Alex remonte passe la balade à vie dans le corner David Drive et tire à deux points dans la raquette deux points validés pour David",
+"passe d'Hugo pour Julio poste je le ressort sur Ilan il entier à 45 degrés trois points ratés rebond de Cyril",
+"Cyril"];
+(async()=>{ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const c=await b.newContext({viewport:{width:1200,height:750},serviceWorkers:'block'}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push('PAGE '+e.message));
  await p.goto('http://127.0.0.1:8099/index.html?mode=test&demo=table&niveau=complet'); await p.waitForSelector('.lvw [data-act="quick"]');
- const out=await p.evaluate(L=>{ const h=window.__hs; const s=Object.values(h.S.sessions).find(x=>x.status==='live'); const m=s.matches.find(x=>x.status==='live'); const ro=h.vxRoster(s,m); const nm=id=>h.S.players[id].name; let prev=null; const res=[], takes=[]; const lab={pass:'passe',pt:'panier',miss:'raté',reb:'rebond',ast:'passe déc.',stl:'interception',to:'balle perdue',blk:'contre',foul:'faute',ft:'LF'};
-   for(const x of L){ const acts=h.vxParse(x,ro,prev); takes.push(!!(prev&&acts[0]&&acts[0].takes)); res.push(acts.map(a=>lab[a.type]+(a.v?' '+a.v:'')+(a.off===true?' off':a.off===false?' déf':'')+' '+(a.pid?nm(a.pid):'?('+a.left+')')+(a.type==='pass'&&a.recv?' → '+nm(a.recv.pid):'')).join(' ; ')); prev={acts}; } return {res,takes}; },L);
- let bad=0; out.res.forEach((o,i)=>{ if(process.env.SHOW) console.log(JSON.stringify(o)+','); if(o!==EXP[i]){ bad++; console.log('KO phrase '+(i+1)+' : « '+L[i]+' »\n   attendu : '+EXP[i]+'\n   obtenu  : '+o); } });
- if(!out.takes[10]||out.takes.filter(Boolean).length!==1){ bad++; console.log('KO : « deux points marqués » devait conclure le tir annoncé à la phrase d\'avant, et seulement celui-là'); }
- await b.close(); if(bad) process.exit(1); console.log('OK voix réelle ('+L.length+' phrases)'); })();
+ const run=L=>p.evaluate(L=>{ const h=window.__hs; const s=Object.values(h.S.sessions).find(x=>x.status==='live'); const m=s.matches.find(x=>x.status==='live'); const ro=h.vxRoster(s,m); const nm=id=>h.S.players[id].name; let prev=null; const res=[], takes=[]; const lab={pass:'passe',pt:'panier',miss:'raté',reb:'rebond',ast:'passe déc.',stl:'interception',to:'balle perdue',blk:'contre',foul:'faute',ft:'LF'};
+   for(const x of L){ const acts=h.vxParse(x,ro,prev); takes.push(!!(prev&&acts[0]&&acts[0].takes)); res.push(acts.map(a=>(a.undo?'ANNULE ':'')+lab[a.type]+(a.v?' '+a.v:'')+(a.type==='ft'?(a.made?' réussi':' raté'):'')+(a.off===true?' off':a.off===false?' déf':'')+' '+(a.pid?nm(a.pid):'?('+a.left+')')+(a.type==='pass'&&a.recv?' → '+nm(a.recv.pid):'')).join(' ; ')); prev={acts,hold:acts.hold}; } return {res,takes}; },L);
+ let bad=0; const check=(name,L,E,out)=>out.res.forEach((o,i)=>{ if(process.env.SHOW) console.log(JSON.stringify(o)+','); if(o!==E[i]){ bad++; console.log('KO '+name+' phrase '+(i+1)+' : « '+L[i]+' »\n   attendu : '+E[i]+'\n   obtenu  : '+o); } });
+ const o1=await run(L); check('table',L,EXP,o1); if(!o1.takes[10]||o1.takes.filter(Boolean).length!==1){ bad++; console.log('KO : « deux points marqués » devait conclure le tir annoncé à la phrase d\'avant, et seulement celui-là'); }
+ const o2=await run(L2); check('match simulé',L2,EXP2,o2);
+ // garde-fous : une correction ou un commentaire d'arbitre ne crée jamais d'action
+ const g=await run(["c'est pas 3 points c'est plutôt deux points","la faute n'est pas sur Kevin la faute est plutôt pour Cyril pas pour David","correction de l'arbitre le panier de Hugo"]); g.res.forEach((o,i)=>{ if(o!==''){ bad++; console.log('KO garde-fou '+(i+1)+' : une phrase de correction a créé « '+o+' »'); } });
+ await b.close(); if(bad||errs.length){ console.log(errs.join('\n')); process.exit(1); } console.log('OK voix réelle ('+(L.length+L2.length)+' phrases)'); })();

@@ -923,3 +923,21 @@ Test : `tests/temps.js`.
 - **Tout ajouter.** Quand au moins deux actions sont « pas saisies », un bouton les ajoute toutes. Il demande un second appui de confirmation. Il ne touche ni aux corrections ni aux suppressions.
 - **Passes de jeu.** « Passe de X à Y » est gardée dans le journal (qui passe, à qui), sans jamais devenir un écart ni une statistique officielle. Elle sert à reconstituer le jeu après coup.
 - **Export.** « Copier ce match », « Copier toute la séance », « Télécharger la séance » (fichier texte) : le commentaire horodaté, ce que l'appli en a compris, et les actions saisies.
+
+### Compréhension d'un commentaire continu (réglée sur un second vrai commentaire)
+
+- **Sujet avant le verbe.** « Ilan tire », « Alex passe la balle à David », « Hugo transmet » : le prénom collé juste avant le mot d'action en est l'auteur. Ordre de priorité : prénom collé après le mot (« rebond de Cyril ») ; sujet juste avant ; prénom plus loin introduit par « de / par / pour » ; pour un tir seulement, le dernier prénom cité ou celui qui a le ballon.
+- **Autres mots pour une passe** : transmet, donne, sert, ressort, décale. « Tire » et « tirer » valent tir. « Marcher » vaut balle perdue.
+- **Coupures** : « remise en jeu », « remonte / remontée », « remplacement », « changement » ferment l'action précédente. Le joueur qui remonte la balle devient le porteur du ballon.
+- **Tir annoncé, résultat après.** « Tire à 3 points » sans « marqué », « validé », « raté »… reste en attente ; la suite de la phrase ou la phrase suivante le conclut.
+- **Une phrase de correction ne crée jamais d'action** : « correction », « plutôt », « c'est pas », « n'est pas », « pas pour / sur / en », « en fait », « erreur ». Seule l'annulation explicite (« annulé ») propose une suppression. Le reste est le rôle de la relecture par l'IA.
+- **Heure de chaque action dans une longue phrase.** Un commentaire continu arrive par blocs de 20 à 40 secondes. L'appli note le début et la fin du bloc et place chaque action entre les deux, selon la position de ses mots. C'est cette heure estimée qui sert à rapprocher la voix de la saisie.
+- **Prénom allongé** : « Julio » vaut Jules (le début du prénom suffit, 2 lettres de plus au maximum).
+- **Deux prénoms différents collés** (« passe de Jules Ilan ») : le second reçoit la passe.
+
+### Sauvegarde en ligne du journal de la voix
+
+- Pour un compte bureau connecté, le journal de chaque match est envoyé dans la base (`voice/{séance_match}`) 15 secondes après la dernière phrase, à l'ouverture de la fenêtre de la voix, entre deux matchs et quand l'appli passe en arrière-plan. Il contient l'heure de début et de fin de chaque phrase, son texte, et les phrases tranchées à la main.
+- Lecture et écriture : bureau uniquement (règle `match /voice/{id}` dans `firestore.rules`). Le texte n'est jamais public.
+- Sur un autre appareil, les journaux de la séance qui manquent sont récupérés à l'ouverture, et les actions sont recalculées.
+- La fenêtre de la voix indique l'état : sauvegardé à telle heure, refusé (règle manquante), ou gardé sur l'appareil seulement (marqueur sans compte bureau).

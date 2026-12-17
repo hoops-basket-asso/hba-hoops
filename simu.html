@@ -26,7 +26,7 @@ select{background:#0F1318;border:1px solid var(--line);color:var(--fg);border-ra
 table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
 #table{position:absolute;left:-9999px;top:0;width:1200px;height:750px;border:0}
-.pl text{font:700 15px system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#1B2029;stroke-width:4px;fill:#F2F3F5}
+.pl text{font:800 14px system-ui,sans-serif;text-anchor:middle}.pl .tA{fill:#fff}.pl .tB{fill:#12161D}
 </style>
 </head>
 <body>
@@ -92,16 +92,16 @@ function heardLines(){ try{ const j=JSON.parse(localStorage.getItem(jKey())||'nu
 /* ---------- terrain ---------- */
 const SPOT=[[690,280],[770,130],[862,252],[770,430],[915,72]]; const HOOP={R:[940,280],L:[60,280]};
 const mir=(p,side)=>side==='R'?p:[1000-p[0],p[1]];
-const def=(p)=>{ const dx=940-p[0], dy=280-p[1], n=Math.hypot(dx,dy)||1; return [p[0]+dx/n*58,p[1]+dy/n*58]; };
+const def=(p)=>{ const dx=940-p[0], dy=280-p[1], n=Math.hypot(dx,dy)||1; /* le défenseur se place côté panier, décalé d'une hauteur d'étiquette : les deux prénoms restent lisibles */ return [p[0]+dx/n*34,p[1]+(p[1]<=280?38:-38)]; };
 let pos={}, el={}, ball={x:500,y:280,holder:null}, tw=[], T0=0, truth=[], running=false, paused=false, speed=1, steps=[], si=0, st=0, sd=0, done=false;
-function mkPlayers(){ const g=$('players'); g.textContent=''; el={}; for(const t of ['A','B']) for(const pid of LU[t].concat(LU['bench'+t])){ const k=document.createElementNS(NS,'g'); k.setAttribute('class','pl'); const c=document.createElementNS(NS,'circle'); c.setAttribute('r',19); c.setAttribute('fill',t==='A'?'#3B6CF6':'#D9DDE5'); c.setAttribute('stroke','#0D1015'); c.setAttribute('stroke-width',3); const x=document.createElementNS(NS,'text'); x.setAttribute('y',t==='A'?40:-27); /* bleus : prénom dessous ; blancs : dessus, pour ne pas se recouvrir */ x.textContent=first(pid); k.appendChild(c); k.appendChild(x); g.appendChild(k); el[pid]=k; }
+function mkPlayers(){ const g=$('players'); g.textContent=''; el={}; for(const t of ['A','B']) for(const pid of LU[t].concat(LU['bench'+t])){ const k=document.createElementNS(NS,'g'); k.setAttribute('class','pl'); /* le prénom est écrit dans le joueur : impossible de l'attribuer au voisin */ const nm=first(pid), w=Math.max(46,18+nm.length*9.5); const c=document.createElementNS(NS,'rect'); c.setAttribute('x',-w/2); c.setAttribute('y',-15); c.setAttribute('width',w); c.setAttribute('height',30); c.setAttribute('rx',15); c.setAttribute('fill',t==='A'?'#3B6CF6':'#E6E9EF'); c.setAttribute('stroke','#0D1015'); c.setAttribute('stroke-width',3); const x=document.createElementNS(NS,'text'); x.setAttribute('y',5); x.setAttribute('class',t==='A'?'tA':'tB'); x.textContent=nm; k.appendChild(c); k.appendChild(x); g.appendChild(k); el[pid]=k; }
   place('A',null,true); }
 function benchPos(t,i){ return [t==='A'?380-i*80:620+i*80,578]; }
 function place(off,side,instant){ const set=(pid,p)=>{ if(instant||!pos[pid]) pos[pid]={x:p[0],y:p[1]}; else tw.push({pid,fx:pos[pid].x,fy:pos[pid].y,tx:p[0],ty:p[1]}); };
   const other=off==='A'?'B':'A'; const sd0=side||(off==='A'?'R':'L');
   LU[off].forEach((pid,i)=>set(pid,mir(SPOT[i],sd0))); LU[other].forEach((pid,i)=>set(pid,mir(def(SPOT[i]),sd0)));
   for(const t of ['A','B']) LU['bench'+t].forEach((pid,i)=>set(pid,benchPos(t,i))); }
-function draw(){ for(const pid in el){ const p=pos[pid]; if(p) el[pid].setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')'); } if(ball.holder&&pos[ball.holder]&&!ball.fly){ ball.x=pos[ball.holder].x+16; ball.y=pos[ball.holder].y-14; } $('ball').setAttribute('cx',ball.x.toFixed(1)); $('ball').setAttribute('cy',ball.y.toFixed(1));
+function draw(){ for(const pid in el){ const p=pos[pid]; if(p) el[pid].setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')'); } if(ball.holder&&pos[ball.holder]&&!ball.fly){ ball.x=pos[ball.holder].x; ball.y=pos[ball.holder].y-24; } $('ball').setAttribute('cx',ball.x.toFixed(1)); $('ball').setAttribute('cy',ball.y.toFixed(1));
   const pts=t=>truth.filter(x=>!x.cancel&&x.team===t&&(x.type==='pt'||(x.type==='ft'&&x.made))).reduce((a,x)=>a+(x.type==='pt'?x.v:1),0); $('score').textContent='Bleu '+pts('A')+' – '+pts('B')+' Blanc'; }
 const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
 function cap(t,note){ $('cap').textContent=t||' '; $('cap').className=note?'note':''; }
@@ -161,8 +161,8 @@ $('pause').onclick=()=>{ paused=!paused; $('pause').textContent=paused?'Reprendr
 /* ---------- comparaison : ce qui s'est passé contre ce que l'appli a compris ---------- */
 const LAB={pt:'Panier',miss:'Tir raté',reb:'Rebond',ast:'Passe décisive',stl:'Interception',to:'Balle perdue',blk:'Contre',foul:'Faute',ft:'Lancer franc',sub:'Remplacement'};
 const tl=x=>{ let s=LAB[x.type]; if(x.type==='pt') s='Panier à '+x.v+' points'; if(x.type==='miss') s='Tir à '+x.v+' raté'; if(x.type==='reb') s+=x.off?' offensif':' défensif'; if(x.type==='ft') s+=x.made?' réussi':' raté'; s+=' · '+first(x.pid); if(x.type==='sub') s='Remplacement · '+first(x.pid)+' sort, '+first(x.pid2)+' entre'; return s; };
-function compare(){ const lines=heardLines(); const heard=[]; lines.forEach(l=>(l.acts||[]).forEach(a=>{ if(a.pid) heard.push({a,w:l.w,txt:l.txt}); }));
-  const rows=truth.map(x=>{ if(x.type==='sub') return {x,res:'ia'}; const same=h=>!h.used&&h.a.type===x.type&&h.a.pid===x.pid&&h.w>=x.t-3000&&h.w<=x.t+16000;
+function compare(){ const lines=heardLines(); const heard=[]; /* un long commentaire arrive d'un bloc : l'heure de chaque action est estimée selon sa place dans la phrase */ lines.forEach(l=>(l.acts||[]).forEach(a=>{ if(a.pid&&a.type!=='pass') heard.push({a,w:l.w+(a.r||0)*((l.w2||l.w)-l.w),txt:l.txt}); }));
+  const rows=truth.map(x=>{ if(x.type==='sub') return {x,res:'ia'}; const same=h=>!h.used&&h.a.type===x.type&&h.a.pid===x.pid&&h.w>=x.t-8000&&h.w<=x.t+18000;
     if(x.cancel){ const un=heard.find(h=>!h.used&&h.a.undo&&h.a.type===x.type&&h.a.pid===x.pid&&h.w>=x.t&&h.w<=x.t+30000); const said=heard.find(h=>same(h)&&!h.a.undo); if(said) said.used=true; if(un) un.used=true; return {x,res:un?'ok':'ia'}; }
     const h=heard.find(h=>same(h)&&!h.a.undo&&((x.type!=='pt'&&x.type!=='miss')||h.a.v===x.v)); if(h){ h.used=true; return {x,res:'ok',h}; }
     const near=heard.find(h=>same(h)&&!h.a.undo); if(near){ near.used=true; return {x,res:x.fix?'ia':'val',h:near}; } return {x,res:x.opt?'opt':(x.corr?'ia':'no')}; });
@@ -174,7 +174,7 @@ function report(){ const c=compare(); const main=c.rows.filter(r=>r.res!=='opt'&
   for(const e of c.extra) h+='<tr><td>+'+Math.round((e.w-T0)/1000)+' s</td><td class="mut">(rien de tel)</td><td><span class="bad">en trop : '+esc(tl(Object.assign({v:2},e.a)))+'</span></td><td class="mut">« '+esc(e.txt)+' »</td></tr>';
   $('res').innerHTML=h; $('resBox').hidden=false; $('resBox').scrollIntoView({behavior:'smooth'}); }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function reportText(){ const c=compare(); const ev=[]; for(const r of c.rows) ev.push({t:r.x.t,s:'VRAI    | '+tl(r.x)+(r.x.fix?' ('+r.x.fix+')':'')+' | '+r.res}); for(const l of c.lines) ev.push({t:l.w,s:'ENTENDU | « '+l.txt+' » → '+((l.acts||[]).map(a=>(a.undo?'ANNULE ':'')+LAB[a.type]+(a.v?' '+a.v:'')+' '+(a.pid?first(a.pid):'?('+(a.left||'')+')')).join(' ; ')||'rien')});
+function reportText(){ const c=compare(); const ev=[]; for(const r of c.rows) ev.push({t:r.x.t,s:'VRAI    | '+tl(r.x)+(r.x.fix?' ('+r.x.fix+')':'')+' | '+r.res}); for(const l of c.lines) ev.push({t:l.w,s:'ENTENDU | « '+l.txt+' » → '+((l.acts||[]).map(a=>(a.undo?'ANNULE ':'')+(LAB[a.type]||'Passe')+(a.v?' '+a.v:'')+' '+(a.pid?first(a.pid):'?('+(a.left||'')+')')+(a.type==='pass'&&a.recv?' → '+first(a.recv.pid):'')).join(' ; ')||'rien')});
   ev.sort((a,b)=>a.t-b.t); return 'Match simulé Hoops Stats · vitesse '+speed+' · '+navigator.userAgent+'\n'+$('sum').textContent+'\n\n'+ev.map(e=>'+'+String(Math.round((e.t-T0)/1000)).padStart(3,' ')+' s | '+e.s).join('\n'); }
 $('copy').onclick=async()=>{ const t=reportText(); try{ await navigator.clipboard.writeText(t); $('copyTxt').textContent='Copié. Colle-le dans la conversation.'; }catch(e){ const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='width:100%;height:200px;margin-top:8px'; $('resBox').appendChild(ta); ta.select(); $('copyTxt').textContent='Copie le texte ci-dessous.'; } };
 window.__simu={get truth(){ return truth; },get done(){ return done; },get T0(){ return T0; },compare,reportText};
