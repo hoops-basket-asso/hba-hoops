@@ -914,3 +914,12 @@ Test : `tests/temps.js`.
 - Bilan de fin : chaque action réelle est marquée comprise, pas comprise, mauvaise valeur, ou « rôle de l'IA » (corrections et remplacements). Une action est comprise si l'appli a entendu le même type et le même joueur entre 3 secondes avant et 16 secondes après. Les actions entendues sans équivalent sont listées « en trop ».
 - « Copier le rapport » donne la chronologie mêlée du réel et de l'entendu.
 - Trois vitesses : lente (×0,7), normale, rapide (×1,4).
+
+### Voix : relecture de toute la séance, cartes rapides, passes gardées
+
+- **Après le match.** Le journal de chaque match reste consultable. Entre deux matchs (ou deux quart-temps), une ligne « 🎙 N écarts entre ta voix et ta saisie » ouvre la relecture. Des onglets permettent de passer d'un match à l'autre. Sans match en cours, il n'y a pas de bouton d'écoute.
+- **Ajouter sur un match terminé** est permis. L'action est insérée à l'heure où elle a été dite. Si le score ne donne plus le même vainqueur, l'appli le signale sans rien changer d'autre.
+- **Cartes.** Chaque écart est une carte : heure, joueur, action, ce qui a été saisi, les mots entendus. Un grand bouton accepte (Ajouter, Mettre +3, C'était X, Supprimer), un bouton ✕ ignore. Pour « autre joueur saisi au même moment », un bouton + ajoute en plus.
+- **Tout ajouter.** Quand au moins deux actions sont « pas saisies », un bouton les ajoute toutes. Il demande un second appui de confirmation. Il ne touche ni aux corrections ni aux suppressions.
+- **Passes de jeu.** « Passe de X à Y » est gardée dans le journal (qui passe, à qui), sans jamais devenir un écart ni une statistique officielle. Elle sert à reconstituer le jeu après coup.
+- **Export.** « Copier ce match », « Copier toute la séance », « Télécharger la séance » (fichier texte) : le commentaire horodaté, ce que l'appli en a compris, et les actions saisies.
