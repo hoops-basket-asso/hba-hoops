@@ -1,0 +1,20 @@
+// Fermeture d'une fiche : elle glisse vers le bas (transition de vue) quand le navigateur le permet ; sinon elle se ferme d'un coup, comme avant.
+const { chromium } = require('playwright'); const fs=require('fs');
+(async()=>{ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const fake=fs.readFileSync('tests/fake-firebase.js','utf8'); const errs=[]; const E=(c,m)=>{ if(!c) errs.push(m); };
+ const mk=async(opt,vt)=>{ const ctx=await b.newContext(Object.assign({viewport:{width:390,height:844},serviceWorkers:'block'},opt)); await ctx.addInitScript(v=>{ try{ localStorage.setItem('hs-fact-off','1'); localStorage.setItem('hs-film-off','1'); localStorage.setItem('hs-a2hs','1'); localStorage.setItem('hs-who-off','2999-01-01'); localStorage.setItem('hs-ph-nudge','{"n":2,"d":"2020-01-01"}'); if(v) localStorage.setItem('hs-vt','1'); window.__vt=0; const o=document.startViewTransition; if(o) document.startViewTransition=function(f){ window.__vt++; return o.call(document,f); }; }catch(e){} },vt);
+  await ctx.route(/gstatic\.com\/firebasejs\//, r=>r.fulfill({contentType:'application/javascript',body:'/* noop */'})); await ctx.route(/gstatic\.com\/firebasejs\/.*firebase-app-compat/, r=>r.fulfill({contentType:'application/javascript',body:fake})); const p=await ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror',e=>errs.push(e.message)); p.on('dialog',d=>d.accept());
+  await p.goto('http://127.0.0.1:8099/index.html'); await p.waitForTimeout(1000); await p.click('[data-act="show-login"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(300); await p.fill('#fbEmail','claude.test@example.org'); await p.fill('#fbPass','x'); await p.click('[data-act="fb-login"]'); await p.waitForSelector('#impFile');
+  await p.setInputFiles('#impFile','tests/fixture-export.json'); await p.fill('#bureauEmails','claude.test@example.org'); await p.click('[data-act="fb-import"]'); await p.waitForTimeout(1500); return p; };
+ const open=async p=>{ await p.click('#tabs [data-go="stats"]').catch(()=>{}); await p.waitForTimeout(250); await p.locator('[data-act="player-detail"]').first().click(); await p.waitForSelector('.sheet'); await p.waitForTimeout(450); };
+ // 1. transitions actives : la fermeture passe par une transition de vue, et la fiche est bien fermée à la fin
+ { const p=await mk({},true); await open(p); await p.click('button[data-act="sheet-close"]'); await p.waitForTimeout(700);
+   E(await p.evaluate(()=>window.__vt)===1,'1 la fermeture ne passe pas par une transition de vue'); E(!(await p.$('.sheet')),'1 la fiche est restée ouverte'); 
+   // on peut rouvrir et refermer tout de suite
+   await open(p); await p.click('button[data-act="sheet-close"]'); await p.waitForTimeout(700); E(!(await p.$('.sheet')),'1 seconde fermeture ratée'); E(await p.evaluate(()=>window.__vt)===2,'1 seconde transition absente'); await p.context().close(); }
+ // 2. animations réduites : fermeture immédiate, sans transition
+ { const p=await mk({reducedMotion:'reduce'},true); await open(p); await p.click('button[data-act="sheet-close"]'); E(!(await p.$('.sheet')),'2 fermeture non immédiate'); E(await p.evaluate(()=>window.__vt)===0,'2 transition lancée malgré les animations réduites'); await p.context().close(); }
+ // 3. navigateur sans transitions de vue : fermeture immédiate, aucune erreur
+ { const p=await mk({},true); await p.evaluate(()=>{ document.startViewTransition=undefined; }); await open(p); await p.click('button[data-act="sheet-close"]'); E(!(await p.$('.sheet')),'3 fermeture ratée sans transitions de vue'); await p.context().close(); }
+ // 4. sans le réglage hs-vt, sous pilotage automatique : fermeture immédiate (les autres tests en dépendent)
+ { const p=await mk({},false); await open(p); await p.click('button[data-act="sheet-close"]'); E(!(await p.$('.sheet')),'4 fermeture non immédiate'); E(await p.evaluate(()=>window.__vt)===0,'4 transition lancée sous pilotage'); await p.context().close(); }
+ await b.close(); if(errs.length){ console.log('ECHEC\n'+errs.join('\n')); process.exit(1); } console.log('OK transitions'); })();

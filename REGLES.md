@@ -843,3 +843,11 @@ Test : `tests/capitaine.js`.
 Test : `tests/temps.js`.
 - **Sur la saison ou un mois** (`timeBoardSeason`, Stats → Saison → Classement, en bas, carte repliée, bureau seulement) : dimanches chronométrés, temps cumulé en barres, moyenne par dimanche joué. Un dimanche compte dès que le 5 de départ ou des changements y sont saisis.
 - **Colonne « Min » du tableau du classement** : visible de tous, comme depuis l'origine (cachée quelques heures le 15 décembre, puis remise : « il n'y a pas de gros enjeu »). Les cartes « Temps de jeu · vue du bureau », elles, restent au bureau.
+
+## Fermeture animée des fiches
+
+- Quand on ferme une fiche (joueur, zone, détail, toute fenêtre du bas), elle glisse vers le bas en 0,2 s et le voile s'efface, au lieu de disparaître d'un coup.
+- L'appli utilise les transitions de vue du navigateur. Si le navigateur ne les gère pas, ou si l'appareil demande des animations réduites, la fermeture reste immédiate, comme avant.
+- Le retour d'un détail vers la fiche d'origine (bouton retour) ne change pas : il reste immédiat.
+- L'ouverture ne change pas : montée de la fiche et photo qui vole depuis la liste existaient déjà.
+- Sous pilotage automatique (tests), la transition est coupée pour que l'écran soit lu juste après le clic. Le réglage `hs-vt` à 1 la force : `tests/transitions.js` s'en sert.
