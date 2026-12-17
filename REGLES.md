@@ -892,3 +892,4 @@ Test : `tests/temps.js`.
 - L'IA renvoie quatre genres d'écarts : ajouter, corriger (réattribuer une ligne ou changer 2/3 points), supprimer, remplacement. L'appli écarte ceux qui visent un joueur hors match, une ligne inexistante ou un type d'action non suivi à ce niveau de saisie.
 - Rien n'est appliqué sans un appui. Un remplacement n'est noté que si le sortant est sur le terrain et l'entrant sur le banc de la même équipe ; il est noté à l'heure de l'appui.
 - Le nombre de jetons consommés s'affiche sous le résultat. Si le relais refuse ou tombe, le message s'affiche et la voix témoin à mots-clés continue de marcher.
+- Retour en direct : dans la fenêtre de la voix, les derniers mots entendus s'affichent au fil de l'eau. Si le micro n'entend rien (le navigateur signale « pas de parole »), un message rouge demande de vérifier le micro choisi.
