@@ -864,3 +864,23 @@ Test : `tests/temps.js`.
 - Un appui ouvre le micro, qui se ferme seul à la fin de la phrase ou après 6 secondes. Une touche de clavier (pédale ou télécommande Bluetooth) fait la même chose sans toucher l'écran.
 - Quand l'action est bonne mais le prénom mal entendu, un bouton retient ce son pour ce joueur.
 - Seuil pour intégrer à la table : au moins 9 essais justes sur 10 en salle, et moins de 1 faux sur 30.
+
+## Voix témoin (table de marque)
+
+- Le marqueur commente le match à voix haute en saisissant au doigt comme d'habitude. L'appli écoute, **ne saisit jamais rien toute seule**, et signale ce qui a été dit sans être saisi.
+- Bouton 🎙 dans la rangée d'outils de la table (les deux tables, tous les formats). Coupée par défaut ; à réactiver après un rechargement de la page. Réservée à qui peut saisir.
+- L'écoute reste ouverte tant qu'un match est en cours et que la table est à l'écran. Si le navigateur coupe le micro, l'appli le relance seule (0,3 s ; plus lentement sans réseau).
+- Une phrase est découpée à chaque mot d'action (panier, tir, trois points, rebond, passe, interception, balle perdue, contre, faute, lancer franc). Une action n'est retenue que si elle porte le prénom d'un joueur des deux équipes du match.
+- Prénom reconnu à partir de 72 % de ressemblance de son. Deux joueurs à moins de 8 points l'un de l'autre : l'appli ne tranche pas, sauf si l'un des deux sons est plus long (« Stéphane B » bat « Stéphane »).
+- « Panier », « points », « dedans » = marqué. « Tir » seul ou « raté » = tir raté. Corner, 45° et axe = 3 points.
+- Seules les actions du niveau de saisie du match comptent : points, lancers, fautes, passes en simple ; plus les tirs ratés en « tirs » ; plus rebonds, interceptions, balles perdues et contres en complet.
+- Comparaison : une action dite est « saisie » s'il existe une action du même type et du même joueur à moins de 30 secondes. Sinon c'est un écart :
+  - **pas saisi** → Ajouter (l'action est insérée à l'heure où elle a été dite, marquée « ajoutée après coup ») ;
+  - **valeur différente** (dit 3 points, saisi 2) → Corriger ;
+  - **autre joueur saisi au même moment** (à moins de 12 secondes) → « C'était X » ou « Ajouter en plus » ;
+  - **« … annulé »** après une action saisie → Supprimer. Après une action seulement dite, les deux phrases s'annulent.
+  - Tout écart peut être ignoré.
+- Prénom pas compris : l'appli demande de qui il s'agissait. Le son est retenu sur l'appareil pour ce joueur (8 sons au plus par joueur).
+- Pendant le jeu, aucun message et aucune fenêtre : seul le compteur du bouton change. Les écarts se consultent quand on veut, et la fenêtre de fin de match les rappelle.
+- Le journal de ce qui a été entendu reste sur l'appareil (600 phrases par match au plus). Il ne part pas dans la base. « Copier le journal » le met dans le presse-papiers avec la liste des actions saisies.
+- Non pris en charge : les remplacements et les réattributions dits à voix haute (« c'était plutôt Nicolas »).
