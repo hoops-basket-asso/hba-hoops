@@ -59,11 +59,11 @@ table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:right
 <div class="seg" id="segMode"><button data-v="impose">Phrase imposée</button><button data-v="libre">Parole libre</button></div>
 <div class="small mut" id="prog"></div>
 <div id="say"></div>
-<button id="mic">Maintenir pour parler</button>
+<button id="mic">Appuie une fois, puis parle</button>
 <div id="heard"></div>
 <div id="verdict"></div>
 <div class="row" style="margin-top:8px"><button class="btn" id="next">Phrase suivante</button><button class="btn ghost" id="learn" hidden></button></div>
-<p class="small mut" style="margin-top:10px">Règle de l'essai : « panier » et « points » = tir marqué, « tir » seul = tir raté. Appuie, parle, relâche. Un appui bref laisse le micro ouvert jusqu'au prochain appui.</p>
+<p class="small mut" style="margin-top:10px">Règle de l'essai : « panier » et « points » = tir marqué, « tir » seul = tir raté. Un appui, tu parles, le micro se ferme tout seul à la fin de la phrase (au plus tard après 6 secondes). Tu peux aussi le maintenir, ou le déclencher avec une pédale ou une télécommande Bluetooth. <span id="keyTxt"></span></p>
 </section>
 
 <section><h2>5 · Résultats</h2>
@@ -134,14 +134,14 @@ function pick(){ $('learn').hidden=true; $('heard').textContent=''; $('verdict')
   $('say').textContent='« '+cur.say+' »'; const n=doneNow(); $('prog').textContent='Essai '+(n+1)+' sur '+N_TRIALS+' pour ces conditions'+(n>=N_TRIALS?' (série complète, tu peux continuer)':''); }
 
 /* ---------- reconnaissance vocale ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null, on=false, t0=0, got=false, downAt=0, sticky=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null, on=false, t0=0, got=false, downAt=0, sticky=false, cut=0; const CUT_MS=6000; /* en salle, le silence de fin de phrase n'arrive pas toujours : on coupe au bout de 6 s */
 const ERR={'not-allowed':'Micro refusé. Autorise le micro pour cette page.','service-not-allowed':'Reconnaissance vocale refusée par l\'appareil (sur iPhone et iPad : active Siri et la dictée).','network':'Pas de réseau : la reconnaissance a besoin d\'Internet.','no-speech':'Rien entendu.','audio-capture':'Aucun micro trouvé.','aborted':'','language-not-supported':'Le français n\'est pas disponible sur cet appareil.'};
 function start(){ if(!SR||on) return; got=false; rec=new SR(); rec.lang='fr-FR'; rec.interimResults=true; rec.maxAlternatives=5; rec.continuous=false;
   rec.onresult=ev=>{ const r=ev.results[ev.results.length-1]; const alts=[]; for(let i=0;i<r.length;i++) alts.push(r[i].transcript); $('heard').textContent='Entendu : « '+alts[0]+' »'; if(r.isFinal){ got=true; finish(alts); } };
   rec.onerror=ev=>{ const m=ERR[ev.error]; if(m!==''){ $('verdict').textContent=m||('Erreur : '+ev.error); $('verdict').className='warn'; } };
-  rec.onend=()=>{ on=false; sticky=false; $('mic').classList.remove('rec'); $('mic').textContent='Maintenir pour parler'; if(!got&&!$('verdict').textContent){ $('verdict').textContent='Rien entendu. Recommence.'; $('verdict').className='warn'; } };
+  rec.onend=()=>{ on=false; sticky=false; $('mic').classList.remove('rec'); $('mic').textContent='Appuie une fois, puis parle'; clearTimeout(cut); if(!got&&!$('verdict').textContent){ $('verdict').textContent='Rien entendu. Recommence.'; $('verdict').className='warn'; } };
   $('verdict').textContent=''; $('verdict').className=''; $('heard').textContent=''; $('learn').hidden=true;
-  try{ rec.start(); on=true; t0=Date.now(); $('mic').classList.add('rec'); $('mic').textContent='J\'écoute…'; }catch(e){ $('verdict').textContent='Impossible de lancer le micro : '+e.message; $('verdict').className='bad'; } }
+  try{ rec.start(); on=true; t0=Date.now(); $('mic').classList.add('rec'); $('mic').textContent='J\'écoute…'; clearTimeout(cut); cut=setTimeout(stop,CUT_MS); }catch(e){ $('verdict').textContent='Impossible de lancer le micro : '+e.message; $('verdict').className='bad'; } }
 function stop(){ if(rec&&on){ try{ rec.stop(); }catch(e){} } }
 function finish(alts){ const ms=Date.now()-t0; const ps=players(); const u=best(alts,ps); const txt=label(u);
   if(D.mode==='libre'||!cur){ const ok=u&&u.a&&u.p; $('verdict').textContent=ok?('Compris : '+txt):('Pas sûr : '+(u?u.why:'rien')+(u&&u.a?' ('+txt+')':'')); $('verdict').className=ok?'ok':'warn'; D.trials.push({mode:'libre',lieu:D.lieu,mic:D.mic,heard:alts[0],got:txt,out:ok?'compris':'hesite',ms,d:Date.now()}); save(); draw(); return; }
@@ -152,8 +152,10 @@ function finish(alts){ const ms=Date.now()-t0; const ps=players(); const u=best(
   if(out!=='juste'&&u&&u.a&&sameAct(cur.exp,u.a)&&u.left&&(!u.p||u.p.i!==cur.p.i)){ const b=$('learn'); b.hidden=false; b.textContent='Retenir « '+u.left+' » pour '+cur.p.name; b.onclick=()=>{ (D.alias[cur.p.i]=D.alias[cur.p.i]||[]).push(u.left); save(); b.hidden=true; $('verdict').textContent+=' · son retenu'; }; } }
 const mic=$('mic');
 mic.addEventListener('pointerdown',ev=>{ ev.preventDefault(); if(on&&sticky){ stop(); return; } downAt=Date.now(); start(); });
-const up=ev=>{ if(!on) return; if(Date.now()-downAt<350){ sticky=true; mic.textContent='J\'écoute… (appuie pour arrêter)'; return; } stop(); };
+const up=ev=>{ if(!on) return; if(Date.now()-downAt<350){ sticky=true; mic.textContent='J\'écoute… ça se ferme tout seul'; return; } stop(); };
 mic.addEventListener('pointerup',up); mic.addEventListener('pointercancel',up); mic.addEventListener('contextmenu',ev=>ev.preventDefault());
+/* déclencheur sans les mains : une pédale ou une télécommande Bluetooth envoie une touche de clavier */
+document.addEventListener('keydown',ev=>{ if(ev.target&&ev.target.tagName==='INPUT') return; if(!['Space','Enter','ArrowRight','ArrowDown','PageDown','ArrowLeft','ArrowUp','PageUp'].includes(ev.code)||ev.repeat) return; ev.preventDefault(); $('keyTxt').textContent='Touche reçue : '+ev.code; if(on){ stop(); } else { sticky=true; start(); if(on) mic.textContent='J\'écoute… ça se ferme tout seul'; } });
 
 /* ---------- bruit ambiant ---------- */
 $('noiseBtn').onclick=async()=>{ const b=$('noiseBtn'); if(on) return; b.disabled=true; $('noiseTxt').textContent='Mesure en cours…';

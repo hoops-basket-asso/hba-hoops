@@ -34,5 +34,7 @@ const { chromium } = require('playwright');
  const v1=await p.textContent('#verdict'); if(!/^Juste/.test(v1)){ bad++; console.log('KO verdict juste :',say,'->',v1); }
  await p.click('#next'); await p.evaluate(()=>{ window.__say=['faute de personne']; }); { const b2=await mic.boundingBox(); await p.mouse.move(b2.x+50,b2.y+20); } await p.mouse.down(); await p.waitForTimeout(500); await p.mouse.up(); await p.waitForTimeout(200);
  const v2=await p.textContent('#verdict'); if(!/^(Hésite|Faux)/.test(v2)){ bad++; console.log('KO verdict 2 :',v2); }
- const res=await p.textContent('#res'); if(!/Au calme, tablette/.test(res)||!/50 %/.test(res)){ bad++; console.log('KO tableau',res); }
+ // une touche de clavier (pédale ou télécommande Bluetooth) déclenche le micro sans toucher l'écran
+ await p.click('#next'); const say3=(await p.textContent('#say')).replace(/[«»]/g,'').trim(); await p.evaluate(s=>{ window.__say=[s]; document.activeElement&&document.activeElement.blur(); },say3); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(250); const v3=await p.textContent('#verdict'); if(!/^Juste/.test(v3)){ bad++; console.log('KO touche :',say3,'->',v3); }
+ const res=await p.textContent('#res'); if(!/Au calme, tablette/.test(res)||!/67 %/.test(res)){ bad++; console.log('KO tableau',res); }
  console.log(errs.join('\n')); await b.close(); process.exit(bad||errs.length?1:0); })();

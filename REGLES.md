@@ -853,5 +853,6 @@ Test : `tests/temps.js`.
 - « Panier » et « points » = tir marqué. « Tir » seul = tir raté. Corner, 45° et tête de raquette = 3 points.
 - Trois issues par essai : juste, hésite (rien d'enregistré), faux (mauvaise action enregistrée). Le taux de faux est celui qui compte.
 - Les essais sont comptés par conditions : au calme ou en salle, micro de la tablette ou oreillette. Le bruit ambiant se mesure à part, sur 3 secondes, de 0 à 100.
+- Un appui ouvre le micro, qui se ferme seul à la fin de la phrase ou après 6 secondes. Une touche de clavier (pédale ou télécommande Bluetooth) fait la même chose sans toucher l'écran.
 - Quand l'action est bonne mais le prénom mal entendu, un bouton retient ce son pour ce joueur.
 - Seuil pour intégrer à la table : au moins 9 essais justes sur 10 en salle, et moins de 1 faux sur 30.
