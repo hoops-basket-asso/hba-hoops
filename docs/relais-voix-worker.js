@@ -9,6 +9,7 @@
 
 const PROJECT = 'hba-hoops';                               // projet Firebase de l'appli
 const ORIGINS = ['https://hoops-basket-asso.github.io'];   // seule l'appli en ligne peut appeler le relais
+const MAX_OUT = 32000;                                     // réflexion du modèle + réponse : le modèle réfléchit avant d'écrire, et cette réflexion compte dans la limite
 const MAX_BODY = 60000;                                    // taille maximale d'une demande, en caractères
 const JWKS = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 
@@ -61,10 +62,10 @@ async function analyse(req, env) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: env.MODEL || 'claude-haiku-5-5', max_tokens: 8000, system: SYSTEM,
+    body: JSON.stringify({ model: env.MODEL || 'claude-haiku-5-5', max_tokens: MAX_OUT, system: SYSTEM,
       messages: [{ role: 'user', content: JSON.stringify({ joueurs: d.joueurs, niveau: d.niveau || [], entendu: d.entendu, saisi: d.saisi }) }] })
   });
-  if (!r.ok) return { status: 502, body: { erreur: 'le service a répondu ' + r.status } };
+  if (!r.ok) { let why = ''; try { const e = await r.json(); why = String((e.error && e.error.message) || '').slice(0, 140); } catch (e) {} return { status: 502, body: { erreur: 'le service a répondu ' + r.status + (why ? ' : ' + why : '') } }; }
   const j = await r.json(); const out = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
   const list = lire(out);
   if (!list) return { status: 502, body: { erreur: 'réponse illisible (' + (j.stop_reason || '?') + ', ' + out.length + ' caractères)' } };
