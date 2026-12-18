@@ -964,3 +964,10 @@ Test : `tests/temps.js`.
 - « Journal » : les phrases entendues, l'état de la sauvegarde en ligne, et deux exports seulement : Copier (le match, ou la séance dès qu'il y a plusieurs matchs commentés) et Télécharger la séance.
 - Le texte d'explication ne s'affiche que tant que rien n'a été entendu.
 - La première page d'essai `voix.html` est retirée : la table d'entraînement et le match simulé la remplacent.
+
+## Accueil du bureau
+
+- Pour un compte bureau, la carte « Prochaine séance » a un seul gros bouton (préparer ou reprendre la préparation). Agenda, itinéraire, règles, lien du direct et « modifier » sont en icônes sur une ligne, chacune avec son libellé.
+- « À traiter » vient juste sous cette carte, avant les trois chiffres et les outils. Son titre donne le nombre de points.
+- Une préparation passée jamais lancée n'est plus une grande carte : c'est une ligne de « À traiter », avec « Rouvrir » et « Supprimer ».
+- Le joueur et le marqueur gardent leurs boutons avec texte. Le jour d'une séance, la carte du direct reste en tête.
