@@ -1021,3 +1021,9 @@ Test : `tests/temps.js`.
 - « Apprendre ma voix » : le micro du match est refermé avant d'ouvrir celui des prénoms, avec jusqu'à trois nouveaux essais si le navigateur ne l'a pas encore libéré. L'écoute du match reprend seule ensuite.
 - Analyseur : « tente de passer » (entendu « temps de passer », « entend de passer ») est une passe qui n'arrive pas : jamais décisive, et la balle perdue qui suit est celle du passeur. « Vers le panier » est une direction, pas un tir. « De X à trois points, panier marqué » : X est le tireur, à 3 points. « Panier sur une passe de X » : X est le passeur. Un tir annoncé à 3 points puis conclu à la phrase suivante reste à 3 points, sauf si « deux » est dit. La phrase suivante se rattache à la précédente si elle commence moins de 10 secondes après sa fin.
 - Déformations ajoutées : « tir à tes » = tir raté ; « tiers de » = tir de ; « passe là-bas », « à Bala », « à Balard » = passe la balle à ; « repasse » = passe ; « sur une place de » = sur une passe de.
+
+## Suppression d'une séance et autres appareils
+
+- Supprimer une séance écrit une trace dans les réglages partagés (`delS`, les 20 dernières).
+- Un appareil qui a encore cette séance dans son journal de reprise, en mémoire ou en attente d'envoi l'abandonne : il ne la renvoie pas dans la base et affiche « Séance supprimée depuis un autre appareil ».
+- Le journal de reprise n'est rejoué qu'une fois les séances et les réglages chargés. Sans trace de suppression, la reprise hors ligne marche comme avant.
