@@ -2,15 +2,16 @@
 const { chromium } = require('playwright');
 (async()=>{ const b=await chromium.launch(); const errs=[]; const E=(c,m)=>{ if(!c) errs.push(m); };
  const ctx=await b.newContext({viewport:{width:1200,height:900},serviceWorkers:'block',reducedMotion:'reduce'}); await ctx.addInitScript(()=>{ try{ localStorage.setItem('hs-fact-off','1'); }catch(e){}
-   window.__srLive=null; class F{ start(){ window.__srLive=this; setTimeout(()=>this.onstart&&this.onstart(),5); } abort(){ if(window.__srLive===this) window.__srLive=null; this.onend&&this.onend(); } stop(){ this.abort(); } } window.SpeechRecognition=F;
+   /* comme un vrai navigateur : un seul micro à la fois, et il met un instant à se libérer. En ouvrir un second trop tôt le fait échouer. */
+   window.__srLive=null; window.__busy=0; window.__refus=0; class F{ start(){ if(window.__srLive||Date.now()<window.__busy){ window.__refus++; setTimeout(()=>{ this.onerror&&this.onerror({error:'aborted'}); this.onend&&this.onend(); },5); return; } window.__srLive=this; setTimeout(()=>this.onstart&&this.onstart(),5); } abort(){ if(window.__srLive===this){ window.__srLive=null; window.__busy=Date.now()+300; } this.onend&&this.onend(); } stop(){ this.abort(); } } window.SpeechRecognition=F;
    window.__say=(...alts)=>{ const r=window.__srLive; if(!r) return false; const R=alts.map(t=>({transcript:t})); R.isFinal=true; r.onresult({resultIndex:0,results:[R]}); r.abort(); return true; }; });
  const p=await ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror',e=>errs.push('PAGE '+e.message)); p.on('dialog',d=>d.accept());
  await p.goto('http://127.0.0.1:8099/'+(process.env.APP||'index.html')+'?mode=test&demo=table&niveau=complet'); await p.waitForSelector('.lvw [data-act="quick"]');
  const g=await p.evaluate(()=>{ const h=window.__hs; const s=h.curSession(); const m=s.matches.find(x=>x.status==='live'); const A=s.teams[m.home].players, B=s.teams[m.away].players; h.S.players[A[0]].name='Blériot T.'; h.S.players[A[1]].name='Claude N.'; h.S.players[B[0]].name='Claude T.'; h.render(); return {A,B,home:m.home,away:m.away}; });
- // accès par l'onglet Prénoms
- await p.click('#vxBtn'); await p.waitForSelector('#vxSheet'); await p.click('#vxSub [data-id="names"]'); await p.waitForTimeout(300); await p.click('#vxTrainBtn'); await p.waitForSelector('#vxNames');
+ // accès par l'onglet Prénoms, pendant que l'écoute du match tourne
+ await p.click('#vxBtn'); await p.waitForSelector('#vxSheet'); await p.click('#vxToggle'); await p.waitForTimeout(400); E(await p.evaluate(()=>!!window.__srLive&&window.__srLive.continuous===true),'0 l\'écoute du match doit tourner'); await p.waitForTimeout(400); await p.click('#vxSub [data-id="names"]'); await p.waitForTimeout(300); await p.click('#vxTrainBtn'); await p.waitForSelector('#vxNames');
  const n=(await p.$$('.vxtr')).length; E(n>=10,'1 tous les joueurs du jour sont listés : '+n); E(new RegExp('0 sur '+n).test(await p.textContent('#vxTrN')),'1 compteur à zéro');
- const row=pid=>`.vxtr[data-pid="${pid}"]`; const say=async(pid,...alts)=>{ await p.waitForTimeout(700); await p.click(row(pid)+' [data-act="vx-train"]'); await p.waitForTimeout(150); E(/écoute/.test(await p.textContent(row(pid)+' [data-act="vx-train"]')),'le bouton doit dire qu\'il écoute'); await p.evaluate(a=>window.__say(...a),alts); await p.waitForTimeout(250); return p.textContent(row(pid)); };
+ const row=pid=>`.vxtr[data-pid="${pid}"]`; const say=async(pid,...alts)=>{ await p.waitForTimeout(700); await p.click(row(pid)+' [data-act="vx-train"]'); await p.waitForTimeout(1200); E(await p.evaluate(()=>!!window.__srLive&&window.__srLive.continuous===false),'le micro des prénoms doit être ouvert'); E(/écoute/.test(await p.textContent(row(pid)+' [data-act="vx-train"]')),'le bouton doit dire qu\'il écoute'); await p.evaluate(a=>window.__say(...a),alts); await p.waitForTimeout(250); return p.textContent(row(pid)); };
  // déjà compris : rien n'est retenu
  let t=await say(g.A[2],'rebond de Cyril'); E(/déjà compris/.test(t)&&!/sons appris/.test(t),'2 un prénom bien entendu ne crée pas de son : '+t);
  // mal entendu : le son est retenu, et la phrase suivante est comprise
@@ -23,8 +24,8 @@ const { chromium } = require('playwright');
  E(new RegExp('2 sur '+n).test(await p.textContent('#vxTrN')),'5 deux prénoms vérifiés : '+(await p.textContent('#vxTrN')));
  // oublier
  await p.waitForTimeout(700); await p.click(row(g.A[0])+' [data-act="vx-forget"]'); await p.waitForTimeout(250); E(!/sons appris/.test(await p.textContent(row(g.A[0]))),'6 « Oublier » retire le son');
- // fermer ramène à la fenêtre de la voix, onglet Prénoms
- await p.waitForTimeout(700); await p.click('#vxNames [data-act="sheet-close"]'); await p.waitForTimeout(300); E(await p.$('#vxSheet')&&await p.$('#vxTrainBtn'),'7 retour à la fenêtre de la voix');
+ // fermer ramène à la fenêtre de la voix, onglet Prénoms, et l'écoute du match reprend seule
+ await p.waitForTimeout(700); await p.click('#vxNames [data-act="sheet-close"]'); await p.waitForTimeout(2500); E(await p.evaluate(()=>!!window.__srLive&&window.__srLive.continuous===true),'7 l\'écoute du match doit reprendre après les prénoms'); E(await p.$('#vxSheet')&&await p.$('#vxTrainBtn'),'7 retour à la fenêtre de la voix');
  await p.waitForTimeout(700); await p.click('#vxSheet button[data-act="sheet-close"]'); await p.waitForTimeout(300);
  // chasuble : changer la couleur d'une équipe en cours de séance, sans rien perdre
  const before=await p.evaluate(()=>{ const h=window.__hs; const s=h.curSession(); const m=s.matches.find(x=>x.status==='live'); return {ev:m.events.length,col:s.teams[m.home].color,ocol:s.teams[m.away].color,pl:s.teams[m.home].players.length}; });

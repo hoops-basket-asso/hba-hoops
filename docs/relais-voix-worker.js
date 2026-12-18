@@ -38,20 +38,22 @@ const SYSTEM = `Tu assistes le marqueur d'un match de basket amateur. Il saisit 
 - "saisi" : les actions qu'il a saisies (i = numéro de ligne, t, type, valeur, id du joueur) ;
 - "niveau" : les types d'actions suivis dans ce match.
 Compare les deux et signale seulement les écarts dont tu es raisonnablement sûr. Comprends le langage courant : corrections ("c'était plutôt Nicolas", "annule la faute"), remplacements ("Daddo sort, Gilles entre"), pronoms ("il la remet", "encore lui"). Rapproche un prénom mal transcrit du joueur le plus plausible ; s'il y a un doute entre deux joueurs, ne signale rien. Ignore les phrases qui ne décrivent pas une action du match, et les types absents de "niveau". Une action dite et saisie à moins de 30 secondes d'écart n'est pas un écart. Une position sur le terrain ("à trois points dans le corner", "s'arrête à trois points") n'est pas un panier : il faut un tir et son résultat. Une même action répétée ou reformulée ne compte qu'une fois. Donne au plus 25 écarts, les plus sûrs d'abord ; "phrase" : 8 mots au plus ; "raison" : 12 mots au plus.
-Réponds uniquement par un objet JSON, sans texte autour : {"ecarts":[{"genre":"ajouter|corriger|supprimer|remplacement","t":secondes,"type":"pt|miss|reb|ast|stl|to|blk|foul|ft|sub","v":2 ou 3 ou null,"off":true|false|null,"made":true|false|null,"pid":"id du joueur concerné","pid2":"id du second joueur (remplaçant entrant) ou null","ligne":numéro de la ligne saisie visée ou null,"phrase":"les mots entendus","raison":"une phrase courte en français"}]}`;
+Si "cartes" est fourni : ce sont des écarts déjà repérés par un analyseur simple, qui se trompe souvent (passeur pris pour le tireur, endroit pris pour un tir, action répétée, tentative ratée comptée comme réussie, prénom mal entendu). Rends un avis sur CHAQUE carte, dans l'ordre : "ok":true seulement si le commentaire décrit bien cette action pour ce joueur et que la correction proposée est juste au regard de "saisi" ; sinon "ok":false. Si deux cartes décrivent la même action, une seule est ok, l'autre a pour raison "doublon". "raison" : 10 mots au plus, en français. Dans ce cas "ecarts" ne contient que ce qu'aucune carte ne couvre (corrections, remplacements, actions sans carte), 15 au plus.
+Réponds uniquement par un objet JSON, sans texte autour : {"ecarts":[{"genre":"ajouter|corriger|supprimer|remplacement","t":secondes,"type":"pt|miss|reb|ast|stl|to|blk|foul|ft|sub","v":2 ou 3 ou null,"off":true|false|null,"made":true|false|null,"pid":"id du joueur concerné","pid2":"id du second joueur (remplaçant entrant) ou null","ligne":numéro de la ligne saisie visée ou null,"phrase":"les mots entendus","raison":"une phrase courte en français"}]}
+Avec "cartes", l'objet devient : {"cartes":[{"id":"l'id reçu","ok":true|false,"raison":"..."}],"ecarts":[...]}`;
 
 // Lit la réponse du modèle. Si elle est coupée ou entourée de texte, on garde les écarts complets au lieu de tout perdre.
-function lire(out) {
+function lire(out, cle) {
   const a = out.indexOf('{'), z = out.lastIndexOf('}');
-  try { const r = JSON.parse(out.slice(a, z + 1)); if (Array.isArray(r.ecarts)) return r.ecarts; if (Array.isArray(r)) return r; } catch (e) {}
-  const k = out.indexOf('['); if (k < 0) return null;
+  try { const r = JSON.parse(out.slice(a, z + 1)); if (Array.isArray(r[cle])) return r[cle]; if (cle in r) return null; if (cle === 'ecarts' && Array.isArray(r)) return r; return cle === 'ecarts' && Array.isArray(r.cartes) ? [] : null; } catch (e) {}
+  const q = out.indexOf('"' + cle + '"'); const k = q < 0 ? (cle === 'ecarts' && out.indexOf('"cartes"') < 0 ? out.indexOf('[') : -1) : out.indexOf('[', q); if (k < 0) return null;
   const list = []; let depth = 0, start = -1, str = false, esc = false;
   for (let i = k + 1; i < out.length; i++) { const c = out[i];
     if (str) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') str = false; continue; }
     if (c === '"') str = true; else if (c === '{') { if (!depth) start = i; depth++; }
     else if (c === '}') { depth--; if (!depth && start >= 0) { try { list.push(JSON.parse(out.slice(start, i + 1))); } catch (e) {} start = -1; } }
     else if (c === ']' && !depth) break; }
-  return list.length || /\[\s*\]/.test(out) ? list : null;
+  return list.length || /\[\s*\]/.test(out.slice(k, k + 12)) ? list : null;
 }
 
 async function analyse(req, env) {
@@ -63,13 +65,16 @@ async function analyse(req, env) {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({ model: env.MODEL || 'claude-haiku-5-5', max_tokens: MAX_OUT, system: SYSTEM,
-      messages: [{ role: 'user', content: JSON.stringify({ joueurs: d.joueurs, niveau: d.niveau || [], entendu: d.entendu, saisi: d.saisi }) }] })
+      messages: [{ role: 'user', content: JSON.stringify(Object.assign({ joueurs: d.joueurs, niveau: d.niveau || [], entendu: d.entendu, saisi: d.saisi }, Array.isArray(d.cartes) && d.cartes.length ? { cartes: d.cartes.slice(0, 80) } : {})) }] })
   });
   if (!r.ok) { let why = ''; try { const e = await r.json(); why = String((e.error && e.error.message) || '').slice(0, 140); } catch (e) {} return { status: 502, body: { erreur: 'le service a répondu ' + r.status + (why ? ' : ' + why : '') } }; }
   const j = await r.json(); const out = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
-  const list = lire(out);
-  if (!list) return { status: 502, body: { erreur: 'réponse illisible (' + (j.stop_reason || '?') + ', ' + out.length + ' caractères)' } };
-  return { status: 200, body: { ecarts: list.slice(0, 40), jetons: j.usage || null, coupee: j.stop_reason === 'max_tokens' } };
+  const avec = Array.isArray(d.cartes) && d.cartes.length > 0;
+  const list = lire(out, 'ecarts'), cartes = avec ? lire(out, 'cartes') : null;
+  if (!list && !cartes) return { status: 502, body: { erreur: 'réponse illisible (' + (j.stop_reason || '?') + ', ' + out.length + ' caractères)' } };
+  const body = { ecarts: (list || []).slice(0, 40), jetons: j.usage || null, coupee: j.stop_reason === 'max_tokens', modele: j.model || null };
+  if (cartes) body.cartes = cartes.slice(0, 80);
+  return { status: 200, body };
 }
 
 export default {

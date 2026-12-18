@@ -9,9 +9,7 @@ const { chromium } = require('playwright');
  const g=await p.evaluate(()=>{ const h=window.__hs; const s=Object.values(h.S.sessions).find(x=>x.status==='live'); const m=s.matches.find(x=>x.status==='live'); m.events=[]; delete m._memo;
    window.FB=new Proxy({idToken:async()=>'jeton-test',role:'bureau',canWrite:()=>true,saveVoice:async()=>{},loadVoice:async()=>null},{get:(t,k)=>k in t?t[k]:(async()=>{})}); h.S.unlocked=true; h.render(); return {A:s.teams[m.home].players.slice(0,5),B:s.teams[m.away].players.slice(0,5)}; });
  const ev=()=>p.evaluate(()=>{ const h=window.__hs; const s=h.curSession(); const m=s.matches.find(x=>x.n===1); return m.events.map(e=>({type:e.type,v:e.v,pid:e.pid})); });
- let sent=0; await ctx.route(/hoops-voix\.w-simbnag\.workers\.dev/, r=>{ if(r.request().method()==='OPTIONS') return r.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'}}); sent++; r.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({jetons:{input_tokens:900,output_tokens:100},ecarts:[
-   {genre:'ajouter',t:1,type:'pt',v:3,pid:g.A[0],phrase:'trois points de Alex',raison:'pas saisi'},
-   {genre:'ajouter',t:1,type:'foul',pid:g.A[1],phrase:'faute de Bruno',raison:'pas saisi'},
+ let sent=0, last=null; await ctx.route(/hoops-voix\.w-simbnag\.workers\.dev/, r=>{ if(r.request().method()==='OPTIONS') return r.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'}}); sent++; const rq=JSON.parse(r.request().postData()||'{}'); last=rq; /* le relais rend un avis sur chaque carte reçue */ const cartes=(rq.cartes||[]).map(c=>({id:c.id,ok:(c.type==='pt'&&c.pid===g.A[0])||(c.type==='foul'&&c.pid===g.A[1]),raison:(c.type==='pt'||c.type==='foul')?'dit clairement, pas saisi':'prénom douteux'})); r.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({jetons:{input_tokens:900,output_tokens:100},cartes,ecarts:[
    {genre:'ajouter',t:1,type:'to',pid:g.B[1],phrase:'il la perd',raison:'balle perdue dite sans prénom'} ]})}); });
  // quatre actions dites, rien de saisi
  await p.click('#vxBtn'); await p.waitForSelector('#vxSheet'); await p.click('#vxToggle'); await p.waitForTimeout(250);
@@ -20,6 +18,7 @@ const { chromium } = require('playwright');
  // le tri
  await p.click('#vxAskBtn'); await p.waitForSelector('#vxOk'); E(sent===1,'2 une demande au relais');
  E((await p.$$('.ai-ok .vxg')).length===2,'2 deux cartes confirmées : '+(await p.$$('.ai-ok .vxg')).length); E((await p.$$('#vxDoubt .vxg')).length===2,'2 deux cartes non confirmées : '+(await p.$$('#vxDoubt .vxg')).length); E((await p.$$('.vxa')).length===1,'2 un relevé propre à l\'IA (pas de doublon avec les cartes) : '+(await p.$$('.vxa')).length);
+ E(last&&Array.isArray(last.cartes)&&last.cartes.length===4&&last.cartes.every(c=>c.id&&c.phrase&&c.pid&&c.genre==='ajouter'),'2 les quatre cartes partent au relais avec leur phrase : '+JSON.stringify(last&&last.cartes).slice(0,200)); E(/IA : dit clairement/.test(await p.textContent('.ai-ok .vxg')),'2 la carte confirmée affiche la raison de l\'IA'); E(/Écarté par l\'IA/.test(await p.textContent('#vxDoubt')),'2 le bloc des doutes dit « Écarté par l\'IA »');
  E(!(await p.evaluate(()=>document.querySelector('#vxDoubt').open)),'2 les doutes sont repliés'); E(/Ajouter les 2/.test(await p.textContent('#vxAll')),'2 bouton « Ajouter les 2 » : '+(await p.textContent('#vxAll')));
  // ajouter les confirmées : deux appuis, deux actions, pas une de plus
  await p.click('#vxAll'); await p.waitForTimeout(750); await p.click('#vxAll'); await p.waitForTimeout(300); let e=await ev();

@@ -1011,3 +1011,13 @@ Test : `tests/temps.js`.
 - Un son qui est déjà celui d'un autre joueur du jour est refusé : il faut ajouter l'initiale.
 - Les sons restent sur l'appareil. À refaire sur chaque appareil, avec le micro du jour. « Oublier » les efface pour un joueur.
 - Pendant qu'on dit un prénom, l'écoute du match est suspendue ; elle reprend seule.
+
+## Retours de la seconde séance d'essai du 18 décembre
+
+- « Zones de tir » et « Saisie au terrain » ne portent plus la mention « à l'essai ».
+- Barre du bas de la saisie au terrain : tous les boutons ont la même hauteur et le même arrondi. Les outils (Voix, plein écran, menu) sont à droite ; plein écran et menu sont des icônes.
+- Carte de la voix : elle montre le morceau de phrase autour de l'action (environ 130 caractères, sur 4 lignes au plus), pas le début du commentaire.
+- Tri par l'IA : les cartes partent au relais avec leur phrase. L'IA rend un avis par carte (juste ou non, avec une raison courte affichée sur la carte) et n'ajoute que ce qu'aucune carte ne couvre. Avec un ancien relais, l'appli retombe sur la comparaison de la version précédente.
+- « Apprendre ma voix » : le micro du match est refermé avant d'ouvrir celui des prénoms, avec jusqu'à trois nouveaux essais si le navigateur ne l'a pas encore libéré. L'écoute du match reprend seule ensuite.
+- Analyseur : « tente de passer » (entendu « temps de passer », « entend de passer ») est une passe qui n'arrive pas : jamais décisive, et la balle perdue qui suit est celle du passeur. « Vers le panier » est une direction, pas un tir. « De X à trois points, panier marqué » : X est le tireur, à 3 points. « Panier sur une passe de X » : X est le passeur. Un tir annoncé à 3 points puis conclu à la phrase suivante reste à 3 points, sauf si « deux » est dit. La phrase suivante se rattache à la précédente si elle commence moins de 10 secondes après sa fin.
+- Déformations ajoutées : « tir à tes » = tir raté ; « tiers de » = tir de ; « passe là-bas », « à Bala », « à Balard » = passe la balle à ; « repasse » = passe ; « sur une place de » = sur une passe de.
