@@ -954,3 +954,13 @@ Test : `tests/temps.js`.
 - « Panier avec la faute » est un panier, pas une faute du tireur. « Contre-attaque » n'est pas un contre.
 - **Qui subit.** « Cyril contre Hugo », « faute de Cyril sur Hugo » : le prénom introduit par « sur » ou placé après le verbe est celui qui subit, pas l'auteur.
 - Un prénom dit mais pas reconnu (« 3 points de GO ») bloque toute déduction : l'appli demande de qui il s'agit au lieu de deviner.
+
+## Bouton Retour
+
+- Le bouton Retour du téléphone ou du navigateur et le bouton « Fermer » suivent la même règle : on revient à ce qui a ouvert la fenêtre.
+  - Fiche → duel (ou autre fiche, détail d'une zone, norme, action) → Retour : on revient à la fiche, sur le même onglet.
+  - Relecture → correction d'une action → Retour : on revient à la relecture.
+  - Voix ouverte depuis la fin de match → Retour : on revient à la fin de match.
+  - Sinon la fenêtre se ferme.
+- Sans fenêtre ouverte, Retour ramène à l'écran visité juste avant (12 écrans gardés). Arrivé au premier écran, il ne fait plus rien : il ne quitte pas l'appli.
+- Depuis la table de marque, sans écran précédent, Retour ramène à l'Accueil. Le marqueur invité par lien reste sur la table.
