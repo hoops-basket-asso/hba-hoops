@@ -971,3 +971,27 @@ Test : `tests/temps.js`.
 - « À traiter » vient juste sous cette carte, avant les trois chiffres et les outils. Son titre donne le nombre de points.
 - Une préparation passée jamais lancée n'est plus une grande carte : c'est une ligne de « À traiter », avec « Rouvrir » et « Supprimer ».
 - Le joueur et le marqueur gardent leurs boutons avec texte. Le jour d'une séance, la carte du direct reste en tête.
+
+## Demi-terrain des fiches
+
+- Le cercle du panier est dessiné dans le ton des lignes. L'orange est réservé aux tirs réussis.
+- Sous le terrain de la fiche en image, une ligne dit combien de paniers ne sont pas placés : « + 1 panier en saisie simple, non placé ». Un panier saisi en simple n'a pas de zone.
+
+## Voix : règles tirées de la séance d'essai du 18 décembre
+
+- « À trois points » après « à » est un endroit, pas un tir : « s'arrête à trois points », « dans le corner à trois points ». Un panier demande un mot de tir ou de résultat (panier, marqué, shoot…), ou « 3 points de / pour X ».
+- « X pour Y », entre deux prénoms et sans verbe, est une passe de X à Y. Pas après « passe de X pour Y », où le verbe est déjà là.
+- Celui qui vient de recevoir la balle dans la phrase est celui qui fait la passe suivante quand elle n'a pas de sujet.
+- La passe décisive va à celui qui a servi le marqueur. Une passe allée à un autre joueur que le marqueur n'en est pas une. « Sur une passe de X », dit après le panier, fait foi.
+- « Pas faute de X », « ce n'est pas une faute de X » : rien n'est compté, et la faute de X dite juste avant est retirée.
+- La même action dite deux fois de suite pour le même joueur (faute, interception, contre, balle perdue, rebond) ne compte qu'une fois. D'une phrase à l'autre, une faute, une interception, un contre, une balle perdue ou une passe décisive redite dans les 15 secondes n'est pas une seconde action.
+- Déformations ajoutées : shut, shout, shooter = shoot ; « au bon français », « rebond francift » = rebond offensif ; drave = drive ; balade = balle ; passer = passe.
+
+## Tri par l'IA
+
+- Le bouton « Trier » envoie le commentaire et la saisie au relais. L'appli compare ensuite chaque carte au relevé de l'IA.
+- Une carte est « confirmée » quand l'IA relève le même écart : même joueur, même action, même phrase ou à moins de 45 secondes. Un relevé de l'IA ne confirme qu'une carte.
+- Trois blocs : « Confirmé par l'IA » avec un bouton pour tout ajouter (deux appuis) ; « Relevé par l'IA seulement » (corrections, remplacements, phrases sans prénom) ; « Non confirmé par l'IA », replié, avec un bouton pour tout écarter (deux appuis).
+- Rien n'est ajouté ni écarté sans un geste du marqueur.
+- À l'ouverture de la relecture d'un match terminé, le tri part seul, une fois par état du journal. Pendant le match, il faut le demander.
+- Le relais lit la réponse de l'IA même coupée, garde les écarts complets, et dit pourquoi quand il ne peut rien lire.
