@@ -995,3 +995,19 @@ Test : `tests/temps.js`.
 - Rien n'est ajouté ni écarté sans un geste du marqueur.
 - À l'ouverture de la relecture d'un match terminé, le tri part seul, une fois par état du journal. Pendant le match, il faut le demander.
 - Le relais lit la réponse de l'IA même coupée, garde les écarts complets, et dit pourquoi quand il ne peut rien lire.
+
+## Chasubles en cours de séance
+
+- « Modifier les équipes » (entre deux matchs, ou menu « … » de la table) propose pour chaque équipe sa chasuble et son capitaine.
+- Changer la chasuble change la couleur et le nom de l'équipe pour toute la séance, matchs déjà joués compris. Les joueurs, les actions et les scores ne bougent pas.
+- Choisir une couleur déjà portée par une autre équipe échange les deux chasubles : deux équipes n'ont jamais la même.
+- Avant le lancement, la chasuble se règle toujours à l'étape 3 de la préparation.
+
+## Apprendre ma voix
+
+- Bouton « 🎙 Prénoms » entre deux matchs, et dans l'onglet « Prénoms » de la fenêtre de la voix. Bureau et marqueur, sur un navigateur qui a la reconnaissance vocale.
+- La liste est celle des joueurs présents du jour. On appuie sur « Dire », on dit « rebond de » et le prénom.
+- Si le micro comprend déjà le prénom, rien n'est retenu. Sinon, ce qu'il a entendu est gardé comme un son de ce joueur (8 au plus par joueur).
+- Un son qui est déjà celui d'un autre joueur du jour est refusé : il faut ajouter l'initiale.
+- Les sons restent sur l'appareil. À refaire sur chaque appareil, avec le micro du jour. « Oublier » les efface pour un joueur.
+- Pendant qu'on dit un prénom, l'écoute du match est suspendue ; elle reprend seule.
