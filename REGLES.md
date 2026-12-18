@@ -852,19 +852,6 @@ Test : `tests/temps.js`.
 - L'ouverture ne change pas : montée de la fiche et photo qui vole depuis la liste existaient déjà.
 - Sous pilotage automatique (tests), la transition est coupée pour que l'écran soit lu juste après le clic. Le réglage `hs-vt` à 1 la force : `tests/transitions.js` s'en sert.
 
-## Page d'essai de saisie vocale (`voix.html`)
-
-- Page à part, sans lien depuis l'appli. Elle ne lit et n'écrit rien dans Hoops Stats : les essais restent sur l'appareil.
-- But : mesurer si la voix est assez fiable pour la table de marque, avant de l'y intégrer.
-- On écrit les dix prénoms. L'appli ne cherche que parmi eux. Les mots du jeu sont retirés avant de chercher le prénom (« lancer franc » ne doit pas donner « Franck »).
-- Un prénom est accepté à partir de 72 % de ressemblance de son. Si deux joueurs sont à moins de 8 points l'un de l'autre, l'appli hésite et n'enregistre rien.
-- « Panier » et « points » = tir marqué. « Tir » seul = tir raté. Corner, 45° et tête de raquette = 3 points.
-- Trois issues par essai : juste, hésite (rien d'enregistré), faux (mauvaise action enregistrée). Le taux de faux est celui qui compte.
-- Les essais sont comptés par conditions : au calme ou en salle, micro de la tablette ou oreillette. Le bruit ambiant se mesure à part, sur 3 secondes, de 0 à 100.
-- Un appui ouvre le micro, qui se ferme seul à la fin de la phrase ou après 6 secondes. Une touche de clavier (pédale ou télécommande Bluetooth) fait la même chose sans toucher l'écran.
-- Quand l'action est bonne mais le prénom mal entendu, un bouton retient ce son pour ce joueur.
-- Seuil pour intégrer à la table : au moins 9 essais justes sur 10 en salle, et moins de 1 faux sur 30.
-
 ## Voix témoin (table de marque)
 
 - Le marqueur commente le match à voix haute en saisissant au doigt comme d'habitude. L'appli écoute, **ne saisit jamais rien toute seule**, et signale ce qui a été dit sans être saisi.
@@ -964,3 +951,16 @@ Test : `tests/temps.js`.
   - Sinon la fenêtre se ferme.
 - Sans fenêtre ouverte, Retour ramène à l'écran visité juste avant (12 écrans gardés). Arrivé au premier écran, il ne fait plus rien : il ne quitte pas l'appli.
 - Depuis la table de marque, sans écran précédent, Retour ramène à l'Accueil. Le marqueur invité par lien reste sur la table.
+
+## Relecture unique et fenêtre de la voix en onglets
+
+- La fenêtre de la voix a trois onglets : **À relire**, **Prénoms**, **Journal**. Elle s'ouvre sur « À relire ».
+- « À relire » réunit les deux contrôles du match regardé : les saisies douteuses (doublons, fautes sans suite…) et les écarts entre la voix et la saisie. Une saisie douteuse a deux boutons : « Corriger » et « C'est bon ».
+- Les saisies douteuses ne sont cherchées que sur un match terminé, comme avant : pendant le match, l'onglet ne montre que les écarts de la voix.
+- Après une correction ouverte depuis cette fenêtre, on y revient (bouton Fermer comme bouton Retour).
+- Entre deux matchs, une seule ligne quand le match a été commenté : « N points à relire ». La ligne de relecture de saisie seule ne s'affiche que pour un match sans voix.
+- L'ancienne fenêtre de relecture reste pour le Débrief, la clôture et les séances sans voix.
+- « Prénoms » : jusqu'à 6 prénoms non compris, avec les joueurs du match à choisir.
+- « Journal » : les phrases entendues, l'état de la sauvegarde en ligne, et deux exports seulement : Copier (le match, ou la séance dès qu'il y a plusieurs matchs commentés) et Télécharger la séance.
+- Le texte d'explication ne s'affiche que tant que rien n'a été entendu.
+- La première page d'essai `voix.html` est retirée : la table d'entraînement et le match simulé la remplacent.
