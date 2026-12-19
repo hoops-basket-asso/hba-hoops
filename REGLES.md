@@ -1049,7 +1049,7 @@ Test : `tests/temps.js`.
 - Seuls les matchs de la saison saisis en complet comptent. Un joueur est classé à partir de 6 matchs complets où il a joué. Avant, il voit une barre « n sur 6 ».
 - Radar sur 6 axes, chacun de 0 à 100 = sa place parmi les joueurs classés (50 = la moitié fait mieux). Le radar s'ouvre à partir de 5 joueurs classés.
   - Marque, Passe, Rebond : points, passes décisives, rebonds pour 10 min de jeu.
-  - Défense : moitié interceptions et contres pour 10 min ; moitié « défense quand il joue » = points encaissés par son équipe pour 10 min quand il est sur le banc, moins quand il est sur le terrain. Cette moitié reste à 50 tant qu'il a moins de 10 min sur le banc.
+  - Défense : moitié interceptions et contres pour 10 min ; moitié « défense quand il joue » = points encaissés par son équipe pour 10 min quand il est sur le banc, moins quand il est sur le terrain. Le banc compte aussi les matchs complets de son équipe qu'il a passés à attendre (on change surtout entre deux matchs). Cette moitié reste à 50 tant qu'il a moins de 18 min sur le banc, soit environ deux matchs.
   - Adresse : adresse réelle = points / (2 × (tirs tentés + 0,44 × lancers tentés)).
   - Volume : tirs tentés + 0,44 × lancers + passes décisives + balles perdues, pour 10 min.
 - Toucher un axe affiche ses chiffres. Une phrase donne le point fort et ce qui est à travailler.
