@@ -1054,5 +1054,5 @@ Test : `tests/temps.js`.
   - Volume : tirs tentés + 0,44 × lancers + passes décisives + balles perdues, pour 10 min.
 - Toucher un axe affiche ses chiffres. Une phrase donne le point fort et ce qui est à travailler.
 - Quatre chiffres : adresse réelle (et écart avec le groupe), points pour 10 min (et écart), part de ses paniers saisis juste avant ou après une passe décisive d'un coéquipier, « Je me sers moi-même » (rebond offensif pris sur son propre tir raté, dans les 2 actions suivantes).
-- « Où il tire, où il marque » à partir de 8 tirs placés : part des tirs par zone, adresse en % à partir de 10 tirs dans la zone, en paniers/tirs en dessous.
+- « Où il tire, où il marque » à partir de 8 tirs placés : une barre par zone, sa longueur = part de ses tirs (gris), la partie orange = ses paniers. À droite, réussis/tentés, et le pourcentage à partir de 10 tirs dans la zone. Aucune zone n'est mise en avant par la couleur : l'orange ne veut dire que « réussi ».
 - Le glossaire « Comment c'est calculé » est en bas de l'onglet.

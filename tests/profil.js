@@ -33,7 +33,10 @@ const { chromium } = require('playwright'); const fs=require('fs');
  const keys=await p.textContent('#profKeys'); E(/Adresse réelle/.test(keys)&&/Points pour 10 min/.test(keys)&&/Paniers sur passe/.test(keys)&&/Je me sers moi-même/.test(keys),'2 quatre chiffres clés');
  E(/Point fort : la marque/.test(await p.textContent('#profileTab, .sheet')),'2 point fort : la marque');
  await p.click('.prlab[data-id="ad"]'); await p.waitForTimeout(400); E(/Adresse · \d+/.test(await p.textContent('#profAx')),'3 toucher un axe montre ses chiffres : '+(await p.textContent('#profAx')));
- E(await p.$('#profZones'),'3 la carte des zones est là (plus de 8 tirs placés)'); E(await p.$('#profGloss'),'3 le glossaire est là');
+ E(await p.$('#profZones'),'3 la carte des zones est là (plus de 8 tirs placés)');
+ { const z=await p.evaluate(()=>[...document.querySelectorAll('#profZones .przr')].map(r=>({t:r.querySelector('i u').style.width,m:r.querySelector('i s').style.width,v:r.querySelector('b').textContent.trim()})));
+   // A[0] : par match 2 paniers et 1 raté dans la raquette, 1 panier en corner ; sur 8 matchs, 32 tirs placés
+   const r=z[0], c=z[2]; E(r.v.startsWith('16/24')&&Math.abs(parseFloat(r.t)-75)<0.2&&Math.abs(parseFloat(r.m)-50)<0.2,'3 raquette : barre = 75 % de ses tirs, orange = 50 % (16 paniers sur 32 tirs) : '+JSON.stringify(r)); E(c.v==='8/8'&&parseFloat(c.t)===parseFloat(c.m),'3 corners : tout réussi, la barre est entièrement orange : '+JSON.stringify(c)); } E(await p.$('#profGloss'),'3 le glossaire est là');
  // « Je me sers moi-même » : A[3] prend un rebond offensif sur son propre tir raté à chaque match
  await p.evaluate(id=>{ const h=window.__hs; h.S.sheet={type:'detail',pid:id,tab:'profile'}; h.render(); },g.A[3]); await p.waitForTimeout(300);
  E(/^8/.test((await p.textContent('#profKeys .fun b')).trim()),'4 « Je me sers moi-même » = 8 : '+(await p.textContent('#profKeys .fun b')));
