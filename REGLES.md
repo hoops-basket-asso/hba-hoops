@@ -1027,3 +1027,12 @@ Test : `tests/temps.js`.
 - Supprimer une séance écrit une trace dans les réglages partagés (`delS`, les 20 dernières).
 - Un appareil qui a encore cette séance dans son journal de reprise, en mémoire ou en attente d'envoi l'abandonne : il ne la renvoie pas dans la base et affiche « Séance supprimée depuis un autre appareil ».
 - Le journal de reprise n'est rejoué qu'une fois les séances et les réglages chargés. Sans trace de suppression, la reprise hors ligne marche comme avant.
+
+## Retours de l'essai de la nuit du 18 au 19 décembre
+
+- Le bloc des relevés propres à l'IA s'appelle « Trouvé par l'IA, à valider ». Il dit quoi faire, et propose « Ajouter les N » (deux appuis) quand il y a au moins deux actions à ajouter.
+- Sous « Tri par l'IA », une ligne donne le coût du dernier tri : jetons, durée, modèle.
+- « À la place de X » est un remplacement, pas une passe. Remplacement, emplacement, changement, « entrée de », « remplace » : aucune action, et personne ne prend le ballon.
+- « Se fait contrer par X » : tir raté du tireur et contre de X.
+- « Contre-att… » mal entendu reste une contre-attaque, pas un contre.
+- « Qui tire de nouveau, panier marqué » après un rebond : le panier va au rebondeur. « Tiers manqué de X » = tir manqué de X.
