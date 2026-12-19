@@ -1042,3 +1042,17 @@ Test : `tests/temps.js`.
 - Le dépôt contient un fichier `LICENSE` : tous droits réservés, Wilfried SIMB NAG, pour la Hoops Basket Association. Le code est visible parce que l'appli est hébergée sur GitHub Pages ; cette visibilité ne vaut pas autorisation.
 - Sous l'accueil, après la version : « © 2026 Wilfried SIMB NAG pour la Hoops Basket Association · tous droits réservés ».
 - La table d'entraînement (`?mode=test&demo=table`) reste le moyen de s'entraîner sans copie de l'appli.
+
+## Onglet « Profil » de la fiche joueur
+
+- Nouvel onglet entre « Résumé » et « Son jeu », visible de tous. Inspiré de Metrics (radar en percentiles, adresse réelle, stats au temps de jeu, glossaire), adapté à nos dimanches.
+- Seuls les matchs de la saison saisis en complet comptent. Un joueur est classé à partir de 6 matchs complets où il a joué. Avant, il voit une barre « n sur 6 ».
+- Radar sur 6 axes, chacun de 0 à 100 = sa place parmi les joueurs classés (50 = la moitié fait mieux). Le radar s'ouvre à partir de 5 joueurs classés.
+  - Marque, Passe, Rebond : points, passes décisives, rebonds pour 10 min de jeu.
+  - Défense : moitié interceptions et contres pour 10 min ; moitié « défense quand il joue » = points encaissés par son équipe pour 10 min quand il est sur le banc, moins quand il est sur le terrain. Cette moitié reste à 50 tant qu'il a moins de 10 min sur le banc.
+  - Adresse : adresse réelle = points / (2 × (tirs tentés + 0,44 × lancers tentés)).
+  - Volume : tirs tentés + 0,44 × lancers + passes décisives + balles perdues, pour 10 min.
+- Toucher un axe affiche ses chiffres. Une phrase donne le point fort et ce qui est à travailler.
+- Quatre chiffres : adresse réelle (et écart avec le groupe), points pour 10 min (et écart), part de ses paniers saisis juste avant ou après une passe décisive d'un coéquipier, « Je me sers moi-même » (rebond offensif pris sur son propre tir raté, dans les 2 actions suivantes).
+- « Où il tire, où il marque » à partir de 8 tirs placés : part des tirs par zone, adresse en % à partir de 10 tirs dans la zone, en paniers/tirs en dessous.
+- Le glossaire « Comment c'est calculé » est en bas de l'onglet.
