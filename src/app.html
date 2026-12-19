@@ -2137,7 +2137,7 @@ function vHome(){
   h+=`</div>`;
   if(loginFoot) h+=`<p class="center" style="margin:4px 0 8px"><button class="btn sm ghost" data-act="show-login">🔒 Accès bureau</button></p>`;
   if(!live&&S.loaded&&S.unlocked){ h+=`<p class="center" id="homeMoreP" style="margin:4px 0 8px"><button class="btn sm ghost" data-act="home-more">${S.homeMore?'Masquer ma vue joueur ▲':'Voir ma vue joueur (ma saison, mon objectif, mon dernier dimanche) ▼'}</button></p>`; if(S.homeMore) h+=homeDigest(past.filter(x=>!x.excluded),true); }
-  h+=acctLine; const bureauTxt=(S.config.bureau||'').trim(); h+=`<p class="muted small center" style="margin:6px 0 10px;opacity:.75">${bureauTxt?esc(bureauTxt)+'<br>':''}<span>Hoops Stats · ${esc(window.HS_VERSION||'')}</span></p>`;
+  h+=acctLine; const bureauTxt=(S.config.bureau||'').trim(); h+=`<p class="muted small center" style="margin:6px 0 10px;opacity:.75">${bureauTxt?esc(bureauTxt)+'<br>':''}<span>Hoops Stats · ${esc(window.HS_VERSION||'')}</span><br><span id="copyLine">© 2026 Wilfried SIMB NAG pour la Hoops Basket Association · tous droits réservés</span></p>`;
   return h;
 }
 // ---------- accueil joueur : ma dernière séance, ma saison, le collectif ----------

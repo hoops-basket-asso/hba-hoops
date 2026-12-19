@@ -1036,3 +1036,9 @@ Test : `tests/temps.js`.
 - « Se fait contrer par X » : tir raté du tireur et contre de X.
 - « Contre-att… » mal entendu reste une contre-attaque, pas un contre.
 - « Qui tire de nouveau, panier marqué » après un rebond : le panier va au rebondeur. « Tiers manqué de X » = tir manqué de X.
+
+## Droits
+
+- Le dépôt contient un fichier `LICENSE` : tous droits réservés, Wilfried SIMB NAG, pour la Hoops Basket Association. Le code est visible parce que l'appli est hébergée sur GitHub Pages ; cette visibilité ne vaut pas autorisation.
+- Sous l'accueil, après la version : « © 2026 Wilfried SIMB NAG pour la Hoops Basket Association · tous droits réservés ».
+- La table d'entraînement (`?mode=test&demo=table`) reste le moyen de s'entraîner sans copie de l'appli.
