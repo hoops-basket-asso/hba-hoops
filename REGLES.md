@@ -1056,3 +1056,16 @@ Test : `tests/temps.js`.
 - Quatre chiffres : adresse réelle (et écart avec le groupe), points pour 10 min (et écart), part de ses paniers saisis juste avant ou après une passe décisive d'un coéquipier, « Je me sers moi-même » (rebond offensif pris sur son propre tir raté, dans les 2 actions suivantes).
 - « Où il tire, où il marque » à partir de 8 tirs placés : une barre par zone, sa longueur = part de ses tirs (gris), la partie orange = ses paniers. À droite, réussis/tentés, et le pourcentage à partir de 10 tirs dans la zone. Aucune zone n'est mise en avant par la couleur : l'orange ne veut dire que « réussi ».
 - Le glossaire « Comment c'est calculé » est en bas de l'onglet.
+
+## Corrections de feuille (fichier de corrections)
+
+Cas du 20 décembre 2026 : un joueur saisi sous le nom d'un autre sur tout un match, un joueur noté présent qui n'est pas venu.
+Le fichier de corrections accepte trois opérations de plus, vérifiées dans l'ordre du fichier sur une copie de la séance :
+
+- `swap` (`match`, `team`, `from`, `to`) : dans ce match et pour cette équipe, tout ce qui est au nom de `from` passe à `to`.
+  Cela couvre les actions, le cinq de départ, les remplacements et la feuille du match. Un remplacement qui devient « X remplace X » est retiré.
+  Refusé si `to` a joué pour l'autre équipe dans ce match, si les deux sont dans le cinq ou si les remplacements ne tiennent plus.
+- `absent` (`pid`) : le joueur sort des présents, des équipes et des feuilles de match. Refusé s'il lui reste une action ou du temps de jeu.
+- `team` (`pid`, `to`) : il change d'équipe dans la composition de la séance. Le changement est noté dans les mouvements du jour.
+
+Aucune de ces opérations ne touche au score ni aux vainqueurs. Le règlement d'un absent se retire à la main dans la trésorerie.

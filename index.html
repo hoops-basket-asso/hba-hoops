@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-20 00:56';</script>
+window.HS_VERSION = '2026-12-20 13:46';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -2903,10 +2903,44 @@ function teamRank(ss){ const r=([t,v])=>({p:pct(v.w,v.w+v.l),w:v.w,d:v.pf-v.pa})
 // et conforme à ce que le fichier attend, joueur de remplacement dans la même équipe, jamais de suppression d'un panier, d'un lancer réussi
 // ou d'un remplacement (le score et les présences ne bougent donc pas). Une seule ligne refusée bloque tout le fichier.
 const CORR_MAX=60, CORR_TYPES={pt:'panier',miss:'tir raté',ast:'passe décisive',reb:'rebond',stl:'interception',to:'balle perdue',blk:'contre',foul:'faute',tech:'faute technique',ft:'lancer'};
+// Opérations « de feuille » (bureau) pour une erreur de joueur sur tout un match, quand la ligne par ligne ne suffit pas :
+// swap : dans un match, tout ce qui est au nom d'un joueur passe à un autre (actions, cinq de départ, remplacements, feuille du match) ;
+// absent : un joueur noté présent qui n'est pas venu sort de la séance (refusé s'il a encore une action ou un temps de jeu) ;
+// team : un joueur change d'équipe dans la composition de la séance. Aucune ne touche au score. Vérifiées une à une sur une copie, dans l'ordre du fichier.
+const CORR_BIG=['swap','absent','team'];
+function corrFx(s,o){ const now=Date.now(), tn=t=>s.teams[t]&&(s.teams[t].name||TNAMES[t])||t, pn=id=>esc(pname(id)), known=id=>id&&S.players[id];
+  const uses=(m,pid,t)=>(m.lineup&&(m.lineup[t]||[]).includes(pid))||(m.events||[]).some(e=>e.team===t&&(e.pid===pid||e.in===pid||e.out===pid));
+  if(o.op==='swap'){ const m=s.matches.find(x=>x.n===o.match&&x.status==='done'); const head='M'+esc(String(o.match!=null?o.match:'?')); if(!m) return {err:head+' : match introuvable'};
+    const t=String(o.team||''), side=t===m.home?'home':t===m.away?'away':null; if(!side) return {err:head+' : cette équipe ne joue pas ce match'}; const ot=side==='home'?m.away:m.home, os=side==='home'?'away':'home';
+    const from=String(o.from||''), to=String(o.to||''); if(!known(from)||!known(to)||from===to) return {err:head+' : joueur inconnu'}; m.roster=m.roster||{}; const R=m.roster[side]||(m.roster[side]=[]);
+    const lab=head+' · '+esc(tn(t))+' : ';
+    if(!uses(m,from,t)&&!R.includes(from)) return (uses(m,to,t)||R.includes(to))?{skip:1,txt:lab+'déjà au nom de '+pn(to)}:{err:lab+pn(from)+' n\'est pas sur la feuille de ce match'};
+    if(uses(m,to,ot)) return {err:lab+pn(to)+' a joué pour l\'autre équipe dans ce match'}; if(m.lineup&&(m.lineup[t]||[]).includes(from)&&(m.lineup[t]||[]).includes(to)) return {err:lab+'les deux joueurs sont dans le cinq de départ'};
+    const ev=(m.events||[]).filter(e=>e.team===t), nAct=ev.filter(e=>e.type!=='sub'&&e.pid===from).length;
+    // les remplacements doivent rester possibles une fois les noms changés (personne n'entre s'il est déjà sur le terrain)
+    if(m.fiveOk&&m.lineup){ const sw=id=>id===from?to:id; const on=new Set((m.lineup[t]||[]).map(sw)); for(const e of ev.filter(e=>e.type==='sub').sort((a,b)=>(a.el||0)-(b.el||0))){ const i=sw(e.in), x=sw(e.out); if(i===x) continue; if(on.has(i)||!on.has(x)) return {err:lab+'les remplacements ne tiendraient plus debout ('+mmss(e.el||0)+')'}; on.delete(x); on.add(i); } }
+    if(m.lineup&&m.lineup[t]) m.lineup[t]=[...new Set(m.lineup[t].map(id=>id===from?to:id))];
+    m.roster[side]=[...new Set(R.map(id=>id===from?to:id))]; if(!m.roster[side].includes(to)) m.roster[side].push(to); if(m.roster[os]) m.roster[os]=m.roster[os].filter(id=>id!==to);
+    ev.forEach(e=>{ let hit=0; ['pid','in','out'].forEach(k=>{ if(e[k]===from){ e[k]=to; hit=1; } }); if(hit) e.edited=now; });
+    const nSub=m.events.filter(e=>e.type==='sub'&&e.team===t&&e.in===e.out).length; m.events=m.events.filter(e=>!(e.type==='sub'&&e.team===t&&e.in===e.out)); m.rev=now; delete m._memo;
+    return {txt:lab+'tout ce qui est au nom de '+pn(from)+' passe à '+pn(to)+' ('+nAct+' action'+(nAct>1?'s':'')+(nSub?', '+nSub+' remplacement'+(nSub>1?'s':'')+' devenu'+(nSub>1?'s':'')+' sans objet retiré'+(nSub>1?'s':''):'')+')'}; }
+  if(o.op==='absent'){ const pid=String(o.pid||''); if(!known(pid)) return {err:'Absent : joueur inconnu'}; const lab=pn(pid)+' : ';
+    const inS=(s.present||[]).includes(pid)||TEAMS.some(t=>s.teams[t]&&s.teams[t].players.includes(pid))||s.matches.some(m=>m.roster&&['home','away'].some(k=>(m.roster[k]||[]).includes(pid)));
+    if(!inS) return {skip:1,txt:lab+'déjà retiré de la séance'}; const used=s.matches.filter(m=>[m.home,m.away].some(t=>uses(m,pid,t))).map(m=>'M'+m.n);
+    if(used.length) return {err:lab+'a encore des actions ou du temps de jeu ('+used.join(', ')+'), à réattribuer d\'abord'};
+    s.present=(s.present||[]).filter(id=>id!==pid); TEAMS.forEach(t=>{ if(s.teams[t]){ s.teams[t].players=s.teams[t].players.filter(id=>id!==pid); if(s.teams[t].captain===pid) s.teams[t].captain=null; } });
+    s.matches.forEach(m=>{ if(m.roster) ['home','away'].forEach(k=>{ if(m.roster[k]&&m.roster[k].includes(pid)){ m.roster[k]=m.roster[k].filter(id=>id!==pid); m.rev=now; delete m._memo; } }); });
+    return {txt:lab+'absent, retiré des présents et des feuilles de match'}; }
+  if(o.op==='team'){ const pid=String(o.pid||''), to=String(o.to||''); if(!known(pid)) return {err:'Équipe : joueur inconnu'}; if(!s.teams[to]) return {err:'Équipe : équipe inconnue'}; const lab=pn(pid)+' : ';
+    const was=TEAMS.find(t=>s.teams[t]&&s.teams[t].players.includes(pid))||null; if(was===to) return {skip:1,txt:lab+'déjà dans l\'équipe '+esc(tn(to))};
+    TEAMS.forEach(t=>{ if(s.teams[t]) s.teams[t].players=s.teams[t].players.filter(id=>id!==pid); }); s.teams[to].players.push(pid); if(!(s.present||[]).includes(pid)) (s.present=s.present||[]).push(pid);
+    (s.changes=s.changes||[]).push({t:now,pid,from:was,to,reason:'correction'+(o.reason?' : '+String(o.reason).slice(0,80):''),afterMatch:Number.isInteger(o.afterMatch)?o.afterMatch:null});
+    return {txt:lab+(was?esc(tn(was)):'hors équipe')+' → '+esc(tn(to))+' dans la composition de la séance'}; }
+  return {err:'opération inconnue'}; }
 function corrCheck(f){ if(!f||f.hbaCorrections!==1||!Array.isArray(f.ops)) return {err:'Ce fichier n\'est pas un fichier de corrections Hoops Stats.'}; if(!f.ops.length) return {err:'Ce fichier ne contient aucune correction.'}; if(f.ops.length>CORR_MAX) return {err:'Trop de corrections dans ce fichier ('+f.ops.length+', maximum '+CORR_MAX+').'};
   const s=S.sessions[String(f.session||'')]; if(!s) return {err:'Séance introuvable : ce fichier ne correspond pas à cette base.'}; if(s.status!=='closed') return {err:'La séance doit être clôturée avant d\'appliquer des corrections.'}; if(s.format==='cent') return {err:'Ce format de séance n\'est pas pris en charge.'};
   const tn=t=>s.teams[t]&&(s.teams[t].name||TNAMES[t])||t; const seen=new Set();
-  const rows=f.ops.map(o=>{ o=o&&typeof o==='object'?o:{}; const m=s.matches.find(x=>x.n===o.match); const head='M'+(o.match!=null?esc(String(o.match)):'?'); const bad=why=>({st:'bad',txt:head+' · '+why}); if(!m||m.status!=='done') return bad('match introuvable');
+  let sim=null; const rows=f.ops.map(o=>{ o=o&&typeof o==='object'?o:{}; if(CORR_BIG.includes(o.op)){ sim=sim||clone(s); const r=corrFx(sim,o); return r.err?{st:'bad',txt:r.err}:{st:r.skip?'skip':'ok',txt:r.txt,op:o.op,o}; } const m=s.matches.find(x=>x.n===o.match); const head='M'+(o.match!=null?esc(String(o.match)):'?'); const bad=why=>({st:'bad',txt:head+' · '+why}); if(!m||m.status!=='done') return bad('match introuvable');
     const key=m.n+':'+o.t; if(seen.has(key)) return bad('la même ligne est citée deux fois'); seen.add(key);
     const hits=(m.events||[]).filter(e=>e.t===o.t); const x=o.expect&&typeof o.expect==='object'?o.expect:{};
     if(!hits.length) return o.op==='delete'?{st:'skip',txt:head+' · '+esc(CORR_TYPES[x.type]||'ligne')+' : introuvable, sans doute déjà supprimée'}:bad('ligne introuvable');
@@ -2920,9 +2954,9 @@ function corrCheck(f){ if(!f||f.hbaCorrections!==1||!Array.isArray(f.ops)) retur
     return bad('opération inconnue'); });
   return {s,rows,label:String(f.label||'').slice(0,120),nOk:rows.filter(r=>r.st==='ok').length,nBad:rows.filter(r=>r.st==='bad').length}; }
 function corrApply(){ const c=S._corr; if(!c||c.err||c.nBad||!c.nOk) return 0; const now=Date.now(); let n=0; const s=c.s;
-  for(const r of c.rows){ if(r.st!=='ok') continue; if(r.op==='player'){ r.e.pid=r.to; r.e.edited=now; } else { const i=r.m.events.indexOf(r.e); if(i<0) continue; r.m.events.splice(i,1); } delete r.m._memo; n++; }
+  for(const r of c.rows){ if(r.st!=='ok') continue; if(CORR_BIG.includes(r.op)){ if(!corrFx(s,r.o).err) n++; continue; } if(r.op==='player'){ r.e.pid=r.to; r.e.edited=now; } else { const i=r.m.events.indexOf(r.e); if(i<0) continue; r.m.events.splice(i,1); } delete r.m._memo; n++; }
   (s.corrections=s.corrections||[]).push({t:now,by:meName(),what:'Fichier de corrections : '+n+' ligne'+(n>1?'s':'')+(c.label?' ('+c.label+')':'')});
-  saveSession(s,['matches','nextHome','nextAway','corrections']); return n; }
+  saveSession(s,['matches','nextHome','nextAway','corrections','present','teams','changes']); return n; }
 function corrSheet(){ const c=S._corr||{err:'Aucun fichier.'}; const ic={ok:'✅',skip:'➖',bad:'⛔'};
   let h=`<h2 style="margin:0 0 6px">Fichier de corrections</h2>`;
   if(c.err) return h+`<p id="corrErr">${esc(c.err)}</p><div class="row" style="margin-top:12px"><button class="btn ghost grow" data-act="sheet-close">Fermer</button></div>`;
