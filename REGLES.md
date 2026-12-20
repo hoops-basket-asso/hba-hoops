@@ -1069,3 +1069,10 @@ Le fichier de corrections accepte trois opérations de plus, vérifiées dans l'
 - `team` (`pid`, `to`) : il change d'équipe dans la composition de la séance. Le changement est noté dans les mouvements du jour.
 
 Aucune de ces opérations ne touche au score ni aux vainqueurs. Le règlement d'un absent se retire à la main dans la trésorerie.
+
+## Fin de match : le score désigne le vainqueur
+
+Idée d'Audrey (20/12/2026), pour éviter de valider le mauvais vainqueur à la table.
+- Le score s'affiche en grand. Un gros bouton qui pulse, aux couleurs de l'équipe qui mène, valide le vainqueur au score.
+- L'autre équipe reste possible, parce que le score de l'appli peut être faux si un panier a été oublié. Elle demande deux appuis : le premier affiche un avertissement rouge, le second valide. Un double appui rapide (moins de 0,7 s) ne compte pas.
+- En cas d'égalité, rien ne change : deux boutons égaux.
