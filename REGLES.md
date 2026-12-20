@@ -1092,3 +1092,15 @@ Correctif du 20/12 : dans Stats, quand aucune séance n'est choisie dans la list
 Une équipe compte au plus 8 joueurs. Avant, quand on tapait un joueur pour le changer d'équipe, l'appli sautait en silence l'équipe déjà complète, et le joueur pouvait se retrouver « sans équipe ». Le 20/12, Maël a voulu passer chez les Noirs, qui comptaient 8 joueurs dont Vernon, absent. Il s'est retrouvé sans équipe et a été saisi sous le nom de Vernon.
 
 Désormais, l'appli affiche pendant 6 s : « Noir est complète (8 joueurs) : Maël passe sans équipe. Retire d'abord un joueur (un absent ?) de Noir. »
+
+## Le jeu à partir de la saisie : qui fait marquer qui, ses points, le jeu en chiffres
+
+Ces stats viennent des actions saisies à la table, jamais de la voix. Le 20/12, la voix n'a capté qu'environ 5 % des passes : trop peu pour s'y fier. Les règles :
+- **Passe décisive** : elle est rattachée au panier de la même équipe saisi juste avant (au plus 2 actions avant). Le 20/12, les 32 passes décisives ont toutes été rattachées.
+- **Comment on marque** : sur passe décisive, sur rebond offensif (tir dans les 6 s après un rebond offensif de l'équipe, saisie complète seulement), sans passe, ou aux lancers francs.
+- **Après une interception** : le premier tir de l'équipe dans les 15 s qui suivent, sans autre action entre les deux. La balle perdue saisie avec l'interception, dans les 6 s, n'est pas comptée comme une action. L'heure retenue est celle de la saisie, d'où cette fenêtre large.
+- **Points par possession** : points ÷ (tirs − rebonds offensifs + balles perdues + 0,44 × lancers), calculé seulement sur les matchs saisis en mode complet.
+- **Le réseau d'une équipe** : le joueur le plus impliqué est au centre, les autres autour. Chaque flèche va du passeur au marqueur et s'épaissit avec le nombre de paniers. Le duo du jour n'est affiché qu'à partir de 2 paniers, et seulement s'il n'y a pas d'égalité.
+- **Où les trouver** : la page de la séance (onglet Équipes) affiche « Qui fait marquer qui » et « Le jeu en chiffres ». La fiche joueur (onglet Son jeu) affiche « Ses points », sur la saison.
+
+Vérifié sur la séance du 20/12 corrigée : 122 points (27 + 53 + 42), 14 + 14 + 166 = 194 tirs, 6 + 3 + 43 = 52 paniers. Hermione : 16 points, dont 13 sur passe.
