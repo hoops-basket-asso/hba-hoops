@@ -1080,3 +1080,7 @@ Idée d'Audrey (20/12/2026), pour éviter de valider le mauvais vainqueur à la 
 ## Ajouter une action oubliée : rebonds, interceptions, pertes, contres
 
 Le bouton « + Ajouter une action oubliée » propose aussi le rebond défensif, le rebond offensif, l'interception, la balle perdue et le contre. Ces choix n'apparaissent que si le match a été saisi en mode complet, le seul où ces actions comptent. Premier cas : le rebond de Philippe après son contre au M9 du 20/12.
+
+## Journal de la voix après la séance
+
+Le journal de la voix est sauvegardé en ligne, et le bureau seul peut le lire. Une fois la séance clôturée, il reste accessible depuis Stats, séance, onglet Équipes, dans « Journal des matchs » : la ligne « 🎙 Journal de la voix » propose « Télécharger ». Le fichier voix-AAAA-MM-JJ.txt contient, pour chaque match, les phrases dites puis ce qui a été saisi, pour comparer.
