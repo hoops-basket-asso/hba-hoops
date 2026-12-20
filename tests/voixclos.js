@@ -16,6 +16,10 @@ const { chromium } = require('playwright'); const fs=require('fs');
  if(line){ E(/2 phrases sur 1 match/.test(await line.textContent()),'compte des phrases ('+(await line.textContent())+')');
    const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#vxClosed [data-act="vx-dl"]')]); const f=await dl.path(); const txt=fs.readFileSync(f,'utf8');
    E(dl.suggestedFilename()==='voix-'+info.date+'.txt','nom du fichier ('+dl.suggestedFilename()+')'); E(/phrase témoin numéro un/.test(txt)&&/phrase témoin numéro deux/.test(txt)&&new RegExp('MATCH '+info.n).test(txt)&&/Saisi :/.test(txt),'le fichier contient la voix et la saisie'); }
+ // bug du 20/12 : séance affichée par défaut (aucune choisie dans la liste) → « Ajouter une action oubliée » et ✎ doivent s'ouvrir quand même
+ E(await p.evaluate(()=>!window.__hs.S.sid),'départ sans séance choisie');
+ await p.click('#jaddBtn'); await p.waitForTimeout(300); E(!!(await p.$('#addEv')),'« Ajouter une action oubliée » s\'ouvre sans séance choisie'); await p.evaluate(()=>{ window.__hs.S.sheet=null; window.__hs.S.sid=null; window.__hs.render(); }); await p.waitForTimeout(200);
+ await p.click('.log [data-act="edit-ev"]'); await p.waitForTimeout(300); E(await p.evaluate(()=>!!window.__hs.S.sheet&&/Corriger/.test(document.querySelector('#overlay').textContent)),'✎ sur une ligne du journal s\'ouvre sans séance choisie'); await p.evaluate(()=>{ window.__hs.S.sheet=null; window.__hs.render(); });
  // hors bureau : pas de ligne
  await p.evaluate(()=>{ const h=window.__hs; h.S.unlocked=false; h.render(); }); await p.waitForTimeout(200); E(!(await p.$('#vxClosed')),'hors bureau : pas de journal de la voix');
  console.log('errors',errs); await b.close(); process.exit(errs.length?1:0);
