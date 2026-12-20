@@ -1086,3 +1086,9 @@ Le bouton « + Ajouter une action oubliée » propose aussi le rebond défensif,
 Le journal de la voix est sauvegardé en ligne, et le bureau seul peut le lire. Une fois la séance clôturée, il reste accessible depuis Stats, séance, onglet Équipes, dans « Journal des matchs » : la ligne « 🎙 Journal de la voix » propose « Télécharger ». Le fichier voix-AAAA-MM-JJ.txt contient, pour chaque match, les phrases dites puis ce qui a été saisi, pour comparer.
 
 Correctif du 20/12 : dans Stats, quand aucune séance n'est choisie dans la liste, l'appli affiche la dernière séance. « + Ajouter une action oubliée » et ✎ sur une ligne du journal se fermaient alors aussitôt. Ces deux boutons désignent maintenant eux-mêmes leur séance.
+
+## Équipe complète : on le dit au lieu de sauter l'équipe
+
+Une équipe compte au plus 8 joueurs. Avant, quand on tapait un joueur pour le changer d'équipe, l'appli sautait en silence l'équipe déjà complète, et le joueur pouvait se retrouver « sans équipe ». Le 20/12, Maël a voulu passer chez les Noirs, qui comptaient 8 joueurs dont Vernon, absent. Il s'est retrouvé sans équipe et a été saisi sous le nom de Vernon.
+
+Désormais, l'appli affiche pendant 6 s : « Noir est complète (8 joueurs) : Maël passe sans équipe. Retire d'abord un joueur (un absent ?) de Noir. »
