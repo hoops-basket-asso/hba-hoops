@@ -1076,3 +1076,7 @@ Idée d'Audrey (20/12/2026), pour éviter de valider le mauvais vainqueur à la 
 - Le score s'affiche en grand. Un gros bouton qui pulse, aux couleurs de l'équipe qui mène, valide le vainqueur au score.
 - L'autre équipe reste possible, parce que le score de l'appli peut être faux si un panier a été oublié. Elle demande deux appuis : le premier affiche un avertissement rouge, le second valide. Un double appui rapide (moins de 0,7 s) ne compte pas.
 - En cas d'égalité, rien ne change : deux boutons égaux.
+
+## Ajouter une action oubliée : rebonds, interceptions, pertes, contres
+
+Le bouton « + Ajouter une action oubliée » propose aussi le rebond défensif, le rebond offensif, l'interception, la balle perdue et le contre. Ces choix n'apparaissent que si le match a été saisi en mode complet, le seul où ces actions comptent. Premier cas : le rebond de Philippe après son contre au M9 du 20/12.
