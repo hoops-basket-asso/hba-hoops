@@ -1,0 +1,20 @@
+# Série express (≈ 3 min) : le cœur de la table, des corrections et des stats, pour une correction urgente un dimanche.
+# Elle ne remplace pas la suite complète avant une mise en ligne ordinaire.
+saisie.js
+five.js
+quick.js
+finwin.js
+journal.js
+apres.js
+corrfile.js
+corrswap.js
+equipepleine.js
+lvl.js
+fiche.js
+detail.js
+records.js
+champ.js
+jeu.js
+tirs.js
+voixtri.js
+retour.js

@@ -1104,3 +1104,17 @@ Ces stats viennent des actions saisies à la table, jamais de la voix. Le 20/12,
 - **Où les trouver** : la page de la séance (onglet Équipes) affiche « Qui fait marquer qui » et « Le jeu en chiffres ». La fiche joueur (onglet Son jeu) affiche « Ses points », sur la saison.
 
 Vérifié sur la séance du 20/12 corrigée : 122 points (27 + 53 + 42), 14 + 14 + 166 = 194 tirs, 6 + 3 + 43 = 52 paniers. Hermione : 16 points, dont 13 sur passe.
+
+## Contrôles de saisie ajoutés après l'audit du 20/12
+
+Ces contrôles automatisent ce que j'avais vérifié à la main sur la séance du 20/12. Ils remontent dans « À traiter », à la clôture et dans la relecture. Ils ne portent que sur les matchs saisis en mode complet, à partir de la séance du 20/12 : on ne rattrape pas les vieilles séances.
+- **Tir sans zone** : signalé seulement si la table a noté la zone sur au moins la moitié des tirs du match.
+- **Tir raté sans rebond ni « sorti »** : l'action suivante (fautes et changements mis à part) n'est ni un rebond, ni un « sorti », ni un contre, ni un lancer.
+- **Possession oubliée** : un tir ou un panier vient juste après un rebond défensif ou une interception de l'équipe adverse, à moins de 40 s, sans rien entre les deux.
+- **Deux fautes de la même équipe coup sur coup** : ce contrôle existait déjà. Il couvre aussi désormais deux fautes saisies chrono arrêté à moins de 8 s d'écart, souvent une correction de nom (cas du M3 du 20/12).
+
+Sur la séance du 20/12, ces contrôles retrouvent 11 points : 5 tirs sans zone, 4 possessions, la faute en double du M3 et le rebond du M4.
+
+## Tests : en parallèle et en série express
+
+`bash tests/run.sh` lance toute la suite, 3 tests à la fois, les plus longs d'abord. Elle prend environ 11 min, contre 35 à 40 min une par une. `bash tests/run.sh --express` lance la série express (tests/express.txt, environ 1 min), réservée aux corrections urgentes. Les résultats vont dans /tmp/hoops-tests.txt.
