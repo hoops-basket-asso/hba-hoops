@@ -1118,3 +1118,13 @@ Sur la séance du 20/12, ces contrôles retrouvent 11 points : 5 tirs sans zone,
 ## Tests : en parallèle et en série express
 
 `bash tests/run.sh` lance toute la suite, 3 tests à la fois, les plus longs d'abord. Elle prend environ 11 min, contre 35 à 40 min une par une. `bash tests/run.sh --express` lance la série express (tests/express.txt, environ 1 min), réservée aux corrections urgentes. Les résultats vont dans /tmp/hoops-tests.txt.
+
+## Habillages de saison (kits)
+
+Une couleur du logo par saison. 2026-2027 garde l'orange. Viennent ensuite Night Game (bleu, Bebas Neue et Inter), Playground (jaune, Anton et Archivo) et Parquet (vert, Big Shoulders et Manrope), à tour de rôle. Le rouge reste aux alertes.
+- **Ce qui change** : fond, surfaces, textes, accent, police des titres, des chiffres et du texte, arrondis, texture de fond. Playground ajoute des contours noirs et des ombres franches. Chaque kit existe en clair et en sombre.
+- **Ce qui ne change jamais** : le logo et sa bande à 4 couleurs, les couleurs des chasubles, les couleurs d'alerte, la place des menus.
+- **Choix** : automatique selon la saison (par défaut), ou forcé par le bureau dans Réglages, « Habillage de la saison », pour tout le monde. « Essayer ici » met un habillage en aperçu sur ce téléphone seulement, avec une pastille « Arrêter ». Le lien `?kit=bleu` (ou `jaune`, `vert`, `orange`) fait la même chose.
+- **Garde-fous** : le test kits.js vérifie, pour chaque kit, en clair et en sombre, que le texte atteint 7:1 sur les surfaces, le texte doux 4,5:1, l'accent en texte 4,5:1, et le texte sur bouton 4,5:1. Le jaune n'est jamais une couleur de texte sur fond clair.
+- **Polices** : servies par l'appli (licence OFL, dans fonts/). Bebas Neue et Anton n'ont qu'une graisse : toutes les graisses pointent vers le même fichier, pour éviter un faux gras.
+- **Pas encore** : les images générées (affiches, débrief, film) gardent l'orange et Barlow. Ce sera l'étape 2.
