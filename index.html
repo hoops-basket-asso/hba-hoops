@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-22 13:07';</script>
+window.HS_VERSION = '2026-12-22 13:30';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -317,6 +317,14 @@ table.advt{width:100%;border-collapse:collapse;font-size:14px}table.advt th{font
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block;background:var(--tc,var(--line));box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25)}
 .muted{color:var(--muted)} .small{font-size:14px} .center{text-align:center}
 .empty{padding:28px 16px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:var(--r)}
+/* Écrans de chargement : la forme de la page en gris, le temps que les données arrivent */
+.sk{display:block;flex:none;border-radius:8px;background:linear-gradient(100deg,color-mix(in srgb,var(--fg) 9%,var(--panel)) 0 40%,color-mix(in srgb,var(--fg) 18%,var(--panel)) 50%,color-mix(in srgb,var(--fg) 9%,var(--panel)) 60% 100%);background-size:220% 100%;animation:skmove 1.5s linear infinite}
+.sk.c{border-radius:50%}.sk.g{flex:1;min-width:0}
+@keyframes skmove{from{background-position:130% 0}to{background-position:-90% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.lsk .skhero{display:flex;gap:14px;align-items:center;min-height:150px;padding:14px;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%),var(--panel)}
+.lsk .skrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.lsk .skrow:first-of-type{border-top:0}
+.lsk .skline{display:flex;gap:8px;margin-bottom:12px}.lsk .skline .card{flex:1;margin:0;min-width:0}
 /* scoreboard */
 .board .undo{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px}.board .undo:disabled{opacity:.4}
 .board{background:var(--navy);color:var(--navy-fg);border-radius:var(--r);padding:14px;margin-bottom:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:4;box-shadow:var(--shadow)}
@@ -849,7 +857,7 @@ async function boot(){
   if(!window.claude){ S.local=true; S.unlocked=true; S.canWrite=true; document.body.insertAdjacentHTML('afterbegin','<div style="background:#FABF25;color:#151515;font-weight:700;text-align:center;padding:6px 10px;font-size:14px">MODE ENTRAÎNEMENT · les données restent sur cet appareil, rien n\'est envoyé à l\'association · <button data-act="local-reset" style="font:inherit;font-weight:800;text-decoration:underline;color:inherit">tout effacer</button></div>'); }
   try{ if(S.local&&new URLSearchParams(location.search).get('demo')==='table') setTimeout(seedTableDemo,500); }catch(e){}
   const [db,user,dl] = window.claude ? await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads')]) : [localDb(),null,null];
-  S.db=db; S.user=user; S.downloads=dl;
+  S.db=db; S.user=user; S.downloads=dl; S._t0=S._t0||Date.now();
   if(user){ try{ S.canWrite = await user.can('data.write'); }catch(e){ S.canWrite=null; } }
   if(!db){ S.loaded=true; render(); return; }
   S.unsubs=[]; const sub=(u)=>{ if(typeof u==='function') S.unsubs.push(u); };
@@ -864,7 +872,7 @@ async function boot(){
   };
   if(fbMode()){ syncRole(); FB.listeners.push(()=>{ syncRole(); subscribePrivate(); renderSoft(); }); }
   db.doc('config/main').onSnapshot(sn=>{ if(sn.exists) S.config={...S.config,...sn.data()}; const first=!S._cfgLoaded; S._cfgLoaded=true; /* une séance supprimée ailleurs pendant qu'elle est ouverte ici */ Object.keys(S.sessions).forEach(id=>{ if(sessGone(id)){ sessForget(id); delete S.sessions[id]; } }); if(first&&S.loaded) journalCheck(); renderSoft(); }, ()=>{ S._cfgLoaded=true; if(S.loaded) journalCheck(); });
-  setTimeout(()=>{ if(!S.loaded){ S.loaded=true; renderSoft(); } },8000);
+  setTimeout(()=>{ if(!S.loaded){ S.loaded=true; S._slow=true; renderSoft(); } },8000);
   db.collection('players').onSnapshot(sn=>{ if(sn.empty&&sn.metadata.fromCache&&Object.keys(S.players).length) return; const next={}; S._legN=new Set(); sn.docs.forEach(d=>{ const p=normPlayer(clone(d.data())); if(p){ next[d.id]=p; if(p.note) S._legN.add(d.id); } }); Object.keys(S.players).forEach(id=>{ if(S.saving['players/'+id]||S.dirty['players/'+id]||S.failed['players/'+id]) next[id]=S.players[id]; }); S.players=next; privOverlay(); privMigrate(); renderSoft(); openPlayerLink(); openDeepLink(); }, e=>{ toast('Lecture des joueurs interrompue ('+(e&&e.code||'?')+'), rechargez la page'); });
   subscribePrivate();
   db.collection('sessions').onSnapshot(sn=>{ if(sn.empty&&sn.metadata.fromCache&&Object.keys(S.sessions).length) return; const next={}; let changed=false; S._legI=new Set(); sn.docs.forEach(d=>{ const raw=d.data(); if(raw&&Array.isArray(raw.incidents)&&raw.incidents.length) S._legI.add(d.id); if(!S.local&&raw&&(raw.demoTable||d.id==='demo-table')){ (S._demoLeak=S._demoLeak||new Set()).add(d.id); return; } const cur=S.sessions[d.id]; if(cur&&raw&&!S._forceSync&&cur.updatedAt===raw.updatedAt&&!S.saving['sessions/'+d.id]&&!S.dirty['sessions/'+d.id]){ next[d.id]=cur; return; } changed=true; const s=normSession(clone(raw)); if(s){ s.id=s.id||d.id; if(s.scorerToken!==undefined){ if(s.status==='closed') (S._tokClean=S._tokClean||new Set()).add(d.id); delete s.scorerToken; s.matches.forEach(m=>{ m._j=matchSig(m); }); } next[d.id]=s; } }); if(Object.keys(next).length!==Object.keys(S.sessions).length) changed=true; const force=S._forceSync; Object.keys(S.sessions).forEach(id=>{ const loc=S.sessions[id], rem=next[id]; const pending=S.saving['sessions/'+id]||S.dirty['sessions/'+id]||S.failed['sessions/'+id];
@@ -876,7 +884,7 @@ async function boot(){
       catch(e){ if(pending) next[id]=loc; } });
     if(S._tokClean&&S._tokClean.size&&S.unlocked&&window.FB&&FB.cleanScorerTokens&&!S._tokCleaning){ S._tokCleaning=true; const ids=[...S._tokClean]; S._tokClean=new Set(); FB.cleanScorerTokens(ids).finally(()=>{ S._tokCleaning=false; }); }
     demoLeakClean();
-    S.sessions=next; privOverlay(); privMigrate(); S._forceSync=false; S._cache.badges={}; S._cache.season=null; S.loaded=true; setTimeout(openDeepLink,0); journalCheck(); if(!S.sid){ const live=Object.values(S.sessions).find(x=>x.status==='live'); if(live) S.sid=live.id; } if(changed||!S._firstSessions){ S._firstSessions=true; renderSoft(); } openPlayerLink(); }, ()=>{ S.loaded=true; renderSoft(); });
+    S.sessions=next; privOverlay(); privMigrate(); S._forceSync=false; S._cache.badges={}; S._cache.season=null; S.loaded=true; S._slow=false; setTimeout(openDeepLink,0); journalCheck(); if(!S.sid){ const live=Object.values(S.sessions).find(x=>x.status==='live'); if(live) S.sid=live.id; } if(changed||!S._firstSessions){ S._firstSessions=true; renderSoft(); } openPlayerLink(); }, ()=>{ S.loaded=true; renderSoft(); });
 }
 
 // ---------- match engine (events are the source of truth) ----------
@@ -2356,11 +2364,23 @@ function guestCards(past){ let h=''; const s=past[0];
   const a=seasonAwards(); const L=a.n?a.list.filter(x=>x.w&&['mvp','scorer','passer','three'].includes(x.k)):[];
   if(L.length) h+=`<div class="card gcard" id="guestBest"><h2 style="margin:0 0 10px">Les meilleurs de la saison</h2><div class="gbest">${L.map(x=>`<div data-act="player-detail" data-id="${x.w.pid}">${pavatar(x.w.pid,56)}<small>${x.icon} ${esc(x.name.replace(/^Meilleur /,'').replace(/ de la saison$/,''))}</small><b>${esc(pfirst(x.w.pid))}</b><span>${esc(String(x.w.value).split(' (')[0])}</span></div>`).join('')}</div><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm primary" data-act="guest-go" data-id="ladder">Le classement complet</button><button class="btn sm ghost" data-act="guest-go" data-id="mur">Le mur de la saison</button></p></div>`;
   return h; }
+// Écrans de chargement. Rien sous 0,3 s (pas de clignotement), puis la forme de la page en gris. Après 8 s sans réponse, l'appli s'ouvre quand même et dit « Connexion lente ».
+const SK_WAIT=300, SK_W=[120,96,132,104,126,90];
+const skB=(w,h,c)=>`<i class="sk${c?' '+c:''}" style="${w?'width:'+w+';':''}height:${h}px"></i>`;
+const skLad=n=>Array.from({length:n},(_,i)=>`<div class="skrow">${skB('16px',18)}${skB('34px',34,'c')}<div class="grow">${skB(SK_W[i%6]+'px',14)}<div style="height:6px"></div>${skB((SK_W[i%6]+44)+'px',10)}</div>${skB('34px',22)}</div>`).join('');
+function loadSkel(kind){ const t=Date.now()-(S._t0||(S._t0=Date.now())); if(t<SK_WAIT){ clearTimeout(S._skT); S._skT=setTimeout(()=>{ if(!S.loaded) renderSoft(); },SK_WAIT+10-t); return '<div id="loadSk" aria-busy="true"></div>'; }
+  const b=skB, lad=skLad, W=SK_W;
+  const rows=n=>Array.from({length:n},(_,i)=>`<div class="skrow">${b('34px',34,'c')}<div class="grow">${b(W[i%6]+'px',14)}</div>${b('28px',16)}${b('28px',16)}${b('34px',22)}</div>`).join('');
+  const body=kind==='home'
+    ?`<div class="skhero">${b('92px',92,'c')}<div class="grow">${b('80px',11)}<div style="height:10px"></div>${b('150px',26)}<div style="height:10px"></div>${b('110px',13)}</div></div><div class="card"><div class="row">${b('150px',18)}<span class="grow"></span>${b('62px',20)}</div><div style="height:12px"></div>${b('190px',22)}<div style="height:9px"></div>${b('230px',12)}</div><div class="card">${b('120px',18)}<div style="height:8px"></div>${lad(3)}</div>`
+    :`<div class="skline">${b('',38,'g')}${b('',38,'g')}</div><div class="skline">${[0,1,2].map(()=>`<div class="card">${b('60px',10)}<div style="height:8px"></div>${b('54px',28)}</div>`).join('')}</div><div class="card">${rows(6)}</div>`;
+  return `<div id="loadSk" class="lsk" role="status" aria-busy="true" aria-label="Chargement des données">${body}</div>`; }
+function slowNote(){ return S._slow&&!Object.keys(S.players).length&&!Object.keys(S.sessions).length?`<div class="empty" id="slowNote">Connexion lente. On réessaie.</div>`:''; }
 function vHome(){
   const live=Object.values(S.sessions).filter(s=>s.status==='live').sort((a,b)=>a.date<b.date?1:-1)[0];
   const past=Object.values(S.sessions).filter(s=>s.status==='closed').sort((a,b)=>a.date<b.date?1:-1);
   let h='';
-  if(!S.loaded) h+=`<div class="empty">Chargement des données…</div>`;
+  if(!S.loaded) h+=loadSkel('home'); h+=slowNote();
   if(S.loaded&&!S.scorer&&!Object.values(S.sessions).some(x=>x.status==='live')) h+=potmHero();
   const guest=guestOn();
   h+=diagCard();
@@ -2404,7 +2424,7 @@ function vHome(){
   h+=`</div>`; }
   h+=`<div class="card"><h2>Séances passées</h2>`;
   const nShow=S.me&&!S.unlocked?2:3;
-  if(!past.length) h+=`<div class="empty">Aucune séance enregistrée. La première apparaîtra ici avec ses équipes, ses matchs et son MVP.${!S.demo?'<br><button class="btn sm ghost" data-act="demo-on" style="margin-top:10px">Voir une démo avec des données fictives</button>':''}</div>`;
+  if(!past.length&&!S.loaded) h+=Date.now()-(S._t0||0)<SK_WAIT?'':`<div class="lsk">${skLad(2)}</div>`; else if(!past.length) h+=`<div class="empty">Aucune séance enregistrée. La première apparaîtra ici avec ses équipes, ses matchs et son MVP.${!S.demo?'<br><button class="btn sm ghost" data-act="demo-on" style="margin-top:10px">Voir une démo avec des données fictives</button>':''}</div>`;
   else h+=past.slice(0,S.homeAll?30:nShow).map(s=>{ const ss=sessionStats(s); const mvx=mvpOf(s,Object.values(ss.pl)); const top=mvx?{id:mvx.r.id,pts:mvx.r.pts}:null; const tw=teamRank(ss)[0];
     return `<div class="lead" style="cursor:pointer" data-act="stats-of" data-id="${s.id}"><div class="dblk"><b>${+s.date.slice(8,10)}</b><span>${esc(new Date(s.date+'T12:00:00').toLocaleDateString('fr-FR',{month:'short'}).replace('.',''))}</span></div><div class="grow"><div class="who">${top&&!s.excluded?'👑 '+esc(pname(top.id)):s.excluded?'Hors stats':esc(fmtDate(s.date))}</div><div class="what">${s.format==='cent'?'Match à 100 · '+ss.done+' quart-temps':ss.done+' match'+(ss.done>1?'s':'')} · ${ss.players} joueurs${tw&&!s.teamsApprox?' · 🏆 '+esc(s.teams[tw[0]].name||TNAMES[tw[0]]):''}${s.teamsApprox&&!s.excluded?' · ⚠️ classement approx.':''}</div></div><div class="big muted">›</div></div>`; }).join('');
   if(past.length>nShow) h+=`<button class="btn sm ghost" style="width:100%;margin-top:8px" data-act="home-all">${S.homeAll?'Réduire ▲':'Voir les '+Math.min(30,past.length)+' séances ▼'}</button>`;
@@ -3225,6 +3245,7 @@ function leadersCard(ss,label,sx){ const rows=Object.values(ss.pl); if(!rows.len
 const PCT_IN=36; // jauge du pack : en dessous de ce pourcentage, le libellé « N % du pack » ne tient pas dans la barre, il passe à droite
 const LROW_FULL=5; // classement : les 5 premiers en cartes, les suivants en lignes fines
 function vStats(){
+  if(!S.loaded&&!Object.keys(S.sessions).length) return loadSkel('list');
   if(['month','quarter','all'].includes(S.period)) S.period='season';
   const sess=periodSessions(); const all=statsSessions(); const allAny=Object.values(S.sessions).filter(s=>s.status==='closed'||s.status==='live').sort((a,b)=>a.date<b.date?1:-1);
   const ref=S.sid&&S.sessions[S.sid]?S.sessions[S.sid]:all[0]; const b=seasonBounds(); const seasonN=all.filter(x=>x.date>=b.start&&x.date<b.end); const first=seasonN[seasonN.length-1];
@@ -3303,6 +3324,7 @@ function vDiscipline(){
   return h;
 }
 function vPlayers(){
+  if(!S.loaded&&!Object.keys(S.players).length) return loadSkel('list');
   const list=Object.values(S.players).sort((a,b)=>(a.active===false)-(b.active===false)||a.name.localeCompare(b.name,'fr'));
   const ag=aggregate(statsSessions()); const by=Object.fromEntries(ag.pl.map(r=>[r.id,r])); const LP=ladderOf(seasonLadderSessions()); const lpN={}; LP.list.forEach((e,i)=>lpN[e.r.id]={note:e.note,pos:i+1});
   const rw=S.unlocked&&S.canWrite!==false&&!S.demo;
@@ -4387,7 +4409,7 @@ document.addEventListener('click',async ev=>{
   } }catch(err){ console.error(err); toast('Action impossible : '+(err&&err.message||err)); render(); }
 });
 window.addEventListener('error',e=>{ console.error(e.error||e.message); }); window.addEventListener('unhandledrejection',e=>{ console.error(e.reason); toast('Une action a échoué : '+((e.reason&&e.reason.message)||'erreur')); });
-window.__hs={S,imgSync,imgFonts,incPut,findIncident,playData,playPoss,kitAutoFor:KIT_AUTO,go,profAll,vxParse,vxRoster,vxGaps,minTxt,timeBoard,timeBoardSeason,teamRank,captainStats,captainAward,lvFull,heroPoster,posterFeat,sessProfile,sessNorm,normCard,entryChecks,simpleCost,whoDay,whoOn,setMe,activityData,actRank,actHead,zoneData,shotMapData,shotMapImage,corrCheck,duelData,homeDayFirst,dayPrizes,zoneStats,matchBox,ficheImage,ficheData,featCards,featImage,profLabel,shotSpots,PH:PHR,phr,mvpQ,scorePop,ladGlide,nextIcs,rulesHtml,voteCands,voteTally,midData,midDate,midSlides,midImage,playMid,midLine,seasonAwards,awardsPhase,awardsEnd,awardsSlides,playAwards,sundaysLeft,dayFacts,factPick,openFact,shotFacts,shotFactsHtml,rivalOf,wallData,wallImage,palierData,palierNew,storyData,storySlides,welcomeSlides,openStory,closeStory,playMySunday,terrainImg,monthOf,monthRecap,myMonthImage,mondayCard,welcomeCard,lastPlayed,appUrl,lvWord,noteLv,streakOf,myCardImage,noteSeries,packEnd,juneCash,recordsOf,newRecords,fiveOfDay,zoneStats,zoneCourt,audStats,duesAll,duesAlert,addMonth,mergeSession,matchId,saveSession,teamOfDay,todCounts,defRate,defOff,defLabel,comboStats,att10,winMin,impPerMatch,impLabel,impOk,ladderImage,ladderOf,seasonLadderSessions,noteParts,shareOf,duoStats,summaryImage,monthAwards,matchState,addEvent,ftReb,ftLeft,mvpOf,advVisible,advCover,ghosts,startMatch,endMatch,mergePlayers,savePlayer,nextSession,cashState,hoursUsed,sundays,saveCalendar,dayInfo,parsePasteList,matchPasteName,similarPlayers,curSession,liveMatch,elapsed,remaining,manageClock,render,startSession,startSetup,endChecks,myDetail,pointFacts,pointMonth,duesList,cashState,forecast,editionAuto,editionOf,editionText,editionImage,points,cashLog,psigAll,pident,seasonLadderSessions,aggregate,mvpScore,pname,sessionStats,potmWindow,shotLeft,setShot};
+window.__hs={S,loadSkel,imgSync,imgFonts,incPut,findIncident,playData,playPoss,kitAutoFor:KIT_AUTO,go,profAll,vxParse,vxRoster,vxGaps,minTxt,timeBoard,timeBoardSeason,teamRank,captainStats,captainAward,lvFull,heroPoster,posterFeat,sessProfile,sessNorm,normCard,entryChecks,simpleCost,whoDay,whoOn,setMe,activityData,actRank,actHead,zoneData,shotMapData,shotMapImage,corrCheck,duelData,homeDayFirst,dayPrizes,zoneStats,matchBox,ficheImage,ficheData,featCards,featImage,profLabel,shotSpots,PH:PHR,phr,mvpQ,scorePop,ladGlide,nextIcs,rulesHtml,voteCands,voteTally,midData,midDate,midSlides,midImage,playMid,midLine,seasonAwards,awardsPhase,awardsEnd,awardsSlides,playAwards,sundaysLeft,dayFacts,factPick,openFact,shotFacts,shotFactsHtml,rivalOf,wallData,wallImage,palierData,palierNew,storyData,storySlides,welcomeSlides,openStory,closeStory,playMySunday,terrainImg,monthOf,monthRecap,myMonthImage,mondayCard,welcomeCard,lastPlayed,appUrl,lvWord,noteLv,streakOf,myCardImage,noteSeries,packEnd,juneCash,recordsOf,newRecords,fiveOfDay,zoneStats,zoneCourt,audStats,duesAll,duesAlert,addMonth,mergeSession,matchId,saveSession,teamOfDay,todCounts,defRate,defOff,defLabel,comboStats,att10,winMin,impPerMatch,impLabel,impOk,ladderImage,ladderOf,seasonLadderSessions,noteParts,shareOf,duoStats,summaryImage,monthAwards,matchState,addEvent,ftReb,ftLeft,mvpOf,advVisible,advCover,ghosts,startMatch,endMatch,mergePlayers,savePlayer,nextSession,cashState,hoursUsed,sundays,saveCalendar,dayInfo,parsePasteList,matchPasteName,similarPlayers,curSession,liveMatch,elapsed,remaining,manageClock,render,startSession,startSetup,endChecks,myDetail,pointFacts,pointMonth,duesList,cashState,forecast,editionAuto,editionOf,editionText,editionImage,points,cashLog,psigAll,pident,seasonLadderSessions,aggregate,mvpScore,pname,sessionStats,potmWindow,shotLeft,setShot};
 boot();
 })();
 </script>

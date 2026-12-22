@@ -1,0 +1,25 @@
+// Écrans de chargement : rien pendant 0,3 s, puis la forme de la page en gris (accueil, Stats, Joueurs), remplacée par les vrais contenus
+// dès que les données arrivent. Après 8 s sans réponse, « Connexion lente. On réessaie. ». Pas d'animation si le téléphone en demande moins.
+const { chromium } = require('playwright'); const fs=require('fs');
+(async()=>{ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const fake=fs.readFileSync('tests/fake-firebase.js','utf8'); const errs=[]; const E=(c,m)=>{ if(!c) errs.push(m); };
+ const mk=async(rm)=>{ const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:rm}); await ctx.addInitScript(()=>{ try{ localStorage.setItem('hs-fact-off','1'); localStorage.setItem('hs-film-off','1'); localStorage.setItem('hs-a2hs','1'); localStorage.setItem('hs-ph-nudge','{"n":2,"d":"2020-01-01"}'); }catch(e){} });
+  await ctx.route(/gstatic\.com\/firebasejs\//, r=>r.fulfill({contentType:'application/javascript',body:'/* noop */'})); await ctx.route(/gstatic\.com\/firebasejs\/.*firebase-app-compat/, r=>r.fulfill({contentType:'application/javascript',body:fake}));
+  const p=await ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror',e=>errs.push(e.message)); p.on('dialog',d=>d.accept()); return p; };
+ const base='http://127.0.0.1:8099/index.html'; const p=await mk('no-preference');
+ await p.goto(base); await p.waitForTimeout(1000); await p.click('[data-act="show-login"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(300); await p.fill('#fbEmail','claude.test@example.org'); await p.fill('#fbPass','x'); await p.click('[data-act="fb-login"]'); await p.waitForTimeout(500);
+ await p.setInputFiles('#impFile','tests/fixture-export.json'); await p.fill('#bureauEmails','claude.test@example.org'); await p.click('[data-act="fb-import"]'); await p.waitForTimeout(1500);
+ await p.goto(base); await p.waitForTimeout(1500);
+ E(await p.evaluate(()=>window.__hs.S.loaded&&!document.querySelector('.sk')),'données arrivées : plus aucun bloc gris');
+ // on rejoue un chargement : données pas encore là
+ const st=(view,ago)=>p.evaluate(([view,ago])=>{ const h=window.__hs,S=h.S; S._keep=S._keep||{players:S.players,sessions:S.sessions}; S.players={}; S.sessions={}; S.loaded=false; S._slow=false; S._t0=Date.now()-ago; S.sheet=null; S.view=view; h.render(); const r=document.getElementById('loadSk'); return {box:!!r,n:document.querySelectorAll('#loadSk .sk').length,txt:document.getElementById('main').textContent.replace(/\s+/g,' ').slice(0,200),anim:r&&r.querySelector('.sk')?getComputedStyle(r.querySelector('.sk')).animationName:'',busy:r&&r.getAttribute('aria-busy'),overflow:document.documentElement.scrollWidth>innerWidth+1}; },[view,ago]);
+ for(const v of ['home','stats','players']){ const r=await st(v,1000); E(r.box&&r.n>=10,v+' : blocs gris pendant le chargement ('+r.n+')'); E(!/Aucun joueur|Aucune séance|Chargement des données/.test(r.txt),v+' : pas de faux état vide ni d\'ancienne phrase : '+r.txt.slice(0,80)); E(r.anim==='skmove'&&r.busy==='true',v+' : reflet animé et zone annoncée occupée '+r.anim); E(!r.overflow,v+' : pas de défilement horizontal'); if(process.env.SHOT){ await p.waitForTimeout(500); await p.screenshot({path:process.env.SHOT+'/sk-'+v+'.png'}); } }
+ // moins de 0,3 s : rien, puis les blocs apparaissent tout seuls
+ const q=await st('home',0); E(q.box&&q.n===0,'avant 0,3 s : aucun bloc gris ('+q.n+')'); await p.waitForTimeout(500); E(await p.evaluate(()=>document.querySelectorAll('#loadSk .sk').length>=10),'après 0,3 s : les blocs apparaissent sans action');
+ // les données arrivent : les vrais contenus remplacent les blocs
+ const back=await p.evaluate(()=>{ const h=window.__hs,S=h.S; S.players=S._keep.players; S.sessions=S._keep.sessions; S.loaded=true; S.view='players'; h.render(); return {sk:document.querySelectorAll('.sk').length,rows:document.getElementById('main').textContent.length}; }); E(back.sk===0&&back.rows>200,'retour des données : '+JSON.stringify(back));
+ // connexion lente : l'appli s'ouvre quand même et le dit
+ const slow=await p.evaluate(()=>{ const h=window.__hs,S=h.S; S.players={}; S.sessions={}; S.loaded=true; S._slow=true; S.view='home'; h.render(); const a=!!document.getElementById('slowNote'); S.players=S._keep.players; S.sessions=S._keep.sessions; h.render(); return [a,!!document.getElementById('slowNote')]; }); E(slow[0]&&!slow[1],'connexion lente : phrase affichée puis retirée '+JSON.stringify(slow));
+ // moins d'animations demandé : blocs fixes
+ const p2=await mk('reduce'); await p2.goto(base+'?mode=test'); await p2.waitForTimeout(1200); const an=await p2.evaluate(()=>{ const h=window.__hs,S=h.S; S.loaded=false; S._t0=Date.now()-1000; S.view='home'; h.render(); const e=document.querySelector('#loadSk .sk'); return e?getComputedStyle(e).animationName:'absent'; }); E(an==='none','moins d\'animations : reflet coupé ('+an+')');
+ await b.close(); if(errs.length){ console.log('ECHECS:\n- '+errs.join('\n- ')); process.exit(1); } console.log('OK chargement : blocs gris, délai de 0,3 s, connexion lente, animations réduites');
+})();

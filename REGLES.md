@@ -1167,3 +1167,13 @@ Certains téléphones sont réglés pour afficher tout le texte plus gros (acces
 - **Autre limite** : sur tablette à 130 %, un nom d'équipe très long (« Sans chasuble ») dépasse encore un peu du tableau de marque. Les noms courts (Blanc, Noir, Gris) tiennent.
 - **Pour vérifier à la main** : `TEXTE=130 node tests/miseenpage.js tests/fixture-export.json /tmp/agrandi 360`.
 
+## Écrans de chargement (22/12/2026)
+
+Pendant que les données arrivent, l'appli montre la forme de la page en gris au lieu d'une phrase sur un écran vide.
+- **Où** : l'accueil (bandeau, prochaine séance, classement, séances passées), Stats et Joueurs. Stats et Joueurs n'affichent plus « aucun joueur » ou « aucune séance » avant que les données soient là.
+- **Rien sous 0,3 seconde** : si les données arrivent tout de suite, aucun bloc gris n'apparaît, pour éviter un clignotement.
+- **Reflet** : un reflet clair glisse sur les blocs. Il est coupé si le téléphone demande moins d'animations.
+- **Connexion lente** : après 8 secondes sans réponse, l'appli s'ouvre quand même. Si elle n'a encore ni joueur ni séance, elle affiche « Connexion lente. On réessaie. » jusqu'à l'arrivée des données.
+- **Ce qui ne change pas** : la carte « Table de marque » et la connexion du bureau restent accessibles pendant le chargement. Le lien marqueur garde sa phrase « Chargement de la séance… ».
+- Test : chargement.js.
+
