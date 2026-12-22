@@ -32,5 +32,5 @@ const { chromium } = require('playwright');
   // next match between same teams: lineup carries over
   await p.click('[data-act="start-match"]').catch(()=>{}); await p.waitForTimeout(350); await p.click('[data-act="five-ok"][data-run="1"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(100); await p.waitForTimeout(200);
   const m2=await p.evaluate(()=>{ const s=window.__hs.curSession(); const m=window.__hs.liveMatch(s); return m?{home:m.home,l:m.lineup[m.home]}:null; }); console.log('match2', m2&&m2.home, m2&&JSON.stringify(m2.l)===JSON.stringify(onAfter.A)?'lineup carried':'different');
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,500));process.exit(1);});

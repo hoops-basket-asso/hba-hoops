@@ -18,5 +18,5 @@ const { chromium } = require('playwright'); const APP=process.env.APP||'src/app.
   await p.fill('#fxNote','Test note'); await p.click('[data-act="fix-save"]'); await p.waitForTimeout(200);
   const last=await p.evaluate(()=>{ const d=window.__w[window.__w.length-1]; return {matches:d.matches.length, w1:d.matches[0].winner, corr:d.corrections.length, note:d.resultNote, approx:d.teamsApprox}; }); console.log(last);
   await p.screenshot({path:'out/x_share.png',fullPage:true});
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,500));process.exit(1);});

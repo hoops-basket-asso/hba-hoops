@@ -9,5 +9,5 @@ const { chromium } = require('playwright');
   await p.click('[data-go="players"]'); await p.click('[data-act="import-players"]'); await p.fill('#impTxt','Alice\nBob\nChloé'); await p.click('[data-act="import-confirm"]'); await p.waitForTimeout(200);
   await p.reload(); await p.waitForTimeout(600); console.log('players persisted', await p.evaluate(()=>Object.keys(window.__hs.S.players).length));
   p.on('dialog',d=>d.accept()); await p.click('[data-act="local-reset"]'); await p.waitForTimeout(800); console.log('after reset', await p.evaluate(()=>Object.keys(window.__hs.S.players).length));
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,400));process.exit(1);});

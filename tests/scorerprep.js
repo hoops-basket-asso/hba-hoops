@@ -39,5 +39,5 @@ const { chromium } = require('playwright'); const fs=require('fs');
   await p2.evaluate(()=>localStorage.setItem('fakedeny','scorerClaims')); await p2.reload(); await p2.waitForTimeout(1500); await p2.click('[data-act="five-ok"][data-run="1"]',{timeout:800}).catch(()=>{});
   await (await p2.$$('[data-q="pt2"]'))[0].click(); await p2.waitForTimeout(300); await p2.click('[data-act="ast-pick"][data-id=""]').catch(()=>{}); await p2.waitForTimeout(500);
   const leg=await p2.evaluate(()=>{ const d=JSON.parse(localStorage.getItem('fakefs')); const s=Object.values(d.sessions).find(x=>x.status==='live'); localStorage.removeItem('fakedeny'); return {events:s.matches[0].events.length,token:!!s.scorerToken,role:window.FB.role,claimOk:window.FB.claimOk}; }); console.log('legacy',leg); if(!leg.token||leg.events<2||leg.claimOk) errs.push('repli sur l\'ancien lien marqueur KO '+JSON.stringify(leg));
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,600));process.exit(1);});

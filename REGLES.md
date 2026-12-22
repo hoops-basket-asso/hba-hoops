@@ -1127,7 +1127,13 @@ Une couleur du logo par saison. 2026-2027 garde l'orange. Viennent ensuite Night
 - **Choix** : automatique selon la saison (par défaut), ou forcé par le bureau dans Réglages, « Habillage de la saison », pour tout le monde. « Essayer ici » met un habillage en aperçu sur ce téléphone seulement, avec une pastille « Arrêter ». Le lien `?kit=bleu` (ou `jaune`, `vert`, `orange`) fait la même chose.
 - **Garde-fous** : le test kits.js vérifie, pour chaque kit, en clair et en sombre, que le texte atteint 7:1 sur les surfaces, le texte doux 4,5:1, l'accent en texte 4,5:1, et le texte sur bouton 4,5:1. Le jaune n'est jamais une couleur de texte sur fond clair.
 - **Polices** : servies par l'appli (licence OFL, dans fonts/). Bebas Neue et Anton n'ont qu'une graisse : toutes les graisses pointent vers le même fichier, pour éviter un faux gras.
-- **Pas encore** : les images générées (affiches, débrief, film) gardent l'orange et Barlow. Ce sera l'étape 2.
+- **Images à partager et film (22/12/2026)** : l'affiche, le détail, le ladder, la fiche, les cartes, la carte de tirs, le mur, la mi-saison et le mois prennent l'accent, le fond et les polices du kit. Elles restent toujours sur fond sombre. Le film et les petits schémas de l'appli (tirs, réseau de passes) suivent aussi.
+  - Une seule palette (`IMG_KITS`), lue à chaque image : pas de couleur d'accent écrite en dur dans une image.
+  - Anton et Big Shoulders sont plus hauts que Barlow : leur taille est réduite (0,82 et 0,89) pour que les gros chiffres tiennent dans les mêmes cases.
+  - Le texte posé sur l'accent (pastilles des leaders, M1 à M10) passe en sombre quand l'accent est clair (jaune, vert, bleu).
+  - `--accent-hi` : le ton clair de l'accent, pour les fonds sombres (film, tableau de marque).
+  - **Ne changent pas** : l'or, l'argent et le bronze des podiums, le vert et le rouge des hausses et baisses, les couleurs de niveau de la note, les couleurs des chasubles, les photos.
+  - Test : kitimg.js rend les images dans les 4 habillages et vérifie qu'il ne reste aucun pixel de l'orange d'origine dans la signature.
 
 ## Notes du bureau et incidents : réservés au bureau (22/12/2026)
 

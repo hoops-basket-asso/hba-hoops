@@ -19,6 +19,6 @@ const { chromium } = require('playwright'); const APP=process.env.APP||'src/app.
   await p.screenshot({path:'out/s_between.png'});
   await p.click('[data-go="bureau"]'); await p.click('[data-bureau-seg="discipline"]'); await p.waitForTimeout(200); await p.screenshot({path:'out/s_disc.png'});
   await p.click('[data-act="sanction-from"]'); await p.waitForTimeout(200); await p.screenshot({path:'out/s_sanc.png'});
-  console.log('errors:',errs);
+  console.log('errors:',errs); if(errs.length) process.exitCode=1;
   await b.close();
 })().catch(e=>{console.error(e);process.exit(1);});

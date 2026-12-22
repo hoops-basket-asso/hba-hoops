@@ -49,5 +49,5 @@ const { chromium } = require('playwright');
   await p.click('[data-act="setup-step"][data-id="3"]'); await p.click('[data-act="start-session"]'); await p.waitForTimeout(350); await p.click('[data-act="five-ok"][data-run="1"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(100); await p.waitForTimeout(300);
   const live=await p.evaluate(()=>{ const s=window.__hs.curSession(); return {status:s.status,id:s.id,draft:s.draft&&s.draft.picks.length}; }); console.log('live',live); if(live.status!=='live'||live.id!==prep.id) errs.push('prep not turned into live session');
   const nSess=await p.evaluate(()=>Object.keys(window.__hs.S.sessions).length); if(nSess!==1) errs.push('duplicate session '+nSess);
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,600));process.exit(1);});

@@ -32,7 +32,7 @@ const { chromium } = require('playwright');
   await p.click('[data-act="clock-toggle"]'); await p.waitForTimeout(2200); const sh3=await p.evaluate(()=>window.__hs.S.shot); console.log('shot after resume',sh3); if(sh3>=sh2) errs.push('shot clock not running after resume');
   // 14s button
   const b14=await p.$('[data-act="shot"][data-s="14"]'); if(b14){ await b14.click(); const v=await p.evaluate(()=>window.__hs.S.shot); if(v!==14) errs.push('14s button -> '+v); } else errs.push('no 14s button');
-  await p.evaluate(()=>{ window.__hs.S.shot=2; window.__hs.S.shotEnd=Date.now()+2000; }); await p.waitForTimeout(3200); { const sv=await p.evaluate(()=>window.__hs.S.shot); const bt=await p.textContent('body'); console.log('shot expiry in match',sv, /Temps d'attaque écoulé/.test(bt)); if(sv!==null) errs.push('shot not expired'); }
+  /* le chrono des tirs se lit sur le match (shotDuration, shotOrigin) : on le raccourcit pour qu'il reste 2 s, puis on attend l'expiration */ await p.evaluate(()=>{ const h=window.__hs; const m=h.liveMatch(h.curSession()); m.shotDuration-=(h.S.shot-2)*1000; }); await p.waitForTimeout(3400); { const sv=await p.evaluate(()=>window.__hs.S.shot); const bt=await p.textContent('body'); console.log('shot expiry in match',sv, /Temps d'attaque écoulé/.test(bt)); if(sv!==0) errs.push('shot not expired : '+sv); if(!/Temps d'attaque écoulé/.test(bt)) errs.push('pas de message à l\'expiration du chrono des tirs'); }
   // technique confirm sheet
   await (await p.$$('.prow:not(.bench) .pbtn'))[2].click(); await p.waitForTimeout(320); await p.click('[data-ev="tech"]'); await p.waitForTimeout(320);
   const cy=await p.$('[data-act="confirm-yes"]'); if(!cy) errs.push('no confirm sheet for tech'); await p.screenshot({path:'f_confirm.png'}); if(cy) await cy.click(); await p.waitForTimeout(100);
@@ -52,6 +52,6 @@ const { chromium } = require('playwright');
   await p.click('[data-act="rank-view"]'); await p.waitForTimeout(100); await p.click('[data-act="cols-toggle"]'); await p.waitForTimeout(100);
   await p.click('[data-act="share-stats"]'); await p.waitForTimeout(1500); const img=await p.$('#statsImg img'); if(!img) errs.push('no stats image'); else { const src=await img.getAttribute('src'); console.log('stats img bytes', src.length); await p.screenshot({path:'f_share.png',fullPage:true}); const buf=Buffer.from(src.split(',')[1],'base64'); require('fs').writeFileSync('f_statsimg.png',buf); }
   console.log('shot clock stops outside live view', await p.evaluate(()=>window.__hs.S.shot===null&&!window.__hs.S.shotTimer));
-  console.log('errors', errs);
+  console.log('errors', errs); if(errs.length) process.exitCode=1;
   await b.close();
 })().catch(e=>{console.error(e);process.exit(1);});

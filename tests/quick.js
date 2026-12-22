@@ -33,5 +33,5 @@ const { chromium } = require('playwright');
   // persistence: reload page, session must still be there
   await p.reload().catch(()=>{});
   const persisted=await p.evaluate(()=>{ try{ return Object.keys(JSON.parse(localStorage.getItem('hs-local')).sessions||{}).length; }catch(e){ return 'err '+e; } }); console.log('sessions persisted in localStorage',persisted);
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,500));process.exit(1);});

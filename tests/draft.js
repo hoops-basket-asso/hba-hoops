@@ -32,5 +32,5 @@ const { chromium } = require('playwright'); const fsx=require('fs'); console.log
   // edit teams sheet shows captain selects
   await p.click('[data-act="end-match"]'); await p.waitForTimeout(100); await (await p.$$('[data-win]'))[0].click(); await p.waitForTimeout(200); await p.click('[data-act="edit-teams"]'); await p.waitForTimeout(100); const n=await p.$$('select[data-team-cap]'); console.log('edit sheet cap selects',n.length); await p.screenshot({path:'d_edit.png'}); await p.click('[data-act="editteams-save"]'); await p.waitForTimeout(100); await p.screenshot({path:'d_between.png'});
   await p.click('[data-go="share"]'); await p.waitForTimeout(300); { const caps=await p.evaluate(()=>{ const h=window.__hs; const s=Object.values(h.S.sessions).sort((a,b)=>a.date<b.date?1:-1)[0]; return Object.values(s.teams||{}).filter(t=>t.captain).length; }); console.log('capitaines',caps); if(!caps) errs.push('no captains on the session'); if(await p.$('#sumTxt')) errs.push('le résumé texte ne doit plus exister'); if(!(await p.$('[data-act="make-img"]'))) errs.push('bouton « Image du Débrief » absent'); }
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(e);process.exit(1);});

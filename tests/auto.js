@@ -27,5 +27,5 @@ const { chromium } = require('playwright');
   // 2 teams cent format with 12 players
   await p.click('[data-act="fmt"][data-id="cent"]'); await p.click('[data-act="auto-teams"]'); await p.waitForTimeout(50);
   const r2=await p.evaluate(()=>{ const st=window.__hs.S.setup; return ['A','B','C'].map(t=>st.teams[t].players.length); }); console.log('cent sizes', r2); if(r2[2]!==0||Math.abs(r2[0]-r2[1])>1) errs.push('cent unbalanced');
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,500));process.exit(1);});

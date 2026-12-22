@@ -50,5 +50,5 @@ const { chromium } = require('playwright');
   const after=await p.evaluate(id=>{ const s=window.__hs.S.sessions[id]; const e=s.matches[0].events.find(x=>x.type==='pt'); return e.pid; },id1011);
   console.log('reassigned', before, '->', after); if(before===after) errs.push('reassign on closed session failed');
   t=await p.textContent('#main'); console.log('still on stats', /Journal des matchs/.test(t));
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,600));process.exit(1);});

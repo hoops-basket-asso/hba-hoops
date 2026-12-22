@@ -20,5 +20,5 @@ const { chromium } = require('playwright'); const fs=require('fs');
   const left=await p.evaluate(id=>!!window.__hs.S.players[id],SRCID); if(left) errs.push('source not deleted');
   await p.evaluate(id=>{ window.__SRC=id; },SRCID); const chk=await p.evaluate(()=>{ const out=[]; Object.values(window.__hs.S.sessions).forEach(s=>{ const txt=JSON.stringify(s); if(txt.includes('"'+window.__SRC+'"')) out.push(s.date); }); return out; }); console.log('sessions still referencing p20', chk); if(chk.length) errs.push('p20 still referenced');
   const saved=await p.evaluate(()=>{ const d=JSON.parse(localStorage.getItem('fakefs')); return {src:!!d.players[window.__SRC], wk:d.players.wk1&&d.players.wk1.aliases, sess:Object.values(d.sessions).filter(s=>JSON.stringify(s).includes('"'+window.__SRC+'"')).length}; }); console.log('db', saved);
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,500));process.exit(1);});

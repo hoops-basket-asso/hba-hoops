@@ -37,5 +37,5 @@ const { chromium } = require('playwright');
   // treasury declared -> undo
   await p.click('[data-go="bureau"]'); await p.waitForTimeout(100); await p.click('[data-act="go-pay"]').catch(()=>{}); await p.waitForTimeout(100); await p.click('[data-bureau-seg="treasury"]').catch(()=>{}); await p.waitForTimeout(100); await p.click('[data-tre-seg="pay"]').catch(()=>{}); await p.waitForTimeout(100);
   const d1=await p.$('[data-act="pay-declare"]'); if(d1){ await d1.click(); await p.waitForTimeout(80); const u=await p.$('[data-act="pay-undo"]'); if(!u) errs.push('no undo on declared'); else { await u.click(); await p.waitForTimeout(80); const n=await p.evaluate(()=>Object.values(window.__hs.S.payments).reduce((a,x)=>a+Object.keys(x.paid).length,0)); if(n!==0) errs.push('undo declared failed'); } } else errs.push('no declare button');
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,500));process.exit(1);});

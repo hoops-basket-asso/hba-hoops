@@ -46,5 +46,5 @@ const { chromium } = require('playwright'); const fs=require('fs');
   await p2.screenshot({path:'out/fb_scorer.png'});
   // viewer sees the live score (p is viewer now)
   await p.waitForTimeout(500); await p.click('[data-act="open-live"]').catch(()=>{}); await p.waitForTimeout(300); const vt=await p.textContent('#main'); console.log('viewer sees live', /Match 1/.test(vt));
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,600));process.exit(1);});

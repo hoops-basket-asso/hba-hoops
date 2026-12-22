@@ -26,5 +26,5 @@ const { chromium } = require('playwright');
   const sr=await state(); console.log('after resume', sr); if(!sr.running) errs.push('resume failed');
   await p.waitForTimeout(1200); const clk=await p.textContent('#clock'); console.log('clock', clk);
   await score2(); const s12b=await state(); console.log('again 12', s12b); if(s12b.running||s12b.sheet!=='end') errs.push('second target not handled');
-  console.log('errors',errs); await b.close();
+  console.log('errors',errs); if(errs.length) process.exitCode=1; await b.close();
 })().catch(e=>{console.error(String(e).slice(0,500));process.exit(1);});
