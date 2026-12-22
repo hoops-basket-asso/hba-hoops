@@ -23,5 +23,8 @@ const { chromium } = require('playwright'); const fs=require('fs');
  // un enregistrement de séance ne repose pas les incidents sur la fiche publique
  await p.evaluate(i=>{ const h=window.__hs; h.saveSession(h.S.sessions[i.sid]); h.saveSession(h.S.sessions[i.sid],['matches']); },info); await p.waitForTimeout(700); f=await fsNow(); E(f.sInc===undefined,'enregistrer la séance ne remet pas les incidents');
  await p.goto(base); await p.waitForTimeout(2200); const again=await p.evaluate(i=>({note:window.__hs.S.players[i.pid].note,inc:(window.__hs.S.sessions[i.sid].incidents||[]).map(x=>x.id+':'+x.status).join()}),info); E(again.note==='note corrigée'&&again.inc==='inc1:dismissed','après rechargement, le bureau retrouve tout : '+JSON.stringify(again));
+ // règles pas encore publiées (les deux collections sont refusées) : l'appli garde l'ancien rangement, rien n'est perdu
+ await p.evaluate(i=>{ const h=window.__hs; h.S._privReady=false; h.savePlayer({...h.S.players[i.p2],note:'note de repli'}); },info); await p.waitForTimeout(700); f=await fsNow();
+ E(f.p2==='note de repli'&&f.notes[info.p2].note==='nouvelle note','sans les nouvelles règles, la note reste sur la fiche : '+JSON.stringify([f.p2,f.notes[info.p2]]));
  console.log('errors',errs); await b.close(); process.exit(errs.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});

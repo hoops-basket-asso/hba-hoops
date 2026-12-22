@@ -1137,4 +1137,4 @@ Avant, la note du bureau sur un joueur était un champ de sa fiche, et les incid
 - **Plus rien de privé sur les fiches publiques** : l'enregistrement d'un joueur ou d'une séance retire toujours `note` et `incidents` avant d'écrire.
 - **Reprise de l'existant** : dès qu'un membre du bureau ouvre l'appli, les anciennes notes et les anciens incidents (séances clôturées) sont déplacés, et les fiches publiques réécrites sans eux.
 - **Sauvegarde** : l'export complet contient les deux nouvelles collections.
-- Les règles Firestore (firestore.rules) doivent être publiées pour que les deux collections fonctionnent. Sans elles, l'écriture est refusée et rien n'est déplacé.
+- **Ordre sans risque** : tant que les nouvelles règles Firestore ne sont pas publiées, les deux collections sont refusées et l'appli garde l'ancien rangement, sans rien perdre. Dès qu'elles le sont, la reprise se fait toute seule à la prochaine ouverture par le bureau.
