@@ -14,6 +14,6 @@ Prérequis : `npm i -g playwright` et un Chromium (ou `CHROMIUM=/chemin/vers/chr
 | `fbtest.js` | Couche Firebase simulée (`fake-firebase.js`) : connexion bureau, première installation, lien marqueur, saisie par le marqueur, consultation |
 | `heap.js` | Mémoire : stabilité du tas JS sur 8 matchs |
 
-Lancer un test : `node tests/shot3.js` (cible `src/app.html` par défaut, `APP=index.html` pour le site assemblé).
+Lancer un test : `node tests/shot3.js` (cible `index.html`, le site assemblé : lancer `python3 build.py` avant).
 `fbtest.js` attend un serveur local sur `http://127.0.0.1:8099` servant le dossier racine (`python3 -m http.server 8099`).
 Les fixtures (`fixture-*.json`) sont anonymisées : aucun nom réel, aucune donnée du bureau.

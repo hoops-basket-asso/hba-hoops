@@ -1,5 +1,5 @@
 // Fiabilité de la saisie : ajout d'un joueur depuis la table, présents sans action à la clôture, alerte chrono arrêté
-const { chromium } = require('playwright'); const APP=process.env.APP||'src/app.html';
+const { chromium } = require('playwright'); const APP=process.env.APP||'index.html';
 (async()=>{
   const b=await chromium.launch({...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{})}); const p=await b.newPage({viewport:{width:400,height:900}});
   let html=require('fs').readFileSync(APP,'utf8'); html='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0">'+html+'</body></html>';

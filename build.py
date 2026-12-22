@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Assemble index.html (site public) à partir de src/app.html + src/config.js + src/fb-shim.js."""
+"""Assemble index.html (site public) à partir de src/page, src/css, src/js + src/config.js + src/fb-shim.js."""
 import pathlib
 root = pathlib.Path(__file__).parent
-app = (root/'src/app.html').read_text(encoding='utf-8')
+# L'appli est découpée en morceaux, recollés ici dans l'ordre des noms de fichiers (01-, 02-…).
+# Les scripts partagent une seule portée : l'ordre compte, et un morceau ne se charge pas seul.
+rd = lambda p: p.read_text(encoding='utf-8')
+parts = lambda d, ext: '\n'.join(rd(f) for f in sorted((root/'src'/d).glob('*.'+ext)))
+app = (rd(root/'src/page/tete.html') + '\n<style>\n' + parts('css', 'css') + '\n</style>\n'
+       + rd(root/'src/page/corps.html') + '\n<script>\n' + parts('js', 'js') + '\n</script>\n')
 shim = (root/'src/fb-shim.js').read_text(encoding='utf-8')
 cfg = (root/'src/config.js').read_text(encoding='utf-8')
 import datetime, zoneinfo

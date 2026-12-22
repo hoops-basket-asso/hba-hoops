@@ -247,7 +247,7 @@ Une page à part, en lecture seule, pour suivre la séance à distance : tableau
 ## 9. Pour celui ou celle qui reprendra le projet
 
 - **Une seule appli officielle** : l'appli web, installable sur Android et iPhone depuis le navigateur.
-- Code sur GitHub (`hoops-basket-asso/hba-hoops`). Tout est dans `src/app.html` ; `python3 build.py` produit `index.html`.
+- Code sur GitHub (`hoops-basket-asso/hba-hoops`). Le code est dans `src/` (voir « Code découpé ») ; `python3 build.py` produit `index.html`.
 - Base : Firebase (Firestore). Les règles de sécurité sont dans `firestore.rules` et se publient à la main dans la console.
 - Tests : dossier `tests/`, 30 scénarios automatiques (table de marque, stats, images, trésorerie, conflits entre appareils). **Tout changement du moteur doit passer la suite complète.**
 - L'architecture technique est décrite dans `ARCHITECTURE.md`.
@@ -1176,4 +1176,14 @@ Pendant que les données arrivent, l'appli montre la forme de la page en gris au
 - **Connexion lente** : après 8 secondes sans réponse, l'appli s'ouvre quand même. Si elle n'a encore ni joueur ni séance, elle affiche « Connexion lente. On réessaie. » jusqu'à l'arrivée des données.
 - **Ce qui ne change pas** : la carte « Table de marque » et la connexion du bureau restent accessibles pendant le chargement. Le lien marqueur garde sa phrase « Chargement de la séance… ».
 - Test : chargement.js.
+
+## Code découpé (22/12/2026)
+
+L'appli tenait dans un seul fichier de 4 200 lignes. Elle est maintenant rangée en morceaux, recollés par `build.py`. Le site produit est identique, au caractère près.
+- `src/page/` : l'en-tête et le corps de la page.
+- `src/css/` : `01-base.css` (tout l'habillage courant) et `02-habillages.css` (les kits de saison).
+- `src/js/` : 14 fichiers, de `01-etat.js` à `14-actions.js` (données, match, records, images, voix, accueil, fiche, film, direct et stats, trésorerie, actions).
+- **L'ordre compte** : les fichiers sont recollés dans l'ordre de leur nom et partagent une seule portée. Un fichier ne fonctionne pas seul.
+- **Ajouter un morceau** : créer un fichier numéroté dans le bon dossier ; `build.py` le prend tout seul.
+- **Toujours** : modifier `src/`, jamais `index.html`, puis lancer `python3 build.py`.
 

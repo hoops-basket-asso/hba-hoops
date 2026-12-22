@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'); const fs=require('fs');
 (async()=>{
   const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const p=await b.newPage({viewport:{width:420,height:900}}); p.setDefaultTimeout(20000);
-  let html=fs.readFileSync(process.env.APP||'src/app.html','utf8'); html='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0">'+html+'</body></html>';
+  let html=fs.readFileSync(process.env.APP||'index.html','utf8'); html='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0">'+html+'</body></html>';
   const errs=[]; const E=(c,m)=>{ if(!c) errs.push(m); }; p.on('pageerror',e=>errs.push('page : '+e.message));
   await p.setContent(html,{waitUntil:'load'}); await p.waitForTimeout(500);
   await p.evaluate(()=>{ const RD=Date; let off=0; class D extends RD{ constructor(...a){ if(a.length) super(...a); else super(RD.now()+off); } static now(){ return RD.now()+off; } } window.Date=D; window.__setNow=iso=>{ off=new RD(iso).getTime()-RD.now(); }; });

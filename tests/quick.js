@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 (async()=>{
   const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const p=await b.newPage({viewport:{width:400,height:900}}); p.setDefaultTimeout(6000);
-  let html=require('fs').readFileSync((process.env.APP||'src/app.html'),'utf8');
+  let html=require('fs').readFileSync((process.env.APP||'index.html'),'utf8');
   // NO window.claude -> local mode
   html='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0">'+html+'</body></html>';
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));

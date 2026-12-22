@@ -1,4 +1,4 @@
-const { chromium } = require('playwright'); const APP=process.env.APP||'src/app.html'; require('fs').mkdirSync('out',{recursive:true});
+const { chromium } = require('playwright'); const APP=process.env.APP||'index.html'; require('fs').mkdirSync('out',{recursive:true});
 (async()=>{
   const b=await chromium.launch({...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{})}); const p=await b.newPage({viewport:{width:400,height:900}}); p.setDefaultTimeout(8000);
   let html=require('fs').readFileSync(APP,'utf8'); const db=require('fs').readFileSync('./tests/fixture-realdb.json','utf8');
