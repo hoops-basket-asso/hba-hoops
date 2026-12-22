@@ -142,7 +142,7 @@
 
   // --- export complet (bureau) ---
   FB.exportAll = async ()=>{ const out={}; out.config={}; for(const id of ['main','bureau']){ try{ const d=await fs.doc('config/'+id).get(); if(d.exists) out.config[id]=d.data(); }catch(e){} }
-    out._errors=[]; for(const c of ['players','sessions','sanctions','payments','treasury','scorerTokens']){ try{ const q=await fs.collection(c).get(); out[c]={}; q.docs.forEach(d=>out[c][d.id]=d.data()); }catch(e){ out._errors.push(c+': '+(e&&e.code||e)); } }
+    out._errors=[]; for(const c of ['players','sessions','sanctions','payments','treasury','scorerTokens','playerNotes','incidents']){ try{ const q=await fs.collection(c).get(); out[c]={}; q.docs.forEach(d=>out[c][d.id]=d.data()); }catch(e){ out._errors.push(c+': '+(e&&e.code||e)); } }
     if(!out._errors.length) delete out._errors; return out; };
 
   // --- téléchargements (remplace la capacité "downloads" de l'artefact) ---

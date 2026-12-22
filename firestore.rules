@@ -103,6 +103,13 @@ service cloud.firestore {
         && request.resource.data.photo.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
         && request.resource.data.at is number;
     }
+    // Notes du bureau sur les joueurs : jamais publiques (elles ne sont plus sur la fiche du joueur).
+    match /playerNotes/{id} { allow read, write: if isBureau(); }
+    // Incidents de séance : le marqueur du jour peut en signaler un (création seule, pour sa séance) ; seul le bureau les lit et les traite.
+    match /incidents/{id} {
+      allow read, update, delete: if isBureau();
+      allow create: if isBureau() || (request.resource.data.sid is string && scorerOk(request.resource.data.sid));
+    }
     // Données sensibles : bureau uniquement.
     match /sanctions/{id} { allow read, write: if isBureau(); }
     match /treasury/{id}  { allow read, write: if isBureau(); }

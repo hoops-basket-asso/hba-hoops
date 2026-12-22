@@ -1128,3 +1128,13 @@ Une couleur du logo par saison. 2026-2027 garde l'orange. Viennent ensuite Night
 - **Garde-fous** : le test kits.js vérifie, pour chaque kit, en clair et en sombre, que le texte atteint 7:1 sur les surfaces, le texte doux 4,5:1, l'accent en texte 4,5:1, et le texte sur bouton 4,5:1. Le jaune n'est jamais une couleur de texte sur fond clair.
 - **Polices** : servies par l'appli (licence OFL, dans fonts/). Bebas Neue et Anton n'ont qu'une graisse : toutes les graisses pointent vers le même fichier, pour éviter un faux gras.
 - **Pas encore** : les images générées (affiches, débrief, film) gardent l'orange et Barlow. Ce sera l'étape 2.
+
+## Notes du bureau et incidents : réservés au bureau (22/12/2026)
+
+Avant, la note du bureau sur un joueur était un champ de sa fiche, et les incidents un champ de la séance. Or fiches et séances sont lisibles par tous. L'appli ne les montrait pas, mais quiconque interrogeait la base pouvait les lire.
+- **Deux collections à part** : `playerNotes` (une fiche par joueur) et `incidents` (une fiche par incident, avec l'identifiant de sa séance). Lecture réservée au bureau.
+- **Le marqueur du jour** peut toujours signaler un incident : il a le droit de créer, pas de lire. Il garde les siens à l'écran le temps de la séance.
+- **Plus rien de privé sur les fiches publiques** : l'enregistrement d'un joueur ou d'une séance retire toujours `note` et `incidents` avant d'écrire.
+- **Reprise de l'existant** : dès qu'un membre du bureau ouvre l'appli, les anciennes notes et les anciens incidents (séances clôturées) sont déplacés, et les fiches publiques réécrites sans eux.
+- **Sauvegarde** : l'export complet contient les deux nouvelles collections.
+- Les règles Firestore (firestore.rules) doivent être publiées pour que les deux collections fonctionnent. Sans elles, l'écriture est refusée et rien n'est déplacé.
