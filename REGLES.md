@@ -1157,3 +1157,12 @@ Avant, la note du bureau sur un joueur était un champ de sa fiche, et les incid
 - **Stats** : en vue séance, la liste des dates prend la place du bouton « Une séance », sur la même ligne que « Saison · ladder ». Il reste deux niveaux : cette ligne, puis Classement, Récompenses, Équipes.
 - **Fiche joueur** : pour le bureau, « Changer la photo » et « Retirer la photo » sont derrière le bouton « ⋯ ». Les stats du joueur passent en premier.
 - **En-tête** : le nom de l'association tient sur une ligne, quelle que soit la largeur du téléphone.
+
+## Texte agrandi (22/12/2026)
+
+Certains téléphones sont réglés pour afficher tout le texte plus gros (accessibilité Android). L'appli doit rester lisible sans rien couper.
+- **Garde-fou** : le test agrandi.js rejoue les contrôles de mise en page (89 écrans) avec le texte à 130 %, sur un téléphone de 360 px. Aucun texte ne déborde, ne sort de sa carte ni n'est coupé.
+- **Ce qui a été corrigé** : les boutons de la prochaine séance passent à la ligne, le bouton « Faire le point » passe sous son texte, le « € » des tuiles de la caisse peut passer à la ligne, la colonne « Pts/10 » est élargie, et le tableau de marque garde les noms d'équipe entiers (c'est la ligne du haut qui se replie).
+- **Limite connue** : à 320 px de large et 130 %, il reste une dizaine de petits débordements (moins de 15 px). Ce cas n'est pas couvert par le test.
+- **Pour vérifier à la main** : `TEXTE=130 node tests/miseenpage.js tests/fixture-export.json /tmp/agrandi 360`.
+
