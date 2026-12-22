@@ -1069,6 +1069,7 @@ Le fichier de corrections accepte trois opérations de plus, vérifiées dans l'
 - `team` (`pid`, `to`) : il change d'équipe dans la composition de la séance. Le changement est noté dans les mouvements du jour.
 
 Aucune de ces opérations ne touche au score ni aux vainqueurs. Le règlement d'un absent se retire à la main dans la trésorerie.
+- **Retirer un mouvement** : `unmove` (`pid`, `t`) enlève une ligne des « Mouvements du jour », repérée par le joueur et l'heure du mouvement. Seule la liste change : les équipes et les feuilles de match ne bougent pas. Rejouer le fichier ne fait rien.
 
 ## Fin de match : le score désigne le vainqueur
 

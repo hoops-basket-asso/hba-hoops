@@ -54,5 +54,9 @@ const { chromium } = require('playwright'); const fs=require('fs'); const os=req
  E(!after.present&&!after.inTeam&&!after.inRoster,'absent : retiré des présents, des équipes et des feuilles'); E(after.teamOfFrom===info.o&&after.chg===before.chg+1,'changement d\'équipe fait et noté dans les mouvements');
  E(after.log.some(x=>/^Fichier de corrections : 3 lignes/.test(x)),'tracé dans le journal de la séance');
  r=await load(file(good)); E(!r.btn&&r.rows.every(c=>c==='small corr-skip'),'deuxième passage : rien à appliquer ('+r.rows.join()+')');
+ // retirer une ligne des « Mouvements du jour » : seule la liste change, pas les équipes
+ { const mv=await p.evaluate(sid=>{ const s=window.__hs.S.sessions[sid]; const c=s.changes[s.changes.length-1]; return {pid:c.pid,t:c.t,n:s.changes.length,team:JSON.stringify(s.teams)}; },info.sid);
+   r=await load(file({...hd,ops:[{op:'unmove',pid:mv.pid,t:mv.t},{op:'unmove',pid:mv.pid,t:1}]})); E(r.btn&&r.rows.includes('small corr-skip'),'unmove : une ligne à retirer, une déjà absente ('+r.rows.join()+')'); await p.click('[data-act="corr-apply"]'); await p.waitForTimeout(500);
+   const av=await p.evaluate(sid=>{ const s=window.__hs.S.sessions[sid]; return {n:s.changes.length,team:JSON.stringify(s.teams)}; },info.sid); E(av.n===mv.n-1&&av.team===mv.team,'unmove : la ligne a disparu, les équipes n\'ont pas bougé '+av.n+'/'+mv.n); }
  fs.rmSync(tmp,{recursive:true,force:true}); console.log('errors',errs); await b.close(); process.exit(errs.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});
