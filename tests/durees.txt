@@ -57,7 +57,6 @@
 9 voixclos.js
 9 zones.js
 8 accueilbureau.js
-8 equipepleine.js
 8 images.js
 8 jeu.js
 8 mat.js

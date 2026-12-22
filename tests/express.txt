@@ -8,7 +8,7 @@ journal.js
 apres.js
 corrfile.js
 corrswap.js
-equipepleine.js
+equipechoix.js
 lvl.js
 fiche.js
 detail.js

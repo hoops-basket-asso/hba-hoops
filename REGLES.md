@@ -1138,3 +1138,10 @@ Avant, la note du bureau sur un joueur était un champ de sa fiche, et les incid
 - **Reprise de l'existant** : dès qu'un membre du bureau ouvre l'appli, les anciennes notes et les anciens incidents (séances clôturées) sont déplacés, et les fiches publiques réécrites sans eux.
 - **Sauvegarde** : l'export complet contient les deux nouvelles collections.
 - **Ordre sans risque** : tant que les nouvelles règles Firestore ne sont pas publiées, les deux collections sont refusées et l'appli garde l'ancien rangement, sans rien perdre. Dès qu'elles le sont, la reprise se fait toute seule à la prochaine ouverture par le bureau.
+
+## Équipes en cours de séance : on choisit, on ne fait plus défiler (22/12/2026)
+
+- **Changer un joueur d'équipe** : on tape le joueur, puis on choisit son équipe dans la liste (avec le nombre de joueurs de chacune), ou « Sans équipe ». Avant, chaque tap le faisait passer à l'équipe suivante.
+- **Équipe complète** : elle est marquée « complet ». Si on la choisit quand même, l'appli explique qu'il faut d'abord en retirer un joueur (un absent ?), et rien ne bouge.
+- **Retardataire** : dès qu'on l'ajoute par son nom, l'appli demande son équipe, et le motif « Retardataire » est déjà choisi. Seul le bureau peut créer une nouvelle fiche.
+- **Cinq de départ** : à partir du 3e match d'une équipe, un joueur du cinq qui n'a encore rien fait de la séance est marqué « 1re », avec la question « C'est bien lui sur le terrain ? ». Avant le 3e match, rien n'est signalé : les remplaçants entrent normalement au 2e.
