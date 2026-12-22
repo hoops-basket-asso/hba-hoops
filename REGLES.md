@@ -1070,6 +1070,7 @@ Le fichier de corrections accepte trois opérations de plus, vérifiées dans l'
 
 Aucune de ces opérations ne touche au score ni aux vainqueurs. Le règlement d'un absent se retire à la main dans la trésorerie.
 - **Retirer un mouvement** : `unmove` (`pid`, `t`) enlève une ligne des « Mouvements du jour », repérée par le joueur et l'heure du mouvement. Seule la liste change : les équipes et les feuilles de match ne bougent pas. Rejouer le fichier ne fait rien.
+- **Corriger le moment d'un mouvement** : `movefix` (`pid`, `t`, `afterMatch`) change seulement « après le match N » d'une ligne des « Mouvements du jour ». Les équipes et les feuilles ne bougent pas.
 
 ## Fin de match : le score désigne le vainqueur
 

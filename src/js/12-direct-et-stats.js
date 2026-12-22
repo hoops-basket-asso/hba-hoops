@@ -24,7 +24,7 @@ const CORR_MAX=60, CORR_TYPES={pt:'panier',miss:'tir raté',ast:'passe décisive
 // swap : dans un match, tout ce qui est au nom d'un joueur passe à un autre (actions, cinq de départ, remplacements, feuille du match) ;
 // absent : un joueur noté présent qui n'est pas venu sort de la séance (refusé s'il a encore une action ou un temps de jeu) ;
 // team : un joueur change d'équipe dans la composition de la séance. Aucune ne touche au score. Vérifiées une à une sur une copie, dans l'ordre du fichier.
-const CORR_BIG=['swap','absent','team','unmove'];
+const CORR_BIG=['swap','absent','team','unmove','movefix'];
 function corrFx(s,o){ const now=Date.now(), tn=t=>s.teams[t]&&(s.teams[t].name||TNAMES[t])||t, pn=id=>esc(pname(id)), known=id=>id&&S.players[id];
   const uses=(m,pid,t)=>(m.lineup&&(m.lineup[t]||[]).includes(pid))||(m.events||[]).some(e=>e.team===t&&(e.pid===pid||e.in===pid||e.out===pid));
   if(o.op==='swap'){ const m=s.matches.find(x=>x.n===o.match&&x.status==='done'); const head='M'+esc(String(o.match!=null?o.match:'?')); if(!m) return {err:head+' : match introuvable'};
@@ -50,6 +50,8 @@ function corrFx(s,o){ const now=Date.now(), tn=t=>s.teams[t]&&(s.teams[t].name||
     return {txt:lab+'absent, retiré des présents et des feuilles de match'}; }
   if(o.op==='unmove'){ /* retire une ligne des « Mouvements du jour » (repérée par le joueur et l'heure) : la liste est un journal d'affichage, les équipes et les feuilles ne bougent pas */ const pid=String(o.pid||''); if(!known(pid)) return {err:'Mouvement : joueur inconnu'}; const lab=pn(pid)+' : '; const i=(s.changes||[]).findIndex(c=>c.pid===pid&&c.t===o.t);
     if(i<0) return {skip:1,txt:lab+'ce mouvement n\'est plus dans la liste'}; const c=s.changes.splice(i,1)[0]; return {txt:lab+'mouvement retiré de la liste ('+(c.from?esc(tn(c.from)):'hors équipe')+' → '+(c.to?esc(tn(c.to)):'hors équipe')+(c.afterMatch!=null?', après le match '+c.afterMatch:'')+')'}; }
+  if(o.op==='movefix'){ /* corrige le moment d'un mouvement (« après le match N ») sans toucher aux équipes ni aux feuilles */ const pid=String(o.pid||''); if(!known(pid)) return {err:'Mouvement : joueur inconnu'}; const lab=pn(pid)+' : '; const n=o.afterMatch; if(!Number.isInteger(n)||n<0||n>s.matches.length) return {err:lab+'numéro de match invalide'};
+    const c=(s.changes||[]).find(c=>c.pid===pid&&c.t===o.t); if(!c) return {err:lab+'mouvement introuvable dans la liste'}; if(c.afterMatch===n) return {skip:1,txt:lab+'le mouvement est déjà noté après le match '+n}; const was=c.afterMatch; c.afterMatch=n; return {txt:lab+'mouvement noté après le match '+n+(was!=null?' (au lieu du match '+was+')':'')}; }
   if(o.op==='team'){ const pid=String(o.pid||''), to=String(o.to||''); if(!known(pid)) return {err:'Équipe : joueur inconnu'}; if(!s.teams[to]) return {err:'Équipe : équipe inconnue'}; const lab=pn(pid)+' : ';
     const was=TEAMS.find(t=>s.teams[t]&&s.teams[t].players.includes(pid))||null; if(was===to) return {skip:1,txt:lab+'déjà dans l\'équipe '+esc(tn(to))};
     TEAMS.forEach(t=>{ if(s.teams[t]) s.teams[t].players=s.teams[t].players.filter(id=>id!==pid); }); s.teams[to].players.push(pid); if(!(s.present||[]).includes(pid)) (s.present=s.present||[]).push(pid);
