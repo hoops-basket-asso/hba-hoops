@@ -1162,7 +1162,8 @@ Avant, la note du bureau sur un joueur était un champ de sa fiche, et les incid
 
 Certains téléphones sont réglés pour afficher tout le texte plus gros (accessibilité Android). L'appli doit rester lisible sans rien couper.
 - **Garde-fou** : le test agrandi.js rejoue les contrôles de mise en page (89 écrans) avec le texte à 130 %, sur un téléphone de 360 px. Aucun texte ne déborde, ne sort de sa carte ni n'est coupé.
-- **Ce qui a été corrigé** : les boutons de la prochaine séance passent à la ligne, le bouton « Faire le point » passe sous son texte, le « € » des tuiles de la caisse peut passer à la ligne, la colonne « Pts/10 » est élargie, et le tableau de marque garde les noms d'équipe entiers (c'est la ligne du haut qui se replie).
+- **Ce qui a été corrigé** : les boutons de la prochaine séance passent à la ligne, le bouton « Faire le point » passe sous son texte, le « € » des tuiles de la caisse peut passer à la ligne, la colonne « Pts/10 » est élargie, et sur le tableau de marque, c'est la ligne du haut (« QT 1/4 · objectif 25 ») qui se replie pour laisser la place au chrono et aux noms d'équipe.
 - **Limite connue** : à 320 px de large et 130 %, il reste une dizaine de petits débordements (moins de 15 px). Ce cas n'est pas couvert par le test.
+- **Autre limite** : sur tablette à 130 %, un nom d'équipe très long (« Sans chasuble ») dépasse encore un peu du tableau de marque. Les noms courts (Blanc, Noir, Gris) tiennent.
 - **Pour vérifier à la main** : `TEXTE=130 node tests/miseenpage.js tests/fixture-export.json /tmp/agrandi 360`.
 
