@@ -1145,3 +1145,9 @@ Avant, la note du bureau sur un joueur était un champ de sa fiche, et les incid
 - **Équipe complète** : elle est marquée « complet ». Si on la choisit quand même, l'appli explique qu'il faut d'abord en retirer un joueur (un absent ?), et rien ne bouge.
 - **Retardataire** : dès qu'on l'ajoute par son nom, l'appli demande son équipe, et le motif « Retardataire » est déjà choisi. Seul le bureau peut créer une nouvelle fiche.
 - **Cinq de départ** : à partir du 3e match d'une équipe, un joueur du cinq qui n'a encore rien fait de la séance est marqué « 1re », avec la question « C'est bien lui sur le terrain ? ». Avant le 3e match, rien n'est signalé : les remplaçants entrent normalement au 2e.
+
+## Ergonomie : un niveau d'onglets en moins, actions du bureau rangées (22/12/2026)
+
+- **Stats** : en vue séance, la liste des dates prend la place du bouton « Une séance », sur la même ligne que « Saison · ladder ». Il reste deux niveaux : cette ligne, puis Classement, Récompenses, Équipes.
+- **Fiche joueur** : pour le bureau, « Changer la photo » et « Retirer la photo » sont derrière le bouton « ⋯ ». Les stats du joueur passent en premier.
+- **En-tête** : le nom de l'association tient sur une ligne, quelle que soit la largeur du téléphone.
