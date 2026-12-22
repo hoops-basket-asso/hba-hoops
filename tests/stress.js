@@ -28,7 +28,7 @@ const { chromium } = require('playwright'); const APP=process.env.APP||'src/app.
     }
     if(await p.$('[data-win]')){ await (await p.$$('[data-win]'))[0].click(); }
     if(await p.$('[data-act="end-match"]')){ await p.click('[data-act="end-match"]'); await (await p.$$('[data-win]'))[0].click(); }
-    matches++; await p.click('[data-act="start-match"]').catch(()=>{}); await p.waitForTimeout(350); await p.click('[data-act="five-ok"][data-run="1"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(100); await p.waitForTimeout(30);
+    matches++; await p.click('[data-act="start-match"]').catch(()=>{}); await p.waitForTimeout(350); await p.click('[data-act="five-ok"][data-run="1"]',{timeout:5000}).catch(()=>{}); await p.waitForTimeout(100); await p.waitForTimeout(30);
   }
   const dt=Date.now()-t0;
   await p.waitForTimeout(2500);
