@@ -1247,3 +1247,18 @@ Test : adresse.js.
 Le trophée change de nom, pas de règle : le plus de paniers à 3 points par match, parmi les joueurs présents deux dimanches sur trois.
 - **Pourquoi** : « meilleur tireur » faisait penser à l'adresse, alors que le trophée compte les paniers. La carte Adresse montre à côté qui est le plus adroit à 3 points, et ce n'est pas forcément le même joueur.
 - **Pourquoi pas au pourcentage** : les tirs ratés ne sont notés que sur les matchs suivis en complet ; les paniers, eux, sont comptés partout.
+
+## Alignements à l'écran (23/12/2026)
+
+Revue de toutes les pages sur les données réelles, à 360 et 412 px de large. Ce qui a été corrigé, et la règle à garder :
+- **Podium de l'accueil** : les marches sont plus hautes (56, 44 et 34 px) et la médaille est centrée dedans. Elle ne dépasse plus.
+- **Listes à icône** (trophées, joueurs du mois, duos, récompenses du jour) : la colonne de l'icône a une largeur fixe, tous les textes partent du même bord. Une valeur longue à droite passe en plus petit ; « 2,2 / match » s'écrit « 2,2 » avec « par match » dessous.
+- **Tuiles d'une même rangée** : libellé, chiffre et détail sont sur les mêmes lignes, même quand un libellé tient sur deux lignes. Les colonnes ont toutes la même largeur.
+- **Ladder** : la ligne de détail passe à la ligne au lieu d'être coupée par des points de suspension.
+- **Tableau de marque** : les deux scores restent à la même hauteur quand un nom d'équipe tient sur deux lignes (« Sans chasuble »).
+- **Profil** : le libellé « Rendement » du radar n'est plus rogné à gauche.
+- **Réglages** : les cases à cocher restent à côté de leur texte, les habillages ont tous la même mise en ligne, deux champs voisins sont alignés par le bas.
+- **Accueil du bureau** : le bouton « Détail » est à droite de la ligne « Dernier dimanche » ; « Déconnexion » et « Sauvegarde JSON » sont sur une rangée à eux ; les cinq raccourcis de la prochaine séance ont leurs icônes sur la même ligne.
+- **Pas touché, volontairement** : les étiquettes penchées du mur de la saison (c'est le style « affichage »), et la grille des actions d'un joueur à la table (3, 3, 2, 2, 3, 1 boutons par rangée), pour ne pas changer les habitudes des marqueurs en cours de saison.
+
+Test : alignements.js.
