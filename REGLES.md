@@ -1189,3 +1189,15 @@ L'appli tenait dans un seul fichier de 4 200 lignes. Elle est maintenant rangée
 - **Ajouter un morceau** : créer un fichier numéroté dans le bon dossier ; `build.py` le prend tout seul.
 - **Toujours** : modifier `src/`, jamais `index.html`, puis lancer `python3 build.py`.
 
+## Éditions spéciales (23/12/2026)
+
+Un décor d'un jour, posé par-dessus l'habillage de la saison. Peu nombreuses et datées, pour qu'elles gardent leur effet.
+- **Édition des fêtes** : du 24 décembre au 2 janvier, chaque année, toute seule.
+- **Sur les images partagées** (affiche, détail, fiche, cartes, ladder, mur, mois, mi-saison, carte de tirs) : un double liseré doré, une lueur dorée en haut et en bas, des éclats dans les marges, une étoile dans chaque coin et une étiquette « Édition des fêtes » en haut. Le décor est dessiné en dernier, dans les marges : aucun chiffre n'est recouvert.
+- **Quelle date décide** : une image qui raconte une séance suit la date de la séance (l'affiche du 27/12 est décorée, celle du 20/12 ne l'est pas, même refaite plus tard). Les autres images suivent le jour où elles sont faites.
+- **Sur l'accueil** : une seule ligne dorée sous l'en-tête. Ce n'est pas une carte. Elle n'apparaît pas pour le marqueur.
+- **Ce qui ne change pas** : les couleurs et les polices de l'habillage, les couleurs qui portent un sens (chasubles, hausses et baisses, podiums), la table de marque, les stats.
+- **Réglages du bureau** : une case pour couper l'édition pour tout le monde, et « Essayer ici » pour la voir sur son téléphone hors période.
+- **Ajouter une édition** : une ligne dans `FETES` (dates, nom, deux couleurs) dans `src/js/13b-editions-speciales.js`.
+- Test : fetes.js. Les autres tests ne voient jamais l'édition, pour donner le même résultat toute l'année.
+

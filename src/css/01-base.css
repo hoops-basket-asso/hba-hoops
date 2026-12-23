@@ -136,8 +136,7 @@ table.advt{width:100%;border-collapse:collapse;font-size:14px}table.advt th{font
 .muted{color:var(--muted)} .small{font-size:14px} .center{text-align:center}
 .empty{padding:28px 16px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:var(--r)}
 /* Édition spéciale : une ligne sur l'accueil, pas une carte */
-.fete-strip{text-align:center;font:700 12px/1 var(--body,inherit);letter-spacing:.16em;text-transform:uppercase;color:var(--fc);padding:7px 10px;margin:-4px 0 10px;border:1px solid color-mix(in srgb,var(--fc) 45%,transparent);border-radius:99px;background:color-mix(in srgb,var(--fc) 9%,transparent)}
-:root[data-theme="light"] .fete-strip{color:color-mix(in srgb,var(--fc) 55%,#3A2A00)}
+.fete-strip{text-align:center;font:800 13px/1 var(--body,inherit);letter-spacing:.16em;text-transform:uppercase;color:#2A1E00;padding:10px 12px;margin:-4px 0 12px;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 55%,#fff),var(--fc));box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 22%,transparent),0 6px 22px color-mix(in srgb,var(--fc) 28%,transparent)}
 /* Écrans de chargement : la forme de la page en gris, le temps que les données arrivent */
 .sk{display:block;flex:none;border-radius:8px;background:linear-gradient(100deg,color-mix(in srgb,var(--fg) 9%,var(--panel)) 0 40%,color-mix(in srgb,var(--fg) 18%,var(--panel)) 50%,color-mix(in srgb,var(--fg) 9%,var(--panel)) 60% 100%);background-size:220% 100%;animation:skmove 1.5s linear infinite}
 .sk.c{border-radius:50%}.sk.g{flex:1;min-width:0}
