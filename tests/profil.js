@@ -30,7 +30,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
  await p.evaluate(id=>{ const h=window.__hs; h.S.sheet={type:'detail',pid:id}; h.render(); },g.A[0]); await p.waitForTimeout(400);
  await p.click('#ficheTabs [data-id="profile"]'); await p.waitForTimeout(400);
  E(await p.$('#profOk'),'2 le joueur est classé'); E((await p.$$('.prlab')).length===6,'2 six axes au radar');
- const keys=await p.textContent('#profKeys'); E(/Points par tir/.test(keys)&&!/Adresse réelle/.test(keys)&&/adresse \d+\/\d+/.test(keys)&&/Points pour 10 min/.test(keys)&&/Paniers sur passe/.test(keys)&&/Je me sers moi-même/.test(keys),'2 quatre chiffres clés');
+ const keys=await p.textContent('#profKeys'); E(/Points par tir/.test(keys)&&!/Adresse réelle/.test(keys)&&/Points pour 10 min/.test(keys)&&/Paniers sur passe/.test(keys)&&!/Je me sers moi-même/.test(keys)&&(await p.$$('#profKeys>div')).length===4,'2 quatre chiffres clés, sans « Je me sers moi-même »'); { const ad=(await p.textContent('#profAdr')).replace(/\s+/g,' '); /* A[0] : 16 paniers à 2 points sur 24 tentés, 8 à 3 points sur 8 */ E(/^\s*75 %Adresse24 tirs réussis sur 32/.test(ad)&&/2 pts 16\/24 · 67 %/.test(ad)&&/3 pts 8\/8$/.test(ad.trim()),'2 tuile Adresse : pourcentage simple, décompte, 2 et 3 points, pas de pourcentage sous 10 tirs : '+ad); }
  { const v=await p.textContent('#profVerdict'); E(/Point fort : la marque/.test(v)&&!/volume/.test(v),'2 point fort : la marque, et jamais le volume : '+v); const k=await p.textContent('#profKeys'); E(/groupe : \d,\d\d/.test(k)&&/groupe : \d+,\d/.test(k)&&!/pts sur le groupe/.test(k),'2 chaque chiffre clé donne la valeur du groupe : '+k.replace(/\s+/g,' ')); E(/de ses \d+ paniers|pas encore de panier|son seul panier/.test(k),'2 paniers sur passe : le décompte est écrit'); }
  await p.click('.prlab[data-id="ad"]'); await p.waitForTimeout(400); E(/Rendement · \d+/.test(await p.textContent('#profAx'))&&/par tir \(groupe : \d,\d\d\)/.test(await p.textContent('#profAx'))&&/tirs réussis sur \d+, soit \d+ %/.test(await p.textContent('#profAx')),'3 toucher un axe montre ses chiffres : '+(await p.textContent('#profAx')));
  E(await p.$('#profZones'),'3 la carte des zones est là (plus de 8 tirs placés)');
@@ -46,7 +46,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
  } E(await p.$('#profGloss'),'3 le glossaire est là');
  // « Je me sers moi-même » : A[3] prend un rebond offensif sur son propre tir raté à chaque match
  await p.evaluate(id=>{ const h=window.__hs; h.S.sheet={type:'detail',pid:id,tab:'profile'}; h.render(); },g.A[3]); await p.waitForTimeout(300);
- E(/^8/.test((await p.textContent('#profKeys .fun b')).trim()),'4 « Je me sers moi-même » = 8 : '+(await p.textContent('#profKeys .fun b')));
+ await p.click('.prlab[data-id="rb"]'); await p.waitForTimeout(300); { const t=await p.textContent('#profAx'); E(/Je me sers moi-même » : 8 rebonds pris sur son propre tir raté/.test(t),'4 « Je me sers moi-même » = 8, à lire sous l\'axe Rebond : '+t); }
  // pas classé : un joueur sans match complet
  const other=await p.evaluate(()=>{ const h=window.__hs; return Object.keys(h.S.players).find(id=>!h.profAll().R[id]); });
  await p.evaluate(id=>{ const h=window.__hs; h.S.sheet={type:'detail',pid:id,tab:'profile'}; h.render(); },other); await p.waitForTimeout(300);
