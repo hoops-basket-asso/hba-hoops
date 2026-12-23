@@ -1225,10 +1225,16 @@ Une phrase tirée d'un chiffre doit rester vraie quand on regarde le chiffre. R�
 Un classement d'honneur, à côté des trophées officiels. Pas de trophée, pas de médaille : la liste des récompenses votée par le bureau ne change pas.
 - **Les cinq distinctions** : le plus adroit (30 tirs tentés), le plus adroit à 3 points (20 tirs à 3 points), dans la raquette (15 tirs), à mi-distance (15 tirs), et le meilleur rebondeur (rebonds pour 10 minutes, 10 matchs suivis en complet).
 - **Ouverture** : une distinction ne s'ouvre que lorsque 5 joueurs réguliers atteignent son volume minimum. En dessous, un seul tir ferait changer le nom. Fermée, elle affiche combien de joueurs sont qualifiés.
-- **Régulier** : le même quota de présence que les trophées (`AW_PRES`, un dimanche sur deux). Un seul réglage pour les deux.
+- **Régulier : deux dimanches sur trois (décision du 23/12/2026).** Pour récompenser la régularité, il faut avoir joué au moins deux dimanches sur trois pour prétendre à une distinction ou à un trophée de spécialité (meilleur marqueur, meilleur passeur, meilleur tireur à 3 points). Avant, c'était un sur deux. Un seul réglage (`AW_PRES`). Le classement reste à la moyenne par match : le quota récompense la présence, la moyenne récompense le niveau.
+  - Le quota grandit avec la saison : un joueur peut sortir d'une course en manquant un dimanche, sans avoir moins bien joué.
+  - **Le MVP et le ladder ne changent pas** : le MVP reste le n° 1 du ladder, et le ladder garde son seuil d'un dimanche sur deux.
 - **Base** : les matchs suivis en complet, comme le profil. Raquette et mi-distance : les tirs dont la zone a été notée.
 - **Égalité** : à pourcentage égal, celui qui a tenté le plus de tirs passe devant.
 - **Où** : Stats, vue Saison, onglet Trophées, sous les trophées et le joueur du mois.
 - **Totaux et moyennes** : dans les Récompenses de la saison, les lignes qui comptent des totaux s'appellent « Le plus de points au total » et « Le plus de passes au total ». « Meilleur marqueur » et « Meilleur passeur » restent les noms des trophées, qui se jouent à la moyenne par match.
+- **Les annonces** :
+  - **Film du dimanche** : quand un joueur prend une première place (distinction ouverte, ou meilleur marqueur, passeur, tireur à 3 points), une page le lui dit, juste avant le ladder. S'il en cède une, c'est dit sur la même page, ou sur une page « à reprendre » s'il n'a rien pris. Rien à annoncer : pas de page.
+  - **Mi-saison** : les distinctions ouvertes rejoignent « les autres courses », sur l'image et dans l'appli.
+  - Rien en permanence sur l'accueil.
 - Test : distinctions.js.
 
