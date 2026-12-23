@@ -1206,3 +1206,15 @@ Un décor d'un jour, posé par-dessus l'habillage de la saison. Peu nombreuses e
 - **Ajouter une édition** : une ligne dans `FETES` (dates, nom, deux couleurs) dans `src/js/13b-editions-speciales.js`.
 - Test : fetes.js. Les autres tests ne voient jamais l'édition, pour donner le même résultat toute l'année.
 
+## Cohérence des chiffres commentés (23/12/2026)
+
+Une phrase tirée d'un chiffre doit rester vraie quand on regarde le chiffre. Règles posées après une revue de la fiche joueur.
+- **Zones de tir** : les cinq zones se rangent en trois distances, raquette, mi-distance et 3 points (corners, 45°, axe). La phrase compare ces trois distances, jamais les cinq zones une à une. « Surtout » demande 10 points d'écart avec la distance suivante ; sinon « ses tirs se partagent entre… » ou « des tirs de partout ». La carte dit sur combien de tirs elle porte (ceux dont la zone a été notée) et combien il y en a en tout.
+- **Couleur d'une zone** : elle juge ce que rapporte un tir, pas le pourcentage brut. Vert à 1 point par tir ou plus (50 % à 2 points, 33 % à 3 points), orange à partir de 0,67, rouge en dessous. La phrase de la carte « Mes tirs » suit la même règle.
+- **Comparaison au groupe** : on écrit la valeur du groupe (« groupe : 36 % »), pas un écart sans unité.
+- **Petits nombres** : « marque surtout sur passe » ou « se crée surtout ses tirs » demande 5 paniers et un écart net (60 % ou 40 %). En dessous, le décompte est écrit et suivi de « trop peu pour conclure ».
+- **Point fort, à travailler** : un point fort est au-dessus de 60, un point à travailler en dessous de 40. Les égalités sont toutes citées. Le volume de jeu décrit un style (balles perdues comprises) : il reste sur le radar, mais n'est jamais cité comme point fort ni à travailler.
+- **Base de calcul** : le profil porte sur les matchs suivis en complet, « Son jeu » sur tous les matchs. Le profil le dit, car les deux onglets peuvent afficher des chiffres différents pour une même idée.
+- **Phrases neutres** : pas de « il » pour parler d'un joueur ou d'une joueuse.
+- **Pas de nom de couleur dans un texte** : les légendes disent « partie colorée » ou « gros point », puisque la couleur change avec l'habillage.
+
