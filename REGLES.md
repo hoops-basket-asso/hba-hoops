@@ -1215,6 +1215,7 @@ Une phrase tirée d'un chiffre doit rester vraie quand on regarde le chiffre. R�
 - **Petits nombres** : « marque surtout sur passe » ou « se crée surtout ses tirs » demande 5 paniers et un écart net (60 % ou 40 %). En dessous, le décompte est écrit et suivi de « trop peu pour conclure ».
 - **Point fort, à travailler** : un point fort est au-dessus de 60, un point à travailler en dessous de 40. Les égalités sont toutes citées. Le volume de jeu décrit un style (balles perdues comprises) : il reste sur le radar, mais n'est jamais cité comme point fort ni à travailler.
 - **Base de calcul** : le profil porte sur les matchs suivis en complet, « Son jeu » sur tous les matchs. Le profil le dit, car les deux onglets peuvent afficher des chiffres différents pour une même idée.
+- **Une seule adresse** : partout, l'adresse est le pourcentage simple, tirs réussis sur tirs tentés. L'ancienne « adresse réelle » du profil (formule avec les lancers et un coefficient) est remplacée par les **points par tir** : points marqués sur ses tirs, divisés par ses tirs tentés. L'axe du radar s'appelle « Rendement ». Les lancers francs gardent leur propre décompte (réussis/tentés).
 - **Phrases neutres** : pas de « il » pour parler d'un joueur ou d'une joueuse.
 - **Pas de nom de couleur dans un texte** : les légendes disent « partie colorée » ou « gros point », puisque la couleur change avec l'habillage.
 
