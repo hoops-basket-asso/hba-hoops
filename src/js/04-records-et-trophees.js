@@ -72,6 +72,8 @@ function teamOfDay(sess){ const ss=sessionStats(sess); const tr=teamRank(ss); if
 function todCounts(sessions){ const c={}; for(const s of sessions){ const t=teamOfDay(s); if(!t) continue; const ss=sessionStats(s); const ids=new Set([...(s.teams[t].players||[]),...s.matches.flatMap(m=>['home','away'].filter(k=>m[k]===t&&m.roster&&m.roster[k]).flatMap(k=>m.roster[k]))]); ids.forEach(id=>{ if(ss.pl[id]&&ss.pl[id].gp>0) c[id]=(c[id]||0)+1; }); } return c; }
 // La course aux trophées se clôt à une date (réglage du bureau ; pour 2026-2027 : le dimanche 4 juillet 2027 inclus). Les dimanches suivants comptent pour le ladder, les records et les paliers, plus pour les trophées.
 // Après la clôture, le bureau proclame les lauréats : le palmarès est alors figé (config.awardsLock) et ne change plus, même si une saisie est corrigée ensuite.
+// AW_PRES : la part des dimanches qu'il faut avoir joués pour prétendre à un trophée ou à une distinction (un sur deux). Un seul réglage pour les deux.
+const AW_PRES=1/2;
 const AWARDS_END0={'2026-09-01':'2027-07-04'}, AW_ANNOUNCE=21;
 function awardsEnd(){ const c=S.config.awardsEnd; if(c==='none') return null; return c||AWARDS_END0[seasonBounds().start]||null; }
 function awardsLock(){ const l=S.config.awardsLock; return l&&l.season===seasonBounds().start?l:null; }
@@ -100,7 +102,7 @@ function seasonAwardsRaw(sess,n){ const b=seasonBounds();
     let tb=null; if(c[1]&&c[1].q===c[0].q&&cmp(c[0],c[1])!==0){ const i=AW_TB.findIndex((f,i)=>c[0].t[i]!==c[1].t[i]); tb=`départage : ${AW_TB[i][1]} (${AW_TB[i][2](c[0].t[i])} contre ${AW_TB[i][2](c[1].t[i])} pour ${pfirst(c[1].r.id)})`; }
     return {pid:c[0].r.id,value:fmt(c[0]),v:c[0].v,tb,ties:c.filter(x=>cmp(c[0],x)===0).slice(1).map(x=>x.r.id),runner:c[1]?{pid:c[1].r.id,value:fmt(c[1])}:null,top:c.slice(0,5).map(x=>({pid:x.r.id,value:fmt(x),v:x.v}))}; };
   const list=[];
-  const minPres=Math.ceil(n/2);
+  const minPres=Math.ceil(n*AW_PRES);
   const A=k=>AWARDS.find(a=>a.k===k); const minG=seasonMin(rows); const reg=r=>r.sessions>=minPres&&r.gp>=minG;
   { const el=rows.filter(reg); const N=noteParts(el,n); list.push({...A('mvp'),w:pick(r=>!!N[r.id],r=>N[r.id].note,x=>`note ${noteLabel(x.v)}`,0.1)}); }
   list.push({...A('scorer'),w:pick(r=>reg(r)&&r.pts>0,r=>r.pts/r.gp,x=>`${fmt1(x.v)} pts par match (${x.r.pts} pts en ${x.r.gp} matchs)`,0.1)});

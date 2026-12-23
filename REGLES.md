@@ -1220,3 +1220,15 @@ Une phrase tirée d'un chiffre doit rester vraie quand on regarde le chiffre. R�
 - **Phrases neutres** : pas de « il » pour parler d'un joueur ou d'une joueuse.
 - **Pas de nom de couleur dans un texte** : les légendes disent « partie colorée » ou « gros point », puisque la couleur change avec l'habillage.
 
+## Distinctions de la saison (23/12/2026)
+
+Un classement d'honneur, à côté des trophées officiels. Pas de trophée, pas de médaille : la liste des récompenses votée par le bureau ne change pas.
+- **Les cinq distinctions** : le plus adroit (30 tirs tentés), le plus adroit à 3 points (20 tirs à 3 points), dans la raquette (15 tirs), à mi-distance (15 tirs), et le meilleur rebondeur (rebonds pour 10 minutes, 10 matchs suivis en complet).
+- **Ouverture** : une distinction ne s'ouvre que lorsque 5 joueurs réguliers atteignent son volume minimum. En dessous, un seul tir ferait changer le nom. Fermée, elle affiche combien de joueurs sont qualifiés.
+- **Régulier** : le même quota de présence que les trophées (`AW_PRES`, un dimanche sur deux). Un seul réglage pour les deux.
+- **Base** : les matchs suivis en complet, comme le profil. Raquette et mi-distance : les tirs dont la zone a été notée.
+- **Égalité** : à pourcentage égal, celui qui a tenté le plus de tirs passe devant.
+- **Où** : Stats, vue Saison, onglet Trophées, sous les trophées et le joueur du mois.
+- **Totaux et moyennes** : dans les Récompenses de la saison, les lignes qui comptent des totaux s'appellent « Le plus de points au total » et « Le plus de passes au total ». « Meilleur marqueur » et « Meilleur passeur » restent les noms des trophées, qui se jouent à la moyenne par match.
+- Test : distinctions.js.
+
