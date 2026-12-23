@@ -11,6 +11,13 @@ const { chromium } = require('playwright'); const fs=require('fs');
  // le calendrier
  const cal=await p.evaluate(()=>{ const f=window.__hs.feteOf; return ['2026-12-23','2026-12-24','2026-12-27','2026-12-31','2027-01-02','2027-01-03','2027-06-15'].map(d=>(f(d)||{}).k||''); });
  E(JSON.stringify(cal)===JSON.stringify(['','fetes','fetes','fetes','fetes','','']),'calendrier du 24/12 au 02/01 : '+JSON.stringify(cal));
+ // les trois autres éditions suivent le calendrier du club : de 2 jours avant à 4 jours après le rendez-vous
+ const ev=await p.evaluate(()=>{ const h=window.__hs,S=h.S,f=d=>(h.feteOf(d)||{}).k||''; const add=(iso,n)=>{ const t=new Date(iso+'T12:00:00'); t.setDate(t.getDate()+n); return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); };
+   const keep={mid:S.config.midSeason,end:S.config.awardsEnd,ses:S.sessions}; S.config.midSeason='2027-02-21'; S.config.awardsEnd='2027-07-04'; S.sessions={a:{id:'a',date:'2026-09-13',status:'closed',matches:[]},b:{id:'b',date:'2026-09-20',status:'closed',matches:[]}};
+   const out={mid:[-3,-2,0,4,5].map(n=>f(add('2027-02-21',n))),end:[-3,-2,0,4,5].map(n=>f(add('2027-07-04',n))),first:[-3,-2,0,4,5,7].map(n=>f(add('2026-09-13',n)))};
+   S.config.midSeason='none'; out.none=f('2027-02-21'); S.config.fete=false; S.config.midSeason='2027-02-21'; out.off=f('2027-02-21'); delete S.config.fete; S.config.midSeason=keep.mid; S.config.awardsEnd=keep.end; if(keep.mid===undefined) delete S.config.midSeason; if(keep.end===undefined) delete S.config.awardsEnd; S.sessions=keep.ses; return out; });
+ E(JSON.stringify(ev.mid)===JSON.stringify(['','mi','mi','mi','']),'mi-saison : '+JSON.stringify(ev.mid)); E(JSON.stringify(ev.end)===JSON.stringify(['','finale','finale','finale','']),'finale : '+JSON.stringify(ev.end));
+ E(JSON.stringify(ev.first)===JSON.stringify(['','reprise','reprise','reprise','','']),'reprise (première séance, pas la deuxième) : '+JSON.stringify(ev.first)); E(ev.none===''&&ev.off==='','pas de mi-saison prévue ou éditions coupées : rien '+JSON.stringify([ev.none,ev.off]));
  // les images : celle d'une séance suit la date de la séance
  const img=await p.evaluate(async()=>{ const h=window.__hs,S=h.S; const s=Object.values(S.sessions).filter(x=>x.status==='closed').sort((a,b)=>a.date<b.date?1:-1)[0]; const d0=s.date;
    const gold=c=>{ const x=c.getContext('2d'); let n=0; const d=x.getImageData(8,Math.round(c.height/2)-40,8,80).data; for(let i=0;i<d.length;i+=4) if(Math.abs(d[i]-233)<26&&Math.abs(d[i+1]-196)<26&&Math.abs(d[i+2]-106)<40) n++; return n; };
@@ -22,8 +29,8 @@ const { chromium } = require('playwright'); const fs=require('fs');
  // l'accueil : une ligne en aperçu, rien sinon ; le réglage et son bouton d'essai
  const strip=async()=>p.evaluate(()=>{ const h=window.__hs; h.S.sheet=null; h.S.view='home'; h.render(); const e=document.getElementById('feteStrip'); return e?e.textContent.replace(/\s+/g,' ').trim():''; });
  await p.evaluate(()=>localStorage.setItem('hs-fete-preview','off')); E(await strip()==='','hors édition : pas de ligne sur l\'accueil');
- await p.evaluate(()=>{ const h=window.__hs; h.S.view='settings'; h.render(); }); await p.waitForTimeout(300); E(await p.$('#cfFeteOn')&&await p.isChecked('#cfFeteOn'),'réglage présent et actif par défaut');
- await p.evaluate(()=>localStorage.removeItem('hs-fete-preview')); await p.click('[data-act="fete-try"]'); await p.waitForTimeout(300); E(/Édition des fêtes/.test(await strip()),'« Essayer ici » : la ligne apparaît sur l\'accueil'); E(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'pas de défilement horizontal');
- await p.evaluate(()=>{ const h=window.__hs; h.S.view='settings'; h.render(); }); await p.waitForTimeout(300); await p.click('[data-act="fete-try"]'); await p.waitForTimeout(300); E(await p.evaluate(()=>!localStorage.getItem('hs-fete-preview')),'second appui : aperçu arrêté');
- await b.close(); if(errs.length){ console.log('ECHECS:\n- '+errs.join('\n- ')); process.exit(1); } console.log('OK fetes : calendrier, images de la séance, réglage du bureau, ligne de l\'accueil');
+ await p.evaluate(()=>{ const h=window.__hs; h.S.view='settings'; h.render(); }); await p.waitForTimeout(300); E(await p.$('#cfFeteOn')&&await p.isChecked('#cfFeteOn'),'réglage présent et actif par défaut'); E((await p.$$('[data-act="fete-try"]')).length===4,'quatre éditions listées dans les réglages');
+ await p.evaluate(()=>localStorage.removeItem('hs-fete-preview')); await p.click('[data-act="fete-try"][data-id="fetes"]'); await p.waitForTimeout(300); E(/Édition des fêtes/.test(await strip()),'« Essayer ici » : la ligne apparaît sur l\'accueil'); E(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'pas de défilement horizontal');
+ await p.evaluate(()=>{ const h=window.__hs; h.S.view='settings'; h.render(); }); await p.waitForTimeout(300); await p.click('[data-act="fete-try"][data-id="fetes"]'); await p.waitForTimeout(300); E(await p.evaluate(()=>!localStorage.getItem('hs-fete-preview')),'second appui : aperçu arrêté');
+ await b.close(); if(errs.length){ console.log('ECHECS:\n- '+errs.join('\n- ')); process.exit(1); } console.log('OK fetes : quatre éditions, calendrier, images de la séance, réglage du bureau, bandeau de l\'accueil');
 })();

@@ -1193,11 +1193,16 @@ L'appli tenait dans un seul fichier de 4 200 lignes. Elle est maintenant rangée
 
 Un décor d'un jour, posé par-dessus l'habillage de la saison. Peu nombreuses et datées, pour qu'elles gardent leur effet.
 - **Édition des fêtes** : du 24 décembre au 2 janvier, chaque année, toute seule.
+- **Trois autres éditions (23/12/2026)**, calées sur le calendrier du club, de 2 jours avant à 4 jours après le rendez-vous :
+  - **Reprise** (bleu clair) : la première séance de la saison, ou la prochaine séance annoncée si la saison n'a pas commencé.
+  - **Mi-saison** (argent) : le dimanche de mi-saison choisi dans les réglages. Pas de mi-saison prévue, pas d'édition.
+  - **Finale** (or, confettis aux quatre couleurs du club) : la date de fin des trophées.
+  - Quatre éditions par saison au plus. Les fêtes passent avant les autres si deux périodes se touchent.
 - **Sur les images partagées** (affiche, détail, fiche, cartes, ladder, mur, mois, mi-saison, carte de tirs) : un double liseré doré, une lueur dorée en haut et en bas, des éclats dans les marges, une étoile dans chaque coin et une étiquette « Édition des fêtes » en haut. Le décor est dessiné en dernier, dans les marges : aucun chiffre n'est recouvert.
 - **Quelle date décide** : une image qui raconte une séance suit la date de la séance (l'affiche du 27/12 est décorée, celle du 20/12 ne l'est pas, même refaite plus tard). Les autres images suivent le jour où elles sont faites.
 - **Sur l'accueil** : une seule ligne dorée sous l'en-tête. Ce n'est pas une carte. Elle n'apparaît pas pour le marqueur.
 - **Ce qui ne change pas** : les couleurs et les polices de l'habillage, les couleurs qui portent un sens (chasubles, hausses et baisses, podiums), la table de marque, les stats.
-- **Réglages du bureau** : une case pour couper l'édition pour tout le monde, et « Essayer ici » pour la voir sur son téléphone hors période.
+- **Réglages du bureau** : une case pour couper toutes les éditions pour tout le monde, et un « Essayer ici » par édition pour la voir sur son téléphone hors période.
 - **Ajouter une édition** : une ligne dans `FETES` (dates, nom, deux couleurs) dans `src/js/13b-editions-speciales.js`.
 - Test : fetes.js. Les autres tests ne voient jamais l'édition, pour donner le même résultat toute l'année.
 
