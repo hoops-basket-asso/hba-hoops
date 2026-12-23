@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-22 15:20';</script>
+window.HS_VERSION = '2026-12-23 09:33';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -317,6 +317,9 @@ table.advt{width:100%;border-collapse:collapse;font-size:14px}table.advt th{font
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block;background:var(--tc,var(--line));box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25)}
 .muted{color:var(--muted)} .small{font-size:14px} .center{text-align:center}
 .empty{padding:28px 16px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:var(--r)}
+/* Édition spéciale : une ligne sur l'accueil, pas une carte */
+.fete-strip{text-align:center;font:700 12px/1 var(--body,inherit);letter-spacing:.16em;text-transform:uppercase;color:var(--fc);padding:7px 10px;margin:-4px 0 10px;border:1px solid color-mix(in srgb,var(--fc) 45%,transparent);border-radius:99px;background:color-mix(in srgb,var(--fc) 9%,transparent)}
+:root[data-theme="light"] .fete-strip{color:color-mix(in srgb,var(--fc) 55%,#3A2A00)}
 /* Écrans de chargement : la forme de la page en gris, le temps que les données arrivent */
 .sk{display:block;flex:none;border-radius:8px;background:linear-gradient(100deg,color-mix(in srgb,var(--fg) 9%,var(--panel)) 0 40%,color-mix(in srgb,var(--fg) 18%,var(--panel)) 50%,color-mix(in srgb,var(--fg) 9%,var(--panel)) 60% 100%);background-size:220% 100%;animation:skmove 1.5s linear infinite}
 .sk.c{border-radius:50%}.sk.g{flex:1;min-width:0}
@@ -1767,7 +1770,8 @@ function vSettings(){ if(!S.unlocked) return bureauLocked(); const c=S.config; c
   <label class="small muted" style="display:block;margin-top:10px">Couleur des fiches <span style="font-weight:500">· avec l'habillage Orange seulement ; les autres habillages ont leur propre couleur</span></label><div class="row" style="gap:8px;margin-top:6px" id="cfSkins">${Object.entries(SKINS).map(([k,v])=>`<label class="skin"><input type="radio" name="cfSkin" value="${k}" ${(c.skin||'braise')===k?'checked':''}><i style="background:${v[1]}"></i>${v[0]}</label>`).join('')}</div>
   <div id="cfKits" style="margin-top:14px"><label class="small muted" style="display:block">Habillage de la saison <span style="font-weight:500">· couleurs, polices et texture de l'appli pour tout le monde. La structure ne change pas.</span></label>
   ${(()=>{ const cur=KITS[c.kit]?c.kit:'auto', au=kitAutoNow(), pv=kitPreview(); const row=(k,t,sub,col)=>`<div class="row kitrow" style="gap:10px;margin-top:8px"><label class="row" style="gap:10px;flex:1;min-width:0"><input type="radio" name="cfKit" value="${k}" ${cur===k?'checked':''} style="width:auto"><span class="kitsw" style="background:${col}"></span><span style="min-width:0"><b>${t}</b><br><span class="small muted">${sub}</span></span></label>${k!=='auto'?`<button class="btn sm ghost" data-act="kit-try" data-id="${k}">${pv===k?'En aperçu':'Essayer ici'}</button>`:''}</div>`;
-    return row('auto','Automatique','Selon la saison : '+KITS[au].n+' cette saison. Puis Night Game, Playground, Parquet, à tour de rôle.',KITS[au].c)+Object.entries(KITS).map(([k,v])=>row(k,v.n,v.s,v.c)).join('')+`<p class="small muted" style="margin:8px 0 0">« Essayer ici » change l'habillage sur ce téléphone seulement, le temps de juger. Les images partagées (affiches, débrief) suivront à l'étape suivante.</p>`; })()}</div>
+    return row('auto','Automatique','Selon la saison : '+KITS[au].n+' cette saison. Puis Night Game, Playground, Parquet, à tour de rôle.',KITS[au].c)+Object.entries(KITS).map(([k,v])=>row(k,v.n,v.s,v.c)).join('')+`<p class="small muted" style="margin:8px 0 0">« Essayer ici » change l'habillage sur ce téléphone seulement, le temps de juger. Les images partagées (affiches, débrief) suivent l'habillage.</p>`; })()}</div>
+  <div id="cfFete" style="margin-top:14px"><label class="small muted" style="display:block">Éditions spéciales <span style="font-weight:500">· un décor d'un jour sur les images partagées et une ligne sur l'accueil. Rien d'autre ne change.</span></label><div class="row" style="gap:10px;margin-top:8px"><label class="row" style="gap:10px;flex:1;min-width:0"><input type="checkbox" id="cfFeteOn" ${c.fete===false?'':'checked'} style="width:auto"><span style="min-width:0"><b>Édition des fêtes</b><br><span class="small muted">Du 24 décembre au 2 janvier, toute seule.</span></span></label><button class="btn sm ghost" data-act="fete-try" data-id="fetes">${fetePreview()==='fetes'?'En aperçu':'Essayer ici'}</button></div></div>
   <label class="small muted" style="display:block;margin-top:10px">Ligne « bureau » affichée à tous sur l'accueil</label><input id="cfBureau" value="${esc(c.bureau||'')}" placeholder="Bureau : Claude N. (président), Stéphane T. et Wilfried SN (vice-présidents)">
   <button class="btn primary" style="width:100%;margin-top:12px" data-act="config-save">Enregistrer</button></div>
   <div class="card"><div class="row"><h2 class="grow">Postes des joueurs</h2><button class="btn sm ghost" data-act="pos-toggle">${S.posOpen?'Replier':'Ouvrir'}</button></div><p class="muted small">Facultatif. Sert aux prix par famille et à la formation des équipes (lettre à côté du nom, répartition « Au hasard » équilibrée par poste). Un tap enregistre.</p>
@@ -2379,7 +2383,7 @@ function slowNote(){ return S._slow&&!Object.keys(S.players).length&&!Object.key
 function vHome(){
   const live=Object.values(S.sessions).filter(s=>s.status==='live').sort((a,b)=>a.date<b.date?1:-1)[0];
   const past=Object.values(S.sessions).filter(s=>s.status==='closed').sort((a,b)=>a.date<b.date?1:-1);
-  let h='';
+  let h=S.scorer?'':feteStrip();
   if(!S.loaded) h+=loadSkel('home'); h+=slowNote();
   if(S.loaded&&!S.scorer&&!Object.values(S.sessions).some(x=>x.status==='live')) h+=potmHero();
   const guest=guestOn();
@@ -3971,6 +3975,34 @@ function tone(freq,ms,type,vol){ const a=actx(); if(!a) return; try{ const o=a.c
 function tick(){ tone(1200,80,'square',.12); }
 function buzzer(){ tone(180,1300,'sawtooth',.6); tone(240,1300,'square',.3); try{ navigator.vibrate&&navigator.vibrate([400,100,400]); }catch(e){} }
 
+// ---------- éditions spéciales : un décor d'un jour, posé par-dessus l'habillage de la saison ----------
+// Peu nombreuses et datées. Elles ne touchent ni aux couleurs qui portent un sens (chasubles, hausses et baisses, podiums),
+// ni aux polices, ni à la table de marque. Les images à partager reçoivent un liseré, quelques éclats et une étiquette ; l'accueil, une ligne discrète.
+const FETES=[{k:'fetes',from:'12-24',to:'01-02',label:'Édition des fêtes',col:'#E9C46A',col2:'#FFF1C2'}];
+function fetePreview(){ try{ return localStorage.getItem('hs-fete-preview')||''; }catch(e){ return ''; } }
+function feteOf(d){ const pv=fetePreview(); if(pv) return FETES.find(f=>f.k===pv)||null; if((S.config||{}).fete===false) return null;
+  const n=new Date(), md=(typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d:n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')).slice(5);
+  return FETES.find(f=>f.from<=f.to?(md>=f.from&&md<=f.to):(md>=f.from||md<=f.to))||null; }
+// Le décor d'une image : dessiné à la fin, dans les marges, pour ne recouvrir aucun chiffre.
+function feteDeco(c,d){ const f=feteOf(d); if(!f||!c||!c.getContext||c._fete) return c; c._fete=f.k; const x=c.getContext('2d'), W=c.width, H=c.height, u=W/1080; x.save();
+  const star=(cx,cy,r,a)=>{ x.globalAlpha=a; x.fillStyle=f.col2; x.beginPath(); for(let i=0;i<8;i++){ const rr=i%2?r*0.22:r, an=i*Math.PI/4-Math.PI/2; x[i?'lineTo':'moveTo'](cx+Math.cos(an)*rr,cy+Math.sin(an)*rr); } x.closePath(); x.fill(); };
+  // éclats : tirage fixe (même image, mêmes éclats), dans les deux marges et plus serrés en haut
+  let seed=20261227; const rnd=()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
+  const n=Math.round(26*H/1920)+10; for(let i=0;i<n;i++){ const side=rnd()<0.5, y=H*Math.pow(rnd(),1.7), xx=(side?8:W-50*u)+rnd()*42*u; star(xx,26*u+y*0.97,(4+rnd()*9)*u,0.28+rnd()*0.5); }
+  // liseré doré
+  x.globalAlpha=0.9; x.strokeStyle=f.col; x.lineWidth=3*u; roundRect(x,12*u,12*u,W-24*u,H-24*u,26*u); x.stroke(); x.globalAlpha=0.35; x.lineWidth=1.5*u; roundRect(x,20*u,20*u,W-40*u,H-40*u,20*u); x.stroke();
+  // étiquette accrochée en haut, au centre
+  x.globalAlpha=1; const t='✦  '+f.label.toUpperCase()+'  ✦'; x.font='700 '+Math.round(19*u)+'px '+IMG.FB; x.textAlign='center'; x.textBaseline='middle'; const tw=x.measureText(t).width+44*u, th=36*u, tx=(W-tw)/2;
+  x.fillStyle=IMG.BG; roundRect(x,tx,2*u,tw,th,th/2); x.fill(); x.strokeStyle=f.col; x.lineWidth=2*u; x.stroke(); x.fillStyle=f.col; x.fillText(t,W/2,2*u+th/2+1*u); x.textAlign='left'; x.textBaseline='alphabetic';
+  x.restore(); return c; }
+// Les images qui portent le décor, et la date qui décide : celle de la séance quand l'image en raconte une, sinon le jour où l'image est faite.
+{ const wrap=(fn,dateOf)=>async function(...a){ const c=await fn.apply(this,a); try{ return feteDeco(c,dateOf?dateOf(...a):null); }catch(e){ return c; } };
+  const sd=sid=>(S.sessions[sid]||{}).date||null;
+  heroPoster=wrap(heroPoster,s=>s&&s.date); summaryImage=wrap(summaryImage,s=>s&&s.date); ficheImage=wrap(ficheImage,(pid,sid)=>sd(sid)); myCardImage=wrap(myCardImage,(pid,sid)=>sd(sid)); featImage=wrap(featImage,c=>c&&c.s&&c.s.date);
+  ladderImage=wrap(ladderImage); wallImage=wrap(wallImage); myMonthImage=wrap(myMonthImage); midImage=wrap(midImage); shotMapImage=wrap(shotMapImage); }
+// La ligne de l'accueil : une phrase, pas une carte.
+function feteStrip(){ const f=feteOf(); return f?`<div id="feteStrip" class="fete-strip" style="--fc:${f.col}"><span aria-hidden="true">✦</span> ${esc(f.label)} <span aria-hidden="true">✦</span></div>`:''; }
+
 // ---------- actions ----------
 function startSetup(prep){ const T0={A:{name:TNAMES.A,color:'noir',players:[]},B:{name:TNAMES.B,color:'vert',players:[]},C:{name:TNAMES.C,color:'rouge',players:[]},D:{name:TNAMES.D,color:'jaune',players:[]}};
   // séance préparée dont le lancement a été annulé : on reprend ses équipes, sa formule, l'affiche du 1er match et le niveau de saisie
@@ -4134,8 +4166,9 @@ document.addEventListener('click',async ev=>{
     case 'go-tre': S.treSeg=id; go('treasury'); break;
     case 'aud-load': { try{ S.aud={days:await FB.liveViews(8),at:Date.now()}; }catch(e){ S.aud={days:[],err:(e&&e.code)||'erreur'}; } render(); break; }
     case 'visits-load': { try{ S.visits=await FB.visitStats(14); }catch(e){ S.visits=[]; toast('Lecture impossible : '+(e&&e.code||'')); } render(); break; }
+    case 'fete-try': { try{ if(localStorage.getItem('hs-fete-preview')===id){ localStorage.removeItem('hs-fete-preview'); toast('Aperçu arrêté'); } else { localStorage.setItem('hs-fete-preview',id); toast('Aperçu : édition des fêtes, sur ce téléphone seulement'); } }catch(e){} render(); break; }
     case 'kit-try': { try{ const cur=localStorage.getItem('hs-kit-preview'); if(!id||cur===id){ localStorage.removeItem('hs-kit-preview'); const u=new URL(location.href); if(u.searchParams.has('kit')){ u.searchParams.delete('kit'); history.replaceState(null,'',u.toString()); } toast('Aperçu arrêté'); } else { localStorage.setItem('hs-kit-preview',id); toast('Aperçu : '+KITS[id].n+', sur ce téléphone seulement'); } }catch(e){} render(); break; }
-    case 'config-save': { const c={...S.config,target:+$('#cfTarget').value||12,minutes:+$('#cfMin').value||9,teamFoulLimit:+$('#cfTF').value||6,fineAmount:+$('#cfFine').value||45,assists:$('#cfAst').checked,skin:(document.querySelector('input[name=cfSkin]:checked')||{}).value||S.config.skin||'braise',seasonStart:$('#cfSeason').value||S.config.seasonStart,bureau:$('#cfBureau').value.trim()}; { const kv=(document.querySelector('input[name=cfKit]:checked')||{}).value; if(kv&&KITS[kv]) c.kit=kv; else if(kv==='auto') delete c.kit; } { const cr=$('#cfRules'); if(cr){ if(cr.checked) c.rulesOn=true; else delete c.rulesOn; } } { const md=$('#cfMid'); if(md){ const v=md.value||'none'; if(v===(MID0[seasonBounds().start]||'none')) delete c.midSeason; else c.midSeason=v; } } { const ae=$('#cfAwEnd'); if(ae){ const v=ae.value||'none'; if(v===(AWARDS_END0[seasonBounds().start]||'none')) delete c.awardsEnd; else c.awardsEnd=v; } } delete c.demo; S.config=c; save('config','main',c); toast('Réglages enregistrés'); render(); break; }
+    case 'config-save': { const c={...S.config,target:+$('#cfTarget').value||12,minutes:+$('#cfMin').value||9,teamFoulLimit:+$('#cfTF').value||6,fineAmount:+$('#cfFine').value||45,assists:$('#cfAst').checked,skin:(document.querySelector('input[name=cfSkin]:checked')||{}).value||S.config.skin||'braise',seasonStart:$('#cfSeason').value||S.config.seasonStart,bureau:$('#cfBureau').value.trim()}; { const kv=(document.querySelector('input[name=cfKit]:checked')||{}).value; if(kv&&KITS[kv]) c.kit=kv; else if(kv==='auto') delete c.kit; } { const fo=$('#cfFeteOn'); if(fo){ if(fo.checked) delete c.fete; else c.fete=false; } } { const cr=$('#cfRules'); if(cr){ if(cr.checked) c.rulesOn=true; else delete c.rulesOn; } } { const md=$('#cfMid'); if(md){ const v=md.value||'none'; if(v===(MID0[seasonBounds().start]||'none')) delete c.midSeason; else c.midSeason=v; } } { const ae=$('#cfAwEnd'); if(ae){ const v=ae.value||'none'; if(v===(AWARDS_END0[seasonBounds().start]||'none')) delete c.awardsEnd; else c.awardsEnd=v; } } delete c.demo; S.config=c; save('config','main',c); toast('Réglages enregistrés'); render(); break; }
     case 'lock': if(fbMode()){ await FB.logout(); syncRole(); render(); break; } S.unlocked=false; try{localStorage.removeItem('hs-unlocked'); sessionStorage.removeItem('hs-unlocked');}catch(e){} render(); break;
     case 'local-reset': { if(!S.local) break; if(!confirm('Effacer toutes les données d\'entraînement de cet appareil (joueurs, séances) ?')) break; try{ localStorage.removeItem('hs-local'); }catch(e){} location.reload(); break; }
     case 'new-session': { const up=Object.values(S.sessions).filter(x=>x.status==='setup'&&x.date>=today()).sort((a,b)=>a.date<b.date?-1:1)[0]; startSetup(up||null); break; }
@@ -4413,7 +4446,7 @@ document.addEventListener('click',async ev=>{
   } }catch(err){ console.error(err); toast('Action impossible : '+(err&&err.message||err)); render(); }
 });
 window.addEventListener('error',e=>{ console.error(e.error||e.message); }); window.addEventListener('unhandledrejection',e=>{ console.error(e.reason); toast('Une action a échoué : '+((e.reason&&e.reason.message)||'erreur')); });
-window.__hs={S,loadSkel,imgSync,imgFonts,incPut,findIncident,playData,playPoss,kitAutoFor:KIT_AUTO,go,profAll,vxParse,vxRoster,vxGaps,minTxt,timeBoard,timeBoardSeason,teamRank,captainStats,captainAward,lvFull,heroPoster,posterFeat,sessProfile,sessNorm,normCard,entryChecks,simpleCost,whoDay,whoOn,setMe,activityData,actRank,actHead,zoneData,shotMapData,shotMapImage,corrCheck,duelData,homeDayFirst,dayPrizes,zoneStats,matchBox,ficheImage,ficheData,featCards,featImage,profLabel,shotSpots,PH:PHR,phr,mvpQ,scorePop,ladGlide,nextIcs,rulesHtml,voteCands,voteTally,midData,midDate,midSlides,midImage,playMid,midLine,seasonAwards,awardsPhase,awardsEnd,awardsSlides,playAwards,sundaysLeft,dayFacts,factPick,openFact,shotFacts,shotFactsHtml,rivalOf,wallData,wallImage,palierData,palierNew,storyData,storySlides,welcomeSlides,openStory,closeStory,playMySunday,terrainImg,monthOf,monthRecap,myMonthImage,mondayCard,welcomeCard,lastPlayed,appUrl,lvWord,noteLv,streakOf,myCardImage,noteSeries,packEnd,juneCash,recordsOf,newRecords,fiveOfDay,zoneStats,zoneCourt,audStats,duesAll,duesAlert,addMonth,mergeSession,matchId,saveSession,teamOfDay,todCounts,defRate,defOff,defLabel,comboStats,att10,winMin,impPerMatch,impLabel,impOk,ladderImage,ladderOf,seasonLadderSessions,noteParts,shareOf,duoStats,summaryImage,monthAwards,matchState,addEvent,ftReb,ftLeft,mvpOf,advVisible,advCover,ghosts,startMatch,endMatch,mergePlayers,savePlayer,nextSession,cashState,hoursUsed,sundays,saveCalendar,dayInfo,parsePasteList,matchPasteName,similarPlayers,curSession,liveMatch,elapsed,remaining,manageClock,render,startSession,startSetup,endChecks,myDetail,pointFacts,pointMonth,duesList,cashState,forecast,editionAuto,editionOf,editionText,editionImage,points,cashLog,psigAll,pident,seasonLadderSessions,aggregate,mvpScore,pname,sessionStats,potmWindow,shotLeft,setShot};
+window.__hs={S,feteOf,feteDeco,loadSkel,imgSync,imgFonts,incPut,findIncident,playData,playPoss,kitAutoFor:KIT_AUTO,go,profAll,vxParse,vxRoster,vxGaps,minTxt,timeBoard,timeBoardSeason,teamRank,captainStats,captainAward,lvFull,heroPoster,posterFeat,sessProfile,sessNorm,normCard,entryChecks,simpleCost,whoDay,whoOn,setMe,activityData,actRank,actHead,zoneData,shotMapData,shotMapImage,corrCheck,duelData,homeDayFirst,dayPrizes,zoneStats,matchBox,ficheImage,ficheData,featCards,featImage,profLabel,shotSpots,PH:PHR,phr,mvpQ,scorePop,ladGlide,nextIcs,rulesHtml,voteCands,voteTally,midData,midDate,midSlides,midImage,playMid,midLine,seasonAwards,awardsPhase,awardsEnd,awardsSlides,playAwards,sundaysLeft,dayFacts,factPick,openFact,shotFacts,shotFactsHtml,rivalOf,wallData,wallImage,palierData,palierNew,storyData,storySlides,welcomeSlides,openStory,closeStory,playMySunday,terrainImg,monthOf,monthRecap,myMonthImage,mondayCard,welcomeCard,lastPlayed,appUrl,lvWord,noteLv,streakOf,myCardImage,noteSeries,packEnd,juneCash,recordsOf,newRecords,fiveOfDay,zoneStats,zoneCourt,audStats,duesAll,duesAlert,addMonth,mergeSession,matchId,saveSession,teamOfDay,todCounts,defRate,defOff,defLabel,comboStats,att10,winMin,impPerMatch,impLabel,impOk,ladderImage,ladderOf,seasonLadderSessions,noteParts,shareOf,duoStats,summaryImage,monthAwards,matchState,addEvent,ftReb,ftLeft,mvpOf,advVisible,advCover,ghosts,startMatch,endMatch,mergePlayers,savePlayer,nextSession,cashState,hoursUsed,sundays,saveCalendar,dayInfo,parsePasteList,matchPasteName,similarPlayers,curSession,liveMatch,elapsed,remaining,manageClock,render,startSession,startSetup,endChecks,myDetail,pointFacts,pointMonth,duesList,cashState,forecast,editionAuto,editionOf,editionText,editionImage,points,cashLog,psigAll,pident,seasonLadderSessions,aggregate,mvpScore,pname,sessionStats,potmWindow,shotLeft,setShot};
 boot();
 })();
 </script>

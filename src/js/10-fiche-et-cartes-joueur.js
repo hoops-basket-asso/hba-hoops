@@ -137,7 +137,7 @@ function slowNote(){ return S._slow&&!Object.keys(S.players).length&&!Object.key
 function vHome(){
   const live=Object.values(S.sessions).filter(s=>s.status==='live').sort((a,b)=>a.date<b.date?1:-1)[0];
   const past=Object.values(S.sessions).filter(s=>s.status==='closed').sort((a,b)=>a.date<b.date?1:-1);
-  let h='';
+  let h=S.scorer?'':feteStrip();
   if(!S.loaded) h+=loadSkel('home'); h+=slowNote();
   if(S.loaded&&!S.scorer&&!Object.values(S.sessions).some(x=>x.status==='live')) h+=potmHero();
   const guest=guestOn();
