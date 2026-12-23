@@ -61,7 +61,7 @@ const AWARDS=[
   {k:'mvp',icon:'👑',name:'MVP de la saison',desc:'la meilleure note du classement, parmi les joueurs présents au moins deux dimanches sur trois'},
   {k:'scorer',icon:'🏀',name:'Meilleur marqueur',desc:'le plus de points par match, présent au moins deux dimanches sur trois'},
   {k:'passer',icon:'🤝',name:'Meilleur passeur',desc:'le plus de passes décisives par match, présent au moins deux dimanches sur trois'},
-  {k:'three',icon:'🎯',name:'Meilleur tireur à 3 points',desc:'le plus de paniers à 3 points par match, présent au moins deux dimanches sur trois'},
+  {k:'three',icon:'🎯',name:'Artilleur à 3 points',desc:'le plus de paniers à 3 points par match, présent au moins deux dimanches sur trois'},
   {k:'assidu',icon:'📅',name:'Le plus assidu',desc:'le plus de dimanches de présence'},
   {k:'mip',icon:'🚀',name:'Meilleure progression',desc:'plus forte hausse de la note entre les deux moitiés de saison (10 matchs joués dans chaque moitié)'},
   {k:'captain',icon:'©️',name:'Capitaine de la saison',desc:'le meilleur pourcentage de victoires avec ses équipes, parmi ceux qui ont été capitaines au moins 4 dimanches'},

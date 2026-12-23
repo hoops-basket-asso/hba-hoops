@@ -157,7 +157,7 @@ Sept trophées (liste resserrée le 28/11/2026 : avant il y en avait seize, dont
 | 👑 MVP de la saison | N° 1 du ladder |
 | 🏀 Meilleur marqueur | Le plus de points par match, présent au moins un dimanche sur deux |
 | 🤝 Meilleur passeur | Le plus de passes par match, présent au moins un dimanche sur deux |
-| 🎯 Meilleur tireur à 3 points | Le plus de paniers à 3 points |
+| 🎯 Artilleur à 3 points | Le plus de paniers à 3 points |
 | 📅 Le plus assidu | Le plus de dimanches de présence |
 | 🚀 Meilleure progression | Plus forte hausse de la note entre les deux moitiés de saison (10 matchs dans chaque moitié) |
 | 🤍 Fair-play | Vote des joueurs en fin de saison |
@@ -558,7 +558,7 @@ Règle générale : un commentaire n'apparaît que si les chiffres le justifient
 - **Les meilleurs de la saison** : MVP, marqueur, passeur, tireur à 3 points, avec deux boutons vers le classement complet et le mur de la saison.
 - Dès qu'un nom est choisi, la vitrine laisse la place à l'accueil personnel. Pendant une séance en cours, c'est la carte de la séance qui passe devant.
 
-## Meilleur tireur à 3 points : à la moyenne par match (02/12/2026)
+## Artilleur à 3 points (ex « Meilleur tireur à 3 points ») : à la moyenne par match (02/12/2026)
 - Le trophée va au joueur qui marque **le plus de paniers à 3 points par match**, parmi les joueurs réguliers (même seuil que le meilleur marqueur et le meilleur passeur : la moitié des dimanches et le minimum de matchs). Avant : le total de la saison.
 - Affichage à deux décimales (« 0,50 panier à 3 pts par match (11 en 22 matchs) »), le total reste écrit à côté. L'égalité se juge sur ces deux décimales, puis le départage habituel.
 - Pourquoi : la NBA compte au total, mais tout le monde y joue à peu près le même nombre de matchs. Chez nous l'écart de présence va du simple au double, et la présence a déjà son trophée. Marqueur, passeur et tireur suivent maintenant la même logique.
@@ -1222,7 +1222,7 @@ Une phrase tirée d'un chiffre doit rester vraie quand on regarde le chiffre. R�
 
 ## Trophées : deux dimanches sur trois, et l'adresse à consulter (23/12/2026)
 
-**Éligibilité aux trophées.** Pour prétendre au MVP, au meilleur marqueur, au meilleur passeur ou au meilleur tireur à 3 points, il faut avoir joué au moins deux dimanches sur trois. Avant, c'était un sur deux. C'est l'idée des 65 matchs sur 82 de la NBA, à notre échelle : on récompense la régularité.
+**Éligibilité aux trophées.** Pour prétendre au MVP, au meilleur marqueur, au meilleur passeur ou à l'artilleur à 3 points, il faut avoir joué au moins deux dimanches sur trois. Avant, c'était un sur deux. C'est l'idée des 65 matchs sur 82 de la NBA, à notre échelle : on récompense la régularité.
 - Le classement se fait ensuite à la moyenne par match (ou à la note pour le MVP) : le quota récompense la présence, la moyenne récompense le niveau.
 - Le quota grandit avec la saison : un joueur peut sortir de la course en manquant un dimanche, sans avoir moins bien joué.
 - **Le ladder garde son seuil d'un dimanche sur deux.** On peut donc y être classé sans être éligible aux trophées. Dans ce cas, la ligne du joueur le dit : « Pas éligible aux trophées : 6 dimanches, il en faut 7 ».
@@ -1236,8 +1236,14 @@ Une phrase tirée d'un chiffre doit rester vraie quand on regarde le chiffre. R�
 - **Base** : les matchs suivis en complet, et pour les zones les tirs dont la zone a été notée. Le chiffre du groupe est rappelé en tête.
 - Pour le détail d'un spot (corner gauche ou droit), on tape la zone sur le demi-terrain.
 
-**Les annonces dans le film du dimanche** ne portent que sur les trophées de spécialité (marqueur, passeur, tireur à 3 points) : une page quand le joueur prend une première place, ou en cède une. Rien sur l'adresse. Rien en permanence sur l'accueil.
+**Les annonces dans le film du dimanche** ne portent que sur les trophées de spécialité (marqueur, passeur, artilleur à 3 points) : une page quand le joueur prend une première place, ou en cède une. Rien sur l'adresse. Rien en permanence sur l'accueil.
 
 **Totaux et moyennes.** Dans les Récompenses de la saison, les lignes qui comptent des totaux s'appellent « Le plus de points au total » et « Le plus de passes au total ». « Meilleur marqueur » et « Meilleur passeur » restent les noms des trophées, à la moyenne par match.
 
 Test : adresse.js.
+
+## « Artilleur à 3 points » remplace « Meilleur tireur à 3 points » (23/12/2026)
+
+Le trophée change de nom, pas de règle : le plus de paniers à 3 points par match, parmi les joueurs présents deux dimanches sur trois.
+- **Pourquoi** : « meilleur tireur » faisait penser à l'adresse, alors que le trophée compte les paniers. La carte Adresse montre à côté qui est le plus adroit à 3 points, et ce n'est pas forcément le même joueur.
+- **Pourquoi pas au pourcentage** : les tirs ratés ne sont notés que sur les matchs suivis en complet ; les paniers, eux, sont comptés partout.
