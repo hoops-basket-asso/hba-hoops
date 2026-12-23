@@ -1220,21 +1220,24 @@ Une phrase tirée d'un chiffre doit rester vraie quand on regarde le chiffre. R�
 - **Phrases neutres** : pas de « il » pour parler d'un joueur ou d'une joueuse.
 - **Pas de nom de couleur dans un texte** : les légendes disent « partie colorée » ou « gros point », puisque la couleur change avec l'habillage.
 
-## Distinctions de la saison (23/12/2026)
+## Trophées : deux dimanches sur trois, et l'adresse à consulter (23/12/2026)
 
-Un classement d'honneur, à côté des trophées officiels. Pas de trophée, pas de médaille : la liste des récompenses votée par le bureau ne change pas.
-- **Les cinq distinctions** : le plus adroit (30 tirs tentés), le plus adroit à 3 points (20 tirs à 3 points), dans la raquette (15 tirs), à mi-distance (15 tirs), et le meilleur rebondeur (rebonds pour 10 minutes, 10 matchs suivis en complet).
-- **Ouverture** : une distinction ne s'ouvre que lorsque 5 joueurs réguliers atteignent son volume minimum. En dessous, un seul tir ferait changer le nom. Fermée, elle affiche combien de joueurs sont qualifiés.
-- **Régulier : deux dimanches sur trois (décision du 23/12/2026).** Pour récompenser la régularité, il faut avoir joué au moins deux dimanches sur trois pour prétendre à une distinction ou à un trophée de spécialité (meilleur marqueur, meilleur passeur, meilleur tireur à 3 points). Avant, c'était un sur deux. Un seul réglage (`AW_PRES`). Le classement reste à la moyenne par match : le quota récompense la présence, la moyenne récompense le niveau.
-  - Le quota grandit avec la saison : un joueur peut sortir d'une course en manquant un dimanche, sans avoir moins bien joué.
-  - **Le MVP et le ladder ne changent pas** : le MVP reste le n° 1 du ladder, et le ladder garde son seuil d'un dimanche sur deux.
-- **Base** : les matchs suivis en complet, comme le profil. Raquette et mi-distance : les tirs dont la zone a été notée.
-- **Égalité** : à pourcentage égal, celui qui a tenté le plus de tirs passe devant.
-- **Où** : Stats, vue Saison, onglet Trophées, sous les trophées et le joueur du mois.
-- **Totaux et moyennes** : dans les Récompenses de la saison, les lignes qui comptent des totaux s'appellent « Le plus de points au total » et « Le plus de passes au total ». « Meilleur marqueur » et « Meilleur passeur » restent les noms des trophées, qui se jouent à la moyenne par match.
-- **Les annonces** :
-  - **Film du dimanche** : quand un joueur prend une première place (distinction ouverte, ou meilleur marqueur, passeur, tireur à 3 points), une page le lui dit, juste avant le ladder. S'il en cède une, c'est dit sur la même page, ou sur une page « à reprendre » s'il n'a rien pris. Rien à annoncer : pas de page.
-  - **Mi-saison** : les distinctions ouvertes rejoignent « les autres courses », sur l'image et dans l'appli.
-  - Rien en permanence sur l'accueil.
-- Test : distinctions.js.
+**Éligibilité aux trophées.** Pour prétendre au MVP, au meilleur marqueur, au meilleur passeur ou au meilleur tireur à 3 points, il faut avoir joué au moins deux dimanches sur trois. Avant, c'était un sur deux. C'est l'idée des 65 matchs sur 82 de la NBA, à notre échelle : on récompense la régularité.
+- Le classement se fait ensuite à la moyenne par match (ou à la note pour le MVP) : le quota récompense la présence, la moyenne récompense le niveau.
+- Le quota grandit avec la saison : un joueur peut sortir de la course en manquant un dimanche, sans avoir moins bien joué.
+- **Le ladder garde son seuil d'un dimanche sur deux.** On peut donc y être classé sans être éligible aux trophées. Dans ce cas, la ligne du joueur le dit : « Pas éligible aux trophées : 6 dimanches, il en faut 7 ».
+- **Le MVP** est le mieux classé du ladder parmi les éligibles, avec la même note que dans le ladder. Si le n° 1 du ladder n'est pas éligible, le MVP est le suivant.
+- Un seul réglage : `AW_PRES`.
 
+**L'adresse est une information, pas une récompense.** Pas de trophée ni de distinction pour le joueur le plus adroit. À la place, des classements à consulter : Stats, vue Saison, onglet Trophées, volet Leaders.
+- **Huit classements** : tous les tirs (30 tirs minimum), 2 points (15), 3 points (20), puis raquette, mi-distance, corners, 45° et axe (10 chacun).
+- **Ouvert à tous** : pas de quota de présence, seulement le nombre de tirs minimum, écrit sur la carte.
+- **Sous le minimum** : les joueurs sont cités à part, avec leur décompte et sans pourcentage.
+- **Base** : les matchs suivis en complet, et pour les zones les tirs dont la zone a été notée. Le chiffre du groupe est rappelé en tête.
+- Pour le détail d'un spot (corner gauche ou droit), on tape la zone sur le demi-terrain.
+
+**Les annonces dans le film du dimanche** ne portent que sur les trophées de spécialité (marqueur, passeur, tireur à 3 points) : une page quand le joueur prend une première place, ou en cède une. Rien sur l'adresse. Rien en permanence sur l'accueil.
+
+**Totaux et moyennes.** Dans les Récompenses de la saison, les lignes qui comptent des totaux s'appellent « Le plus de points au total » et « Le plus de passes au total ». « Meilleur marqueur » et « Meilleur passeur » restent les noms des trophées, à la moyenne par match.
+
+Test : adresse.js.

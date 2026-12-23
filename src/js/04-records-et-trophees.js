@@ -58,7 +58,7 @@ function fiveOfDay(sess){ const ss=sessionStats(sess); const el=Object.values(ss
 function fiveCard(sess){ const L=fiveOfDay(sess); if(!L.length) return ''; return `<div class="card" id="fiveCard"><h2>Le 5 du jour</h2><p class="muted small" style="margin-top:-4px">Les cinq meilleures notes du dimanche, dans l'ordre.</p>${L.map((x,i)=>`<div class="lead" data-act="player-detail" data-id="${x.r.id}" style="cursor:pointer"><div class="ico">${i+1}</div><div><div class="who">${esc(pname(x.r.id))}${x.mvp?' <span class="pill">MVP</span>':''}</div><div class="what">${x.r.pts} pts · ${x.r.ast||0} passe${(x.r.ast||0)>1?'s':''} · ${x.r.w} V / ${x.r.gp}</div></div><div class="big num">${fmtN(x.v)}</div></div>`).join('')}</div>`; }
 // ---------- awards de fin de saison ----------
 const AWARDS=[
-  {k:'mvp',icon:'👑',name:'MVP de la saison',desc:'n° 1 du classement (note sur 10), présent au moins un dimanche sur deux'},
+  {k:'mvp',icon:'👑',name:'MVP de la saison',desc:'la meilleure note du classement, parmi les joueurs présents au moins deux dimanches sur trois'},
   {k:'scorer',icon:'🏀',name:'Meilleur marqueur',desc:'le plus de points par match, présent au moins deux dimanches sur trois'},
   {k:'passer',icon:'🤝',name:'Meilleur passeur',desc:'le plus de passes décisives par match, présent au moins deux dimanches sur trois'},
   {k:'three',icon:'🎯',name:'Meilleur tireur à 3 points',desc:'le plus de paniers à 3 points par match, présent au moins deux dimanches sur trois'},
@@ -72,8 +72,8 @@ function teamOfDay(sess){ const ss=sessionStats(sess); const tr=teamRank(ss); if
 function todCounts(sessions){ const c={}; for(const s of sessions){ const t=teamOfDay(s); if(!t) continue; const ss=sessionStats(s); const ids=new Set([...(s.teams[t].players||[]),...s.matches.flatMap(m=>['home','away'].filter(k=>m[k]===t&&m.roster&&m.roster[k]).flatMap(k=>m.roster[k]))]); ids.forEach(id=>{ if(ss.pl[id]&&ss.pl[id].gp>0) c[id]=(c[id]||0)+1; }); } return c; }
 // La course aux trophées se clôt à une date (réglage du bureau ; pour 2026-2027 : le dimanche 4 juillet 2027 inclus). Les dimanches suivants comptent pour le ladder, les records et les paliers, plus pour les trophées.
 // Après la clôture, le bureau proclame les lauréats : le palmarès est alors figé (config.awardsLock) et ne change plus, même si une saisie est corrigée ensuite.
-// AW_PRES : la part des dimanches qu'il faut avoir joués pour prétendre à un trophée de spécialité (marqueur, passeur, 3 points) ou à une distinction : deux sur trois, pour récompenser la régularité (décision du 23/12/2026).
-// Le MVP reste le n° 1 du ladder, et le ladder garde son propre seuil : un dimanche sur deux.
+// AW_PRES : la part des dimanches qu'il faut avoir joués pour prétendre à un trophée (MVP, marqueur, passeur, 3 points) : deux sur trois, pour récompenser la régularité (décision du 23/12/2026). C'est la règle des 65 matchs sur 82 de la NBA, à notre échelle.
+// Le ladder, lui, garde son seuil d'un dimanche sur deux : on peut y être classé sans être éligible aux trophées, et la ligne du joueur le dit. Le MVP est le mieux classé du ladder parmi les éligibles, avec la même note.
 const AW_PRES=2/3, AW_PRES_TXT='deux dimanches sur trois';
 const AWARDS_END0={'2026-09-01':'2027-07-04'}, AW_ANNOUNCE=21;
 function awardsEnd(){ const c=S.config.awardsEnd; if(c==='none') return null; return c||AWARDS_END0[seasonBounds().start]||null; }
@@ -105,7 +105,7 @@ function seasonAwardsRaw(sess,n){ const b=seasonBounds();
   const list=[];
   const minPres=Math.ceil(n*AW_PRES), minLad=Math.ceil(n/2);
   const A=k=>AWARDS.find(a=>a.k===k); const minG=seasonMin(rows); const reg=r=>r.sessions>=minPres&&r.gp>=minG, regLad=r=>r.sessions>=minLad&&r.gp>=minG;
-  { const el=rows.filter(regLad); const N=noteParts(el,n); list.push({...A('mvp'),w:pick(r=>!!N[r.id],r=>N[r.id].note,x=>`note ${noteLabel(x.v)}`,0.1)}); }
+  { const el=rows.filter(regLad); const N=noteParts(el,n); list.push({...A('mvp'),w:pick(r=>!!N[r.id]&&reg(r),r=>N[r.id].note,x=>`note ${noteLabel(x.v)}`,0.1)}); }
   list.push({...A('scorer'),w:pick(r=>reg(r)&&r.pts>0,r=>r.pts/r.gp,x=>`${fmt1(x.v)} pts par match (${x.r.pts} pts en ${x.r.gp} matchs)`,0.1)});
   list.push({...A('passer'),w:pick(r=>reg(r)&&(r.ast||0)>0,r=>r.ast/r.gp,x=>`${fmt1(x.v)} passes par match (${x.r.ast} en ${x.r.gp} matchs)`,0.1)});
   list.push({...A('three'),w:pick(r=>reg(r)&&r.fg3>0,r=>r.fg3/r.gp,x=>`${(Math.round(100*x.v)/100).toFixed(2).replace('.',',')} panier à 3 pts par match (${x.r.fg3} en ${x.r.gp} matchs)`,0.01)});
@@ -160,7 +160,7 @@ function midDate(){ const c=S.config.midSeason; if(c==='none') return null; retu
 function midData(force){ const d=midDate(); if(!d) return null; const t=today(); if(!force&&(t<d||Math.round((new Date(t+'T12:00:00')-new Date(d+'T12:00:00'))/864e5)>MID_DAYS)) return null; const b=seasonBounds(); if(Object.values(S.sessions).some(s=>s.date===d&&s.status!=='closed'&&inStats(s))) return null;
   const sess=Object.values(S.sessions).filter(s=>s.status==='closed'&&inStats(s)&&s.date>=b.start&&s.date<=d).sort((x,y)=>x.date<y.date?-1:1); if(sess.length<4) return null; const sig=d+'|'+sess.map(sigOf).join(';'); if(S._cache.mid&&S._cache.mid.sig===sig) return S._cache.mid.v;
   const raw=seasonAwardsRaw(sess,sess.length); const mvp=raw.list.find(x=>x.k==='mvp'); let v=null; if(mvp&&mvp.w&&mvp.w.top.length>=3){ const T=mvp.w.top; const n=T.length>=5&&Math.round(10*T[2].v)-Math.round(10*T[4].v)<=Math.round(10*MID_TIGHT)?5:3; const end=awardsEnd();
-    v={date:d,n:sess.length,top:T.slice(0,n).map((x,i)=>({pid:x.pid,note:x.v,rank:i+1,gap:(Math.round(10*T[0].v)-Math.round(10*x.v))/10})),five:n===5,end,others:[...raw.list.filter(x=>x.w&&['scorer','passer','three','assidu'].includes(x.k)).map(x=>({k:x.k,icon:x.icon,name:x.name,pid:x.w.pid,value:x.w.value,ties:x.w.ties||[]})),...seasonHonors(sess).list.filter(h=>h.open).map(h=>({k:'hon-'+h.k,icon:h.icon,name:h.name,pid:h.top[0].pid,value:h.top[0].value,ties:[]}))]}; }
+    v={date:d,n:sess.length,top:T.slice(0,n).map((x,i)=>({pid:x.pid,note:x.v,rank:i+1,gap:(Math.round(10*T[0].v)-Math.round(10*x.v))/10})),five:n===5,end,others:[...raw.list.filter(x=>x.w&&['scorer','passer','three','assidu'].includes(x.k)).map(x=>({k:x.k,icon:x.icon,name:x.name,pid:x.w.pid,value:x.w.value,ties:x.w.ties||[]}))]}; }
   S._cache.mid={sig,v}; return v; }
 function midLine(M,pid){ const me=M.top.find(x=>x.pid===pid); if(!me) return ''; const left=sundaysLeft(); const rest=M.end?` Il reste ${left} dimanche${left>1?'s':''} avant la clôture du ${fmtShort(M.end).replace(/\.$/,'')}`:''; if(me.rank===1){ const g=M.top[1].gap; return `Tu es <b>en tête à mi-saison</b>${g>0?`, avec <b>${fmtN(g)}</b> d'avance sur ${esc(pfirst(M.top[1].pid))}`:`, à égalité avec ${esc(pfirst(M.top[1].pid))}`}.${rest}. Tout le monde te court après : ne lâche rien.`; }
   return `Tu es <b>dans la course pour le titre de MVP</b> : ${me.rank}e, ${me.gap>0?`à <b>${fmtN(me.gap)}</b> de la première place`:'à égalité avec le premier'}.${rest}. Bravo, et surtout ne lâche pas.`; }

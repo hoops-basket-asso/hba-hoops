@@ -135,6 +135,7 @@ table.advt{width:100%;border-collapse:collapse;font-size:14px}table.advt th{font
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block;background:var(--tc,var(--line));box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25)}
 .muted{color:var(--muted)} .small{font-size:14px} .center{text-align:center}
 .empty{padding:28px 16px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:var(--r)}
+.noaw{color:var(--muted);font-style:italic}
 /* Édition spéciale : une ligne sur l'accueil, pas une carte */
 .fete-strip{text-align:center;font:800 13px/1 var(--body,inherit);letter-spacing:.16em;text-transform:uppercase;color:var(--fi,#2A1E00);padding:10px 12px;margin:-4px 0 12px;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 55%,#fff),var(--fc));box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 22%,transparent),0 6px 22px color-mix(in srgb,var(--fc) 28%,transparent)}
 /* Écrans de chargement : la forme de la page en gris, le temps que les données arrivent */
