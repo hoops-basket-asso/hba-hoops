@@ -437,3 +437,17 @@ body:not(:has(.lvc)) tr[data-act]>td{height:44px}
 .tile .s .nlw{white-space:normal}.tile .s .lvd{margin-right:3px}@media(max-width:380px){.tiles>.tile{padding-left:8px;padding-right:8px}}
 .tile .s .nlw{font-size:12px;letter-spacing:-.01em}
 @media(max-width:380px){#mySeason h2{font-size:20px}}
+
+/* l'ouverture : le blason s'allume */
+#boot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#boot[hidden]{display:none}
+#bootBg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#2A2320,#151515 70%)}
+#bootW{position:relative;width:min(60vw,250px);aspect-ratio:1058/1314;margin-bottom:12vh;will-change:transform}
+#bootW img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#bootS{filter:brightness(.3)}
+#bootBar{position:absolute;left:0;right:0;top:-10px;height:5px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--brand-green) 0 25%,var(--brand-red) 25% 50%,var(--brand-yellow) 50% 75%,var(--brand-blue) 75% 100%)}
+/* la silhouette du blason : écrans vides et sceau des trophées */
+.empty::before{content:'';display:block;width:64px;aspect-ratio:1058/1314;margin:0 auto 10px;background:var(--fg);opacity:.16;-webkit-mask:url(img/logo-filigrane.webp) center/contain no-repeat;mask:url(img/logo-filigrane.webp) center/contain no-repeat}
+.seal{position:relative;overflow:hidden}
+.seal::after{content:'';position:absolute;right:-16px;top:6px;width:128px;aspect-ratio:1058/1314;background:var(--accent);opacity:.13;pointer-events:none;-webkit-mask:url(img/logo-filigrane.webp) center/contain no-repeat;mask:url(img/logo-filigrane.webp) center/contain no-repeat}
+#paliers.seal::after{opacity:.08;width:104px;top:-6px;right:-22px}

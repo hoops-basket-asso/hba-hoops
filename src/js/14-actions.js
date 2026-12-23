@@ -253,6 +253,7 @@ document.addEventListener('click',async ev=>{
     case 'ph-goto': { const bt=document.getElementById('bureauTools'); if(bt) bt.open=true; const e=document.getElementById('phProps'); if(e) e.scrollIntoView({behavior:noMo()?'auto':'smooth',block:'center'}); break; }
     case 'ph-later': { try{ const st=JSON.parse(localStorage.getItem('hs-ph-nudge')||'{}'); st.off=today(); localStorage.setItem('hs-ph-nudge',JSON.stringify(st)); }catch(e){} render(); break; }
     case 'php-ok': case 'php-no': { if(!(S.unlocked&&S.canWrite!==false&&!S.demo)) break; const x=(S._phProps||[]).find(q=>q.uid===id); if(!x) break; if(a==='php-ok'){ const pl=S.players[x.pid]; if(!pl) break; savePlayer({...pl,photo:x.photo}); toast('Photo de '+pl.name+' en ligne'); } else { if(!confirm('Refuser cette photo ? Elle est effacée.')) break; toast('Photo refusée'); } S._phProps=S._phProps.filter(q=>q.uid!==id); S._phKey=''; try{ await FB.photoPropDel(id); }catch(e){} render(); break; }
+    case 'boot-try': { try{ localStorage.setItem('hs-boot-preview','1'); }catch(e){} location.reload(); break; }
     case 'a2hs-no': { try{ localStorage.setItem('hs-a2hs','1'); }catch(e){} render(); break; }
     case 'a2hs-go': { const ev=S._a2hs; if(!ev) break; try{ ev.prompt(); await ev.userChoice; }catch(e){} S._a2hs=null; try{ localStorage.setItem('hs-a2hs','1'); }catch(e){} render(); break; }
     case 'fact-open': { openFact(true); break; }

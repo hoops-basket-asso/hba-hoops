@@ -1262,3 +1262,20 @@ Revue de toutes les pages sur les données réelles, à 360 et 412 px de large. 
 - **Pas touché, volontairement** : les étiquettes penchées du mur de la saison (c'est le style « affichage »), et la grille des actions d'un joueur à la table (3, 3, 2, 2, 3, 1 boutons par rangée), pour ne pas changer les habitudes des marqueurs en cours de saison.
 
 Test : alignements.js.
+
+## Le blason de Maël : icône, ouverture et silhouette (24/12/2026)
+
+Le logo de l'association a été dessiné par Maël N. La règle : on le garde entier, on ne le recadre pas, on ne le retrace pas.
+- **La source** : son fichier d'origine en 1600 px (`img/sources/logo-mael-1600.jpg`). Tout ce que l'appli affiche en sort, par `python3 tools/blason.py`.
+- **Deux adaptations seulement**, pour le fond sombre de l'appli : le noir (arc du haut, chaînes) passe en crème, sinon il disparaît ; les trois étoiles de l'association sont posées sous le ballon. Le texte du bas, illisible en petit, n'est pas repris.
+- **L'icône** : le blason entier sur fond sombre, de la couleur exacte de l'appli. Une version « adaptable » le garde dans le rond d'Android, une version en 180 px sert l'iPhone, une silhouette est déclarée pour les icônes à thème (sans garantie qu'Android s'en serve pour une appli web).
+- **Le lancement** est sombre de bout en bout : plus d'écran crème avant l'appli.
+- **L'ouverture animée** dure une seconde : le blason apparaît en ombre, ses couleurs s'allument en tournant, puis il rejoint l'en-tête pendant que la barre aux quatre couleurs se trace.
+  - Elle joue une fois par lancement, pas à chaque retour sur l'accueil.
+  - Elle ne joue pas sur un lien direct (lien WhatsApp, table de marque, démo), ni si le téléphone demande moins d'animations.
+  - Un appui la coupe. Si les images tardent plus d'une demi-seconde, elle est sautée. Elle ne peut pas durer plus de deux secondes.
+  - Le bureau peut la revoir : Réglages, « Ouverture animée », bouton « Revoir ».
+- **La silhouette** sert à trois endroits, pas plus : les écrans vides, la signature des images partagées (devant « Hoops Basket Association »), et en sceau discret derrière les trophées de la saison et les paliers.
+- **Téléphones déjà installés** : le cache est renouvelé, le blason de l'en-tête change à la prochaine ouverture. L'icône de l'écran d'accueil peut demander de réinstaller l'appli, surtout sur iPhone.
+
+Test : ouverture.js.
