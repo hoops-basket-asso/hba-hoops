@@ -47,6 +47,9 @@ const { chromium } = require('playwright'); const fs=require('fs');
  E(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'pas de défilement horizontal dans les stats');
  // la fiche d'un joueur porte la même feuille
  await p.click(`#careList .carer[data-care="${info.a1}"]`); await p.waitForTimeout(600); T=await tiles('#pdStat'); E(Object.keys(T).length===6&&T.reb.v==='4','fiche du joueur : sa feuille de stats : '+JSON.stringify(T.reb||null));
+ // la fiche image : elle se dessine avec la feuille complète (joueur suivi, joueur non suivi)
+ const fi=await p.evaluate(async i=>{ const h=window.__hs; const o=[]; for(const id of [i.a1,i.a3,i.out]){ const f=h.ficheData(id,i.sid); const c=await h.ficheImage(id,i.sid); o.push([f.l2,f.c.reb,f.c.blk,c.width,c.height]); } return o; },info);
+ E(fi[0][0]===2&&fi[0][1]===4&&fi[1][2]===1&&fi[2][0]===0&&fi.every(q=>q[3]===1080&&q[4]===1920),'fiche image : feuille complète dessinée : '+JSON.stringify(fi));
  console.log(errs.length?'ECHECS:\n- '+errs.join('\n- '):'OK feuille de stats : six cases (jour, saison, fiche), tiret sans match suivi, ligne des classements, tableau triable, soin du ballon');
  await b.close(); process.exit(errs.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -1315,3 +1315,11 @@ Demande des joueurs, surtout des intérieurs : voir tout ce qu'ils font, pas seu
 - **Le tableau de tous les joueurs** (Stats, carte « Stats avancées ») est ouvert d'office. Un appui sur une colonne le trie.
 - **Balles perdues · le soin du ballon** (`careCard`) : visible de tous, décision du bureau du 27/12. Par équipe d'abord sur une séance, puis par joueur à partir de 2 matchs suivis. Classement au nombre de passes décisives pour une balle perdue ; sans balle perdue, le joueur est en tête.
 - Ces chiffres n'entrent toujours pas dans la note.
+
+### La ligne du jour sur la fiche image (27/12/2026)
+
+- Dès qu'un match du joueur est suivi en complet, la ligne en gros donne **points, passes, rebonds, interceptions**, et **contres** seulement s'il y en a. Un zéro est gris.
+- Les victoires passent dans le titre (« 7 matchs joués · 3 victoires »). Le panier à 3 reste dans le détail.
+- Sous la ligne, une phrase dit sur combien de matchs rebonds et interceptions ont été suivis, quand ce n'est pas tous.
+- Le détail donne « Rebonds 4 · 3 déf. · 1 off. » et les balles perdues.
+- Sans aucun match suivi, l'ancienne ligne reste (points, victoires, passes, paniers à 3).
