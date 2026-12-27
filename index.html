@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-27 23:21';</script>
+window.HS_VERSION = '2026-12-27 23:44';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -639,6 +639,8 @@ body:not(:has(.lvc)) tr[data-act]>td{height:44px}
 .ssheet .tile .v.z{opacity:.35}.advt th[data-act]{cursor:pointer}.advt th.on{color:var(--accent);text-decoration:underline}
 .carer{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.carer:last-child{border-bottom:0}.carer>span{min-width:0}.carer>b{flex:none;text-align:right}.carer small{font-weight:500;color:var(--muted);font-size:12px}
 .carer>span>.muted{display:block}.advt th,.advt td{padding-left:4px;padding-right:4px}.ssheet .tile .k{hyphens:manual}
+/* bouton au trait : une action importante qui ne doit pas disputer l'orange plein au bouton de la séance */
+.btn.line{background:transparent;border:2px solid var(--accent);color:var(--accent);font-weight:700}
 
 /* ---- Kits de saison (21/12/2026) : une couleur du logo par saison. Les variables de base sont redéfinies par kit et par thème ; chasubles, alertes et logo ne changent pas. ---- */
 @font-face{font-family:"Kit Bebas";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/bebas-neue-latin-400-normal.woff2) format("woff2")}
@@ -3607,7 +3609,7 @@ function pointCta(ym,st){ const M=esc(deMois(ym)); return {point:[`Le point ${M}
 function pointBanner(){ if(!S.unlocked||S.scorer||S.demo||!S.loaded) return ''; let h=''; const ym=pointMonth(); const pts=points();
   if(ym){ const st=pointStage(ym); if(st!=='done'&&st!=='wait'){ const [title,btn,act]=pointCta(ym,st); const f=st==='point'?pointFacts(ym):null; const ed=(pts[ym]||{}).ed||{};
       const sub=st==='point'?`${f.nDue?`<b>${f.nDue} participation${f.nDue>1?'s':''}</b> à régler (${eurS(f.dueEur)})`:'Participations : tout le monde est à jour'}${f.decl.length?` · ${f.decl.length} à confirmer`:''}. Il reste à indiquer les soldes Qonto et PayPal.`:st==='edit'?'Les images et le message pour le groupe sont déjà remplis.':st==='validate'?`Préparé par ${esc(ed.by||'le bureau')}. Une seule validation suffit.`:`Validé par ${esc(ed.okBy||'le bureau')}. Il peut partir au groupe.`;
-      h+=`<div class="card" id="pointTodo" data-stage="${st}" style="border:2px solid var(--accent)"><div class="row"><h2 class="grow">${title}</h2>${st==='point'?'<span class="pill">3 min</span>':''}</div><p class="small" style="margin:6px 0 0">${sub}</p><div class="row" style="margin-top:10px"><button class="btn primary grow" data-act="${act}" data-id="${ym}">${btn}</button>${st==='point'||st==='edit'?`<button class="btn ghost" data-act="mp-send" data-id="${ym}">Envoyer le lien</button>`:''}</div></div>`; } }
+      h+=`<div class="card" id="pointTodo" data-stage="${st}" style="border:2px solid var(--accent)"><div class="row"><h2 class="grow">${title}</h2>${st==='point'?'<span class="pill">3 min</span>':''}</div><p class="small" style="margin:6px 0 0">${sub}</p><div class="row" style="margin-top:10px"><button class="btn line grow" data-act="${act}" data-id="${ym}">${btn}</button>${st==='point'||st==='edit'?`<button class="btn ghost" data-act="mp-send" data-id="${ym}">Envoyer le lien</button>`:''}</div></div>`; } }
   const lp=lastPoint(); let seen=''; try{ seen=localStorage.getItem('hs-point-vu')||''; }catch(e){}
   if(lp&&!mineBy(lp)&&seen!==lp.ym+':'+lp.at&&!(lp.ed&&lp.ed.status)){ h+=`<div class="card" id="pointDone"><div class="row"><h2 class="grow">Point ${esc(deMois(lp.ym))} validé</h2><span class="muted small">${esc(lp.by)} · ${esc(fmtShort(lp.date))}</span></div><p class="small" style="margin:6px 0 0">Sur les comptes : <b>${eurS(lp.total)}</b> · l'appli compte ${eurS(lp.app)} · <b style="color:${Math.abs(lp.gap)>GAP_MAX?'var(--warn)':'var(--good)'}">${gapTxt(lp.gap)}</b>${lp.note?`<br><span class="muted">« ${esc(lp.note)} »</span>`:''}</p><div class="row" style="margin-top:10px"><button class="btn ghost grow" data-go="treasury">Voir la trésorerie</button><button class="btn ghost" data-act="mp-seen" data-id="${lp.ym}:${lp.at}">Vu</button></div></div>`; }
   return h; }

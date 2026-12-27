@@ -1323,3 +1323,7 @@ Demande des joueurs, surtout des intérieurs : voir tout ce qu'ils font, pas seu
 - Sous la ligne, une phrase dit sur combien de matchs rebonds et interceptions ont été suivis, quand ce n'est pas tous.
 - Le détail donne « Rebonds 4 · 3 déf. · 1 off. » et les balles perdues.
 - Sans aucun match suivi, l'ancienne ligne reste (points, victoires, passes, paniers à 3).
+
+### Un seul bouton orange sur l'accueil du bureau, toute l'année (27/12/2026)
+
+Du 24 au 10 du mois suivant, la carte « Le point est prêt » s'ajoutait avec un second bouton orange plein. Son bouton passe au trait (`.btn.line`). La carte garde son cadre orange. Le seul bouton orange plein reste celui de la séance.

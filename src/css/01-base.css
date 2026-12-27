@@ -457,3 +457,5 @@ body:not(:has(.lvc)) tr[data-act]>td{height:44px}
 .ssheet .tile .v.z{opacity:.35}.advt th[data-act]{cursor:pointer}.advt th.on{color:var(--accent);text-decoration:underline}
 .carer{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.carer:last-child{border-bottom:0}.carer>span{min-width:0}.carer>b{flex:none;text-align:right}.carer small{font-weight:500;color:var(--muted);font-size:12px}
 .carer>span>.muted{display:block}.advt th,.advt td{padding-left:4px;padding-right:4px}.ssheet .tile .k{hyphens:manual}
+/* bouton au trait : une action importante qui ne doit pas disputer l'orange plein au bouton de la séance */
+.btn.line{background:transparent;border:2px solid var(--accent);color:var(--accent);font-weight:700}
