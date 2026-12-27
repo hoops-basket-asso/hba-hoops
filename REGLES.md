@@ -1279,3 +1279,24 @@ Le logo de l'association a été dessiné par Maël N. La règle : on le garde e
 - **Téléphones déjà installés** : le cache est renouvelé, le blason de l'en-tête change à la prochaine ouverture. L'icône de l'écran d'accueil peut demander de réinstaller l'appli, surtout sur iPhone.
 
 Test : ouverture.js.
+
+## Contrôle de saisie : compléter au lieu de seulement valider (27/12/2026)
+
+Constat du 27/12 : le contrôle signalait une incohérence, mais on ne pouvait que supprimer la ligne ou dire « C'est bon ». Quand la ligne est un vrai panier, on valide, et l'incohérence reste dans les stats (il manque la balle perdue d'avant). Désormais, chaque ligne à vérifier propose l'action qui manque.
+- **« Compléter la saisie »**, sous chaque ligne, dans « Saisie à vérifier » et dans la relecture :
+  - panier, tir ou balle perdue d'une équipe qui n'a pas le ballon : ajouter la balle perdue du joueur qui l'avait (le rebondeur ou l'intercepteur), celle d'un autre joueur, ou une interception ;
+  - interception sans balle perdue en face : ajouter la balle perdue, en choisissant le joueur ;
+  - tir raté sans suite : ajouter le rebond (joueur au choix) ou « Sorti » ;
+  - rebond sans tir : ajouter le tir raté, à 2 ou à 3 points ;
+  - tir sans zone : choisir la zone ;
+  - deux fautes coup sur coup, doublon, passe sans panier : garder ou supprimer la bonne ligne ;
+  - technique à un seul lancer : ajouter le second, réussi ou raté.
+- **Les joueurs proposés** sont ceux sur le terrain à ce moment-là, sinon ceux de la feuille du match.
+- **Une action ajoutée** est placée entre les deux lignes, marquée « ajoutée », et tracée dans le journal de la séance. Aucun complément n'ajoute de panier : seul le lancer de technique réussi peut changer un score.
+- **« Déjà validées »** : les lignes marquées « C'est bon » restent consultables en bas de la feuille, avec « Rouvrir ».
+- **Le fil du ballon**, en saisie complète : le contrôle suit qui a le ballon (panier, balle perdue, rebond, interception). Il signale un tir, un panier ou une balle perdue de l'équipe qui ne l'a pas (dans les 40 s), et une interception par l'équipe qui l'a déjà. Avant, il ne regardait que le tir qui suit un rebond défensif ou une interception.
+- **Nouveaux contrôles** : technique sans ses deux lancers (sauf deux techniques qui s'annulent) ; la même faute du même joueur notée deux fois au même instant du chrono.
+- **Tir contré** : la zone n'est plus réclamée, la table ne la demande pas sur un contre.
+- **Fichier de corrections** : nouvelle opération `add`, qui ajoute une action oubliée à côté d'une ligne repère (balle perdue, interception, rebond, tir raté, tir sorti, contre, lancer raté). Jamais un panier ni un lancer réussi. Rejouer le fichier ne double rien.
+
+Séance du 27/12 : 11 lignes relevées au lieu de 7. Tests : controleplus.js, controle.js.

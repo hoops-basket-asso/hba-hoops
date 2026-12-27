@@ -25,6 +25,8 @@ const CORR_MAX=60, CORR_TYPES={pt:'panier',miss:'tir raté',ast:'passe décisive
 // absent : un joueur noté présent qui n'est pas venu sort de la séance (refusé s'il a encore une action ou un temps de jeu) ;
 // team : un joueur change d'équipe dans la composition de la séance. Aucune ne touche au score. Vérifiées une à une sur une copie, dans l'ordre du fichier.
 const CORR_BIG=['swap','absent','team','unmove','movefix'];
+// add : ajoute une action oubliée à côté d'une ligne repère (balle perdue, interception, rebond, tir raté, tir sorti, contre, lancer raté). Le score ne bouge pas.
+const CORR_ADD=['to','stl','reb','miss','out','blk','ft'];
 function corrFx(s,o){ const now=Date.now(), tn=t=>s.teams[t]&&(s.teams[t].name||TNAMES[t])||t, pn=id=>esc(pname(id)), known=id=>id&&S.players[id];
   const uses=(m,pid,t)=>(m.lineup&&(m.lineup[t]||[]).includes(pid))||(m.events||[]).some(e=>e.team===t&&(e.pid===pid||e.in===pid||e.out===pid));
   if(o.op==='swap'){ const m=s.matches.find(x=>x.n===o.match&&x.status==='done'); const head='M'+esc(String(o.match!=null?o.match:'?')); if(!m) return {err:head+' : match introuvable'};
@@ -62,8 +64,14 @@ function corrCheck(f){ if(!f||f.hbaCorrections!==1||!Array.isArray(f.ops)) retur
   const s=S.sessions[String(f.session||'')]; if(!s) return {err:'Séance introuvable : ce fichier ne correspond pas à cette base.'}; if(s.status!=='closed') return {err:'La séance doit être clôturée avant d\'appliquer des corrections.'}; if(s.format==='cent') return {err:'Ce format de séance n\'est pas pris en charge.'};
   const tn=t=>s.teams[t]&&(s.teams[t].name||TNAMES[t])||t; const seen=new Set();
   let sim=null; const rows=f.ops.map(o=>{ o=o&&typeof o==='object'?o:{}; if(CORR_BIG.includes(o.op)){ sim=sim||clone(s); const r=corrFx(sim,o); return r.err?{st:'bad',txt:r.err}:{st:r.skip?'skip':'ok',txt:r.txt,op:o.op,o}; } const m=s.matches.find(x=>x.n===o.match); const head='M'+(o.match!=null?esc(String(o.match)):'?'); const bad=why=>({st:'bad',txt:head+' · '+why}); if(!m||m.status!=='done') return bad('match introuvable');
-    const key=m.n+':'+o.t; if(seen.has(key)) return bad('la même ligne est citée deux fois'); seen.add(key);
+    const key=m.n+':'+o.t+(o.op==='add'?':add:'+JSON.stringify(o.ev||{}):''); if(seen.has(key)) return bad('la même ligne est citée deux fois'); seen.add(key);
     const hits=(m.events||[]).filter(e=>e.t===o.t); const x=o.expect&&typeof o.expect==='object'?o.expect:{};
+    if(o.op==='add'){ const v=o.ev&&typeof o.ev==='object'?o.ev:{}; const w=o.where==='after'?1:-1; if(!CORR_ADD.includes(v.type)) return bad('ce type d\'action ne s\'ajoute pas par fichier'); if(hits.length!==1) return bad('ligne repère introuvable'); const r=hits[0]; if(r.type!==x.type||(r.pid||'')!==(x.pid||'')) return bad(mmss(r.el||0)+' : la ligne repère a changé depuis la vérification');
+      const tm=String(v.team||''); const sd=tm===m.home?'home':tm===m.away?'away':null; if(v.type!=='out'){ if(!sd) return bad('équipe absente de ce match'); const ros=(m.roster&&m.roster[sd])||(s.teams[tm]&&s.teams[tm].players)||[]; if(!S.players[v.pid]||!ros.includes(v.pid)) return bad(mmss(r.el||0)+' : '+esc(pname(v.pid))+' n\'est pas dans l\'équipe '+esc(tn(tm))); }
+      const ev={type:v.type}; if(v.type!=='out'){ ev.team=tm; ev.pid=v.pid; } if(v.type==='miss') ev.v=v.v===3?3:2; if(v.type==='to'&&v.stl) ev.stl=true; if(v.type==='reb') ev.off=!!v.off; if(v.type==='out') ev.miss=true; if(v.type==='ft') ev.made=false;
+      const i=m.events.indexOf(r), nb=m.events[i+w]; const what=(v.type==='out'?'tir sorti':CORR_TYPES[v.type]+(v.type==='miss'?' à '+ev.v+' pts':v.type==='ft'?' raté':'')+' de '+esc(pname(v.pid)));
+      if(nb&&nb.added&&nb.type===ev.type&&(nb.pid||'')===(ev.pid||'')) return {st:'skip',txt:head+' · '+mmss(r.el||0)+' · '+what+' : déjà ajouté'};
+      return {st:'ok',txt:head+' · '+mmss(r.el||0)+' · ajout : '+what+' ('+(w<0?'juste avant':'juste après')+' '+esc(CORR_TYPES[r.type]||'la ligne')+(r.pid?' de '+esc(pname(r.pid)):'')+')',m,e:r,op:'add',ev,w}; }
     if(!hits.length) return o.op==='delete'?{st:'skip',txt:head+' · '+esc(CORR_TYPES[x.type]||'ligne')+' : introuvable, sans doute déjà supprimée'}:bad('ligne introuvable');
     if(hits.length>1) return bad('deux lignes ont le même horodatage'); const e=hits[0]; const what=CORR_TYPES[e.type]; if(!what) return bad('ce type de ligne ne se corrige pas par fichier');
     const lab=head+' · '+mmss(e.el||0)+' · '+what+(e.type==='pt'?' à '+e.v+' pts':e.type==='ft'?(e.made?' réussi':' raté'):'');
@@ -75,7 +83,7 @@ function corrCheck(f){ if(!f||f.hbaCorrections!==1||!Array.isArray(f.ops)) retur
     return bad('opération inconnue'); });
   return {s,rows,label:String(f.label||'').slice(0,120),nOk:rows.filter(r=>r.st==='ok').length,nBad:rows.filter(r=>r.st==='bad').length}; }
 function corrApply(){ const c=S._corr; if(!c||c.err||c.nBad||!c.nOk) return 0; const now=Date.now(); let n=0; const s=c.s;
-  for(const r of c.rows){ if(r.st!=='ok') continue; if(CORR_BIG.includes(r.op)){ if(!corrFx(s,r.o).err) n++; continue; } if(r.op==='player'){ r.e.pid=r.to; r.e.edited=now; } else { const i=r.m.events.indexOf(r.e); if(i<0) continue; r.m.events.splice(i,1); } delete r.m._memo; n++; }
+  for(const r of c.rows){ if(r.st!=='ok') continue; if(CORR_BIG.includes(r.op)){ if(!corrFx(s,r.o).err) n++; continue; } if(r.op==='player'){ r.e.pid=r.to; r.e.edited=now; } else if(r.op==='add'){ const i=r.m.events.indexOf(r.e); if(i<0) continue; chkInsert(r.m,i,r.w,r.ev); r.m.rev=now; } else { const i=r.m.events.indexOf(r.e); if(i<0) continue; r.m.events.splice(i,1); } delete r.m._memo; n++; }
   (s.corrections=s.corrections||[]).push({t:now,by:meName(),what:'Fichier de corrections : '+n+' ligne'+(n>1?'s':'')+(c.label?' ('+c.label+')':'')});
   saveSession(s,['matches','nextHome','nextAway','corrections','present','teams','changes']); return n; }
 function corrSheet(){ const c=S._corr||{err:'Aucun fichier.'}; const ic={ok:'✅',skip:'➖',bad:'⛔'};

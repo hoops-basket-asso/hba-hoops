@@ -19,7 +19,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
    s.date=date; s.matches=[{...m,n:1}]; s.chkOk=[]; localStorage.setItem('fakefs',JSON.stringify(d)); return {sid:s.id}; },date);
  const run=async date=>{ const info=await mk(date); await p.goto(base); await p.waitForTimeout(1600); return p.evaluate(i=>{ const c={}; window.__hs.entryChecks(window.__hs.S.sessions[i.sid]).forEach(x=>c[x.k]=(c[x.k]||0)+1); return c; },info); };
  const c=await run('2026-12-27');
- E(c.miss0===1,'tir raté sans rebond : '+JSON.stringify(c)); E(c.zone0===1,'tir sans zone : '+JSON.stringify(c)); E(c.poss===1,'panier juste après un rebond adverse : '+JSON.stringify(c)); E(c.foul2===1,'deux fautes chrono arrêté : '+JSON.stringify(c)); E(!c.reb0&&!c.dup,'pas de fausse alerte : '+JSON.stringify(c));
+ E(c.miss0===1,'tir raté sans rebond : '+JSON.stringify(c)); E(c.zone0===1,'tir sans zone : '+JSON.stringify(c)); E(c.poss===2,'panier juste après un rebond adverse, et (depuis le 27/12) tir d\'une équipe qui vient de marquer sans que l\'autre ait rien fait : '+JSON.stringify(c)); E(c.foul2===1,'deux fautes chrono arrêté : '+JSON.stringify(c)); E(!c.reb0&&!c.dup,'pas de fausse alerte : '+JSON.stringify(c));
  const old=await run('2026-11-29'); E(!old.miss0&&!old.zone0&&!old.poss&&old.foul2===1,'séance ancienne : seuls les contrôles d\'avant (et les fautes) : '+JSON.stringify(old));
  console.log('errors',errs); await b.close(); process.exit(errs.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});

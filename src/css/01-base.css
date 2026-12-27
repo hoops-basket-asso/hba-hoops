@@ -451,3 +451,5 @@ body:not(:has(.lvc)) tr[data-act]>td{height:44px}
 .seal{position:relative;overflow:hidden}
 .seal::after{content:'';position:absolute;right:-16px;top:6px;width:128px;aspect-ratio:1058/1314;background:var(--accent);opacity:.13;pointer-events:none;-webkit-mask:url(img/logo-filigrane.webp) center/contain no-repeat;mask:url(img/logo-filigrane.webp) center/contain no-repeat}
 #paliers.seal::after{opacity:.08;width:104px;top:-6px;right:-22px}
+.chkfxs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.chkfxs>span{flex:0 0 100%}.chkfx{white-space:normal;text-align:left}.chkdone{margin-top:12px}.chkdone>summary{cursor:pointer;padding:8px 0}
+.chkv{padding:10px 0;border-bottom:1px solid var(--line)}.vxc .chkfxs{padding:0}
