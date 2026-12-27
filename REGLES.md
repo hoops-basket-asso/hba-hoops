@@ -1300,3 +1300,18 @@ Constat du 27/12 : le contrôle signalait une incohérence, mais on ne pouvait q
 - **Fichier de corrections** : nouvelle opération `add`, qui ajoute une action oubliée à côté d'une ligne repère (balle perdue, interception, rebond, tir raté, tir sorti, contre, lancer raté). Jamais un panier ni un lancer réussi. Rejouer le fichier ne double rien.
 
 Séance du 27/12 : 11 lignes relevées au lieu de 7. Tests : controleplus.js, controle.js.
+
+## Feuille de stats complète (27/12/2026)
+
+Demande des joueurs, surtout des intérieurs : voir tout ce qu'ils font, pas seulement leurs points.
+
+- **Six cases, toujours les mêmes** : points, passes, rebonds, interceptions, contres, balles perdues. Sur « Mon dernier dimanche », sur « Ma saison » et sur la fiche de chaque joueur (`statSheet`).
+- La note et les victoires passent en tête de carte, au-dessus des six cases.
+- Les rebonds donnent le total, avec le détail défensifs et offensifs dessous.
+- **Un zéro reste affiché, en gris.** La case où le joueur est le meilleur du jour est mise en avant. Les balles perdues ne le sont jamais.
+- **Sans match suivi en complet : un tiret et « non suivi », jamais un zéro.** Le nombre de matchs suivis est toujours écrit sous la feuille.
+- Un joueur compte comme « suivi » sur un match en saisie complète s'il est dans le cinq ou les changements. Sans cinq de départ noté, toute la feuille de match compte.
+- **La ligne des classements** écrit ce que le joueur a fait en plus de ses points et passes : rebonds, interceptions, contres, balles perdues. On n'écrit que ce qui existe (`statLine`).
+- **Le tableau de tous les joueurs** (Stats, carte « Stats avancées ») est ouvert d'office. Un appui sur une colonne le trie.
+- **Balles perdues · le soin du ballon** (`careCard`) : visible de tous, décision du bureau du 27/12. Par équipe d'abord sur une séance, puis par joueur à partir de 2 matchs suivis. Classement au nombre de passes décisives pour une balle perdue ; sans balle perdue, le joueur est en tête.
+- Ces chiffres n'entrent toujours pas dans la note.

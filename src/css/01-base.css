@@ -453,3 +453,7 @@ body:not(:has(.lvc)) tr[data-act]>td{height:44px}
 #paliers.seal::after{opacity:.08;width:104px;top:-6px;right:-22px}
 .chkfxs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.chkfxs>span{flex:0 0 100%}.chkfx{white-space:normal;text-align:left}.chkdone{margin-top:12px}.chkdone>summary{cursor:pointer;padding:8px 0}
 .chkv{padding:10px 0;border-bottom:1px solid var(--line)}.vxc .chkfxs{padding:0}
+.myhd{display:flex;gap:12px;align-items:center;margin:10px 0 2px}.myhd>b{font-family:var(--display);font-size:clamp(30px,8.4vw,34px);line-height:1;color:var(--accent);flex:none}.myhd>span{font-size:14px;line-height:1.35;color:var(--muted);min-width:0}.myhd>span b{color:var(--fg)}
+.ssheet .tile .v.z{opacity:.35}.advt th[data-act]{cursor:pointer}.advt th.on{color:var(--accent);text-decoration:underline}
+.carer{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.carer:last-child{border-bottom:0}.carer>span{min-width:0}.carer>b{flex:none;text-align:right}.carer small{font-weight:500;color:var(--muted);font-size:12px}
+.carer>span>.muted{display:block}.advt th,.advt td{padding-left:4px;padding-right:4px}.ssheet .tile .k{hyphens:manual}
