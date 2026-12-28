@@ -1327,3 +1327,10 @@ Demande des joueurs, surtout des intérieurs : voir tout ce qu'ils font, pas seu
 ### Un seul bouton orange sur l'accueil du bureau, toute l'année (27/12/2026)
 
 Du 24 au 10 du mois suivant, la carte « Le point est prêt » s'ajoutait avec un second bouton orange plein. Son bouton passe au trait (`.btn.line`). La carte garde son cadre orange. Le seul bouton orange plein reste celui de la séance.
+
+### Le message du point du président, refait (28/12/2026)
+
+- Le message s'adresse aux **membres**. Aucune consigne aux participants (« merci de régler le jour même » retiré) : on dit ce qui reste à encaisser et que le bureau relance.
+- Le financement d'une séance se lit en quatre temps : coût, part des cotisations, reste à trouver en nombre de participations, ce qu'on a encaissé en moyenne dans le mois. La conclusion ouvre le paragraphe (« Chaque séance est financée »), l'excédent ou le manque par dimanche le ferme.
+- Le texte tient seul : plus de renvoi aux images. Bouton **« Copier le texte »** sous le message, à toutes les étapes.
+- `ED_NOTES` : une annonce du bureau ajoutée au point d'un mois précis. Décembre 2026 : principe des récompenses de fin de saison validé par le bureau, règles et budget au point suivant.
