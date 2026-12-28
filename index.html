@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-28 10:01';</script>
+window.HS_VERSION = '2026-12-28 10:05';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -3660,7 +3660,7 @@ function editionOf(ym,over){ const a=editionAuto(ym); const e=(a.pt&&a.pt.ed)||{
   ed.net=netYear(a.cs,a.fc,ed.due); ed.endCash=ed.cash+ed.net.recFut-ed.net.depFut; ed.packEnd=a.fc.end; { const j=juneCash(a.ser); ed.june=j?{date:j.date,v:j.v+(ed.cash-a.appCash)}:null; } ed.carry=ed.endCash-ed.net.end; /* fin de saison = reliquat de la saison passée + bénéfice net de l'exercice */ ed.diffs=[['En caisse',ed.cash,a.cash],['Reste dû au Hoops',ed.due,a.due]].filter(d=>Math.abs(d[1]-d[2])>0.5).map(([l,v,ref])=>({l,v,ref,big:Math.abs(v-ref)>GAP_MAX})); return ed; }
 const pctDelta=(v,ref)=>ref>0?Math.round(100*(v-ref)/ref):null;
 // Une annonce du bureau, ajoutée au point d'un mois précis. Le 28/12/2026 : le bureau a validé l'enveloppe des récompenses (environ 225 €, prise sur la caisse) et la soumet à l'avis des membres.
-const ED_NOTES={'2026-12':'*Récompenses de fin de saison :* le bureau propose une enveloppe d\'environ 225 €, prise sur la caisse. Elle finance des trophées et des médailles remis au barbecue, et un cadeau pour le MVP de la saison. La proposition est soumise à votre avis : dites-nous ce que vous en pensez.'};
+const ED_NOTES={'2026-12':'*Récompenses de fin de saison :* le bureau propose une enveloppe d\'environ 225 €, prise sur la caisse. Elle finance des trophées et des médailles remis au barbecue, et un cadeau pour le MVP de la saison. Elle n\'est pas déduite de la projection ci-dessus. La proposition est soumise à votre avis : dites-nous ce que vous en pensez.'};
 function editionText(ed){ const a=ed.a; const N=ed.net; const eur=v=>Math.round(v).toLocaleString('fr-FR').replace(/[  ]/g,' ')+' €'; const sg=v=>(v>=0?'+':'−')+eur(Math.abs(v)); const pl=(n,w)=>n+' '+w+(n>1?'s':'');
   /* Le texte accompagne les deux images : il ne redonne pas leurs chiffres, il dit ce qu'il faut en comprendre. Court, sans liste. */
   const L=['*Le point '+deMois(ed.ym)+'*',''];
@@ -3674,7 +3674,7 @@ function editionText(ed){ const a=ed.a; const N=ed.net; const eur=v=>Math.round(
   const dueM=Object.keys(a.dueBy).sort().map(k=>a.dueBy[k]+' en '+monthName(k)).join(', ');
   /* le message va aux membres : ceux qui doivent une participation ne le lisent pas. On dit ce qui reste dû et qui s'en occupe, sans consigne. */
   L.push(a.nDue?'*'+eur(a.dueEur)+' restent à encaisser* auprès de participants non adhérents ('+pl(a.nDue,'séance')+(dueM?' : '+dueM:'')+'). Le bureau relance.':'*Toutes les participations sont réglées.*','');
-  if(a.fc.closed){ L.push('*Projection à rythme constant :* environ '+(ed.june?eur(ed.june.v)+' en caisse fin juin (le '+dayMonth(ed.june.date)+'), avant le barbecue, et ':'')+eur(ed.endCash)+' à la fin du pack (le '+dayMonth(ed.packEnd)+')'+(ed.june?', barbecue non déduit':'')+'.'+(N.end<0?' Attention : sur cet exercice, nous dépensons plus que nous n\'encaissons ('+sg(N.end)+').':''),''); }
+  if(a.fc.closed){ L.push('*Projection à rythme constant'+(ed.due>0?', solde du pack payé':'')+' :* environ '+(ed.june?eur(ed.june.v)+' en caisse fin juin (le '+dayMonth(ed.june.date)+'), avant le barbecue, et ':'')+eur(ed.endCash)+' à la fin du pack (le '+dayMonth(ed.packEnd)+')'+(ed.june?', barbecue non déduit':'')+'.'+(N.end<0?' Attention : sur cet exercice, nous dépensons plus que nous n\'encaissons ('+sg(N.end)+').':''),''); }
   if(ED_NOTES[ed.ym]) L.push(ED_NOTES[ed.ym],'');
   /* le texte doit tenir seul : il peut partir sans les images */
   L.push('Des questions ? On en parle dimanche.'); return L.join('\n'); }
