@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-28 07:44';</script>
+window.HS_VERSION = '2026-12-28 10:01';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -3659,8 +3659,8 @@ function editionOf(ym,over){ const a=editionAuto(ym); const e=(a.pt&&a.pt.ed)||{
   const ed={ym,a,cash:+pick('cash',a.cash),due:+pick('due',a.due),gestion:pick('gestion',a.gestion.join('\n')),facts:pick('facts',a.facts.join('\n')),next:pick('next',a.next.join('\n')),status:e.status||'',by:e.by,byId:e.byId,at:e.at,okBy:e.okBy,okAt:e.okAt,sharedAt:e.sharedAt};
   ed.net=netYear(a.cs,a.fc,ed.due); ed.endCash=ed.cash+ed.net.recFut-ed.net.depFut; ed.packEnd=a.fc.end; { const j=juneCash(a.ser); ed.june=j?{date:j.date,v:j.v+(ed.cash-a.appCash)}:null; } ed.carry=ed.endCash-ed.net.end; /* fin de saison = reliquat de la saison passée + bénéfice net de l'exercice */ ed.diffs=[['En caisse',ed.cash,a.cash],['Reste dû au Hoops',ed.due,a.due]].filter(d=>Math.abs(d[1]-d[2])>0.5).map(([l,v,ref])=>({l,v,ref,big:Math.abs(v-ref)>GAP_MAX})); return ed; }
 const pctDelta=(v,ref)=>ref>0?Math.round(100*(v-ref)/ref):null;
-// Une annonce du bureau, ajoutée au point d'un mois précis. Décision du bureau du 28/12/2026 sur les récompenses de fin de saison.
-const ED_NOTES={'2026-12':'*Récompenses de fin de saison :* le bureau a validé le principe. Trophées et médailles seront remis au barbecue. Règles et budget dans le prochain point.'};
+// Une annonce du bureau, ajoutée au point d'un mois précis. Le 28/12/2026 : le bureau a validé l'enveloppe des récompenses (environ 225 €, prise sur la caisse) et la soumet à l'avis des membres.
+const ED_NOTES={'2026-12':'*Récompenses de fin de saison :* le bureau propose une enveloppe d\'environ 225 €, prise sur la caisse. Elle finance des trophées et des médailles remis au barbecue, et un cadeau pour le MVP de la saison. La proposition est soumise à votre avis : dites-nous ce que vous en pensez.'};
 function editionText(ed){ const a=ed.a; const N=ed.net; const eur=v=>Math.round(v).toLocaleString('fr-FR').replace(/[  ]/g,' ')+' €'; const sg=v=>(v>=0?'+':'−')+eur(Math.abs(v)); const pl=(n,w)=>n+' '+w+(n>1?'s':'');
   /* Le texte accompagne les deux images : il ne redonne pas leurs chiffres, il dit ce qu'il faut en comprendre. Court, sans liste. */
   const L=['*Le point '+deMois(ed.ym)+'*',''];

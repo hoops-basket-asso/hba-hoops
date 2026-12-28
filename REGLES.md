@@ -1333,4 +1333,4 @@ Du 24 au 10 du mois suivant, la carte « Le point est prêt » s'ajoutait avec u
 - Le message s'adresse aux **membres**. Aucune consigne aux participants (« merci de régler le jour même » retiré) : on dit ce qui reste à encaisser et que le bureau relance.
 - Le financement d'une séance se lit en quatre temps : coût, part des cotisations, reste à trouver en nombre de participations, ce qu'on a encaissé en moyenne dans le mois. La conclusion ouvre le paragraphe (« Chaque séance est financée »), l'excédent ou le manque par dimanche le ferme.
 - Le texte tient seul : plus de renvoi aux images. Bouton **« Copier le texte »** sous le message, à toutes les étapes.
-- `ED_NOTES` : une annonce du bureau ajoutée au point d'un mois précis. Décembre 2026 : principe des récompenses de fin de saison validé par le bureau, règles et budget au point suivant.
+- `ED_NOTES` : une annonce du bureau ajoutée au point d'un mois précis. Décembre 2026 : le bureau propose une enveloppe d'environ 225 € prise sur la caisse pour les récompenses de fin de saison, soumise à l'avis des membres.
