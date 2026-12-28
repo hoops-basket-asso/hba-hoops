@@ -1346,3 +1346,15 @@ Constat du 28/12 : 39 lignes « à vérifier » restaient ouvertes sur 9 séance
 - Limite connue : un contrôle ajouté plus tard qui trouverait de vrais oublis dans une vieille séance arrivera directement en gris.
 
 Test : `tests/dimanche.js`.
+
+## Écran large : PC et tablette en paysage (28/12/2026)
+
+À partir de 1100 px de large. Le téléphone ne change pas.
+
+- **Le menu monte dans le bandeau du haut** (`html.wide`, le bloc `#tabs` est déplacé dans `.top`). Plus de barre en bas de l'écran. Une fenêtre rétrécie le remet en bas.
+- **Les fenêtres s'ouvrent au centre** de l'écran, plus collées en bas. **Échap** les ferme, comme un clic à côté.
+- **Survol** : tout ce qui se clique prend la main et s'éclaire au passage de la souris. **Clavier** : l'élément actif est entouré en orange.
+- **Page Joueurs** : grille lue de gauche à droite puis à la ligne (les colonnes de journal obligeaient à descendre en bas de page puis à remonter). Pas d'intercalaires de lettres sur écran large.
+- **Tri des joueurs, sur tous les écrans** : par nom (départ), par note, par présence.
+- **La ligne d'un joueur** donne dimanches et matchs joués, puis points, passes et rebonds par match (rebonds à partir de 3 matchs suivis).
+- Stats, onglet Trophées : les puces occupent toute la largeur (elles prenaient une colonne entière).
