@@ -62,4 +62,5 @@ function removeFromSession(s,ids){ const X=new Set(ids); s.present=(s.present||[
   s.changes=s.changes||[]; ids.forEach(pid=>s.changes.push({t:Date.now(),pid,from:null,to:null,reason:'retiré à la clôture : n\'a pas joué',afterMatch:(s.matches||[]).length})); saveSession(s,['present','teams','matches','changes']); }
 // Relecture de la saisie : les lignes qui ressemblent à une erreur de doigt. Réglages calés sur la saison 2026-27 (10 séances, 3 400 actions : une vingtaine de lignes signalées, dont les erreurs connues du 13 décembre).
 // Ce contrôle signale, il ne corrige rien. Le bureau corrige la ligne ou la marque « C'est bon » (gardé dans la séance, champ chkOk).
+const CHK_OLD_DAYS=14; /* au-delà, les lignes à vérifier d'une séance sont repliées : plus de bandeau, une ligne grise */
 const CHK_V2_FROM='2026-12-20', CHK_POSS_MS=40000, CHK_FOUL_STOP_MS=8000 /* chrono arrêté : deux noms saisis coup sur coup = souvent une correction */, CHK_DUP_MS=2000, CHK_DUP_STOP_MS=15000 /* chrono arrêté : la même faute du même joueur notée deux fois */, CHK_FOUL_MS=3000, CHK_AND1_MS=25000, CHK_STL_MS=15000, CHK_STOP_N=4, CHK_PLAY=['pt','miss','reb','to','stl','blk'];

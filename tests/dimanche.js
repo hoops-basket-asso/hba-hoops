@@ -32,6 +32,13 @@ const { chromium } = require('playwright'); const fs=require('fs');
  const openJ=async()=>{ await p.evaluate(sid=>{ const S=window.__hs.S; S.sheet=null; S.sid=sid; S.view='stats'; S.period='session'; window.__hs.render(); },info.sid); await p.waitForTimeout(300); await p.click('#main >> text="Équipes"').catch(()=>{}); await p.waitForTimeout(400); };
  await openJ(); const n0=k.length; E(await p.$('#chkLine'),'ligne « à vérifier » absente du journal des matchs'); E(new RegExp(n0+' lignes? à vérifier').test(await p.innerText('#chkLine').catch(()=>'')),'le compte affiché ne suit pas : '+(await p.innerText('#chkLine').catch(()=>'')));
  E(/saisie allégée/.test(await p.innerText('#simpleCost').catch(()=>'')),'phrase sur la saisie allégée absente');
+ // ---- séance de plus de 14 jours : le bandeau laisse place à une ligne grise, la feuille reste accessible (28/12/2026)
+ { const setD=async days=>{ await p.evaluate(([sid,days])=>{ const x=new Date(Date.now()-days*864e5); const iso=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); window.__hs.S.sessions[sid].date=iso; window.__hs.render(); },[info.sid,days]); await p.waitForTimeout(200); };
+   await setD(14); E(await p.$('#chkLine')&&!(await p.$('#chkOld')),'séance de 14 jours pile : le bandeau reste');
+   await setD(15); const nOld=await p.evaluate(sid=>window.__hs.entryChecks(window.__hs.S.sessions[sid]).length,info.sid); /* les contrôles du 21/12 ne portent pas sur une séance plus vieille : le compte peut baisser */ const old=await p.innerText('#chkOld').catch(()=>''); E(!(await p.$('#chkLine')),'séance de 15 jours : le bandeau orange devait disparaître'); E(nOld>0&&new RegExp('^'+nOld+' lignes? non relues?, classées? après 14 jours').test(old)&&/Les voir/.test(old),'séance de 15 jours : ligne grise attendue ('+old+')');
+   E(!(await p.evaluate(sid=>(window.__hs.S.sessions[sid].chkOk||[]).length,info.sid)),'le repli ne doit rien valider tout seul');
+   await p.click('#chkOld [data-act="chk-open"]'); await p.waitForTimeout(300); E((await p.$$('#chkSheet .chkr')).length===nOld,'séance ancienne : « Les voir » ouvre la feuille complète'); await p.evaluate(()=>{ window.__hs.S.sheet=null; });
+   await setD(0); E(await p.$('#chkLine'),'retour à aujourd\'hui : le bandeau revient'); }
  await p.click('[data-act="chk-open"]'); await p.waitForTimeout(300); E((await p.$$('#chkSheet .chkr')).length===n0,'feuille : une ligne par alerte'); E(/Doublon/.test(await p.innerText('#chkSheet'))&&/lui-même/.test(await p.innerText('#chkSheet')),'feuille : textes en clair');
  E(await p.evaluate(()=>{ const s=document.querySelector('#chkSheet'); return s.scrollWidth<=s.clientWidth+1; }),'feuille : débordement horizontal');
  // C'est bon : sur l'and-one

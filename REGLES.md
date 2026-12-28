@@ -1334,3 +1334,15 @@ Du 24 au 10 du mois suivant, la carte « Le point est prêt » s'ajoutait avec u
 - Le financement d'une séance se lit en quatre temps : coût, part des cotisations, reste à trouver en nombre de participations, ce qu'on a encaissé en moyenne dans le mois. La conclusion ouvre le paragraphe (« Chaque séance est financée »), l'excédent ou le manque par dimanche le ferme.
 - Le texte tient seul : plus de renvoi aux images. Bouton **« Copier le texte »** sous le message, à toutes les étapes.
 - `ED_NOTES` : une annonce du bureau ajoutée au point d'un mois précis. Décembre 2026 : le bureau propose une enveloppe d'environ 225 € prise sur la caisse pour les récompenses de fin de saison, soumise à l'avis des membres.
+
+## Lignes à vérifier : repliées après 14 jours (28/12/2026)
+
+Constat du 28/12 : 39 lignes « à vérifier » restaient ouvertes sur 9 séances passées. Après correction du 20/12 et de deux fautes en double, il en restait 25 : 17 « deux fautes coup sur coup » dont rien ne dit laquelle garder, 6 « chrono arrêté » impossibles à rattraper, 2 oublis sans nom. Aucune ne touche un score, un vainqueur ni la note. Le bandeau orange restait pourtant affiché sur ces séances, pour toujours.
+
+- **Séance de plus de `CHK_OLD_DAYS` (14) jours** (`chkOld`) : dans « Journal des matchs », le bandeau orange et son bouton laissent place à une ligne grise, « N lignes non relues, classées après 14 jours. Les voir ».
+- « Les voir » ouvre la même feuille « Saisie à vérifier » : on peut toujours corriger, compléter ou valider.
+- **Rien n'est validé tout seul** : `chkOk` ne change pas, `entryChecks` renvoie les mêmes lignes. Seul l'affichage change.
+- Une séance de 14 jours pile garde son bandeau. La clôture et la relecture de fin de match ne changent pas.
+- Limite connue : un contrôle ajouté plus tard qui trouverait de vrais oublis dans une vieille séance arrivera directement en gris.
+
+Test : `tests/dimanche.js`.
