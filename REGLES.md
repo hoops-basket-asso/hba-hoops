@@ -1408,3 +1408,22 @@ Retour de Michel K.B. : l'explication est claire une fois comprise, les textes p
 ### Explications de la formule : « Lui », « N°1 du groupe », « Sa note » (29/12/2026)
 
 « Le meilleur est à 156,5 → 8,3 sur 10 » prêtait à confusion (retour de Wilfried). Chaque mesure s'écrit maintenant sur trois lignes fixes : **Lui** (son chiffre), **N°1 du groupe** (le plus haut des classés, avec son prénom, « vaut 10 »), **Sa note** sur 10. L'attaque a deux mesures numérotées. Une phrase grise sous les lignes quand il faut une précision.
+
+## Les victoires avant le poids dans l'équipe, l'adresse, et la note du mois (29/12/2026)
+
+Constat sur décembre : à production égale par match, Landry K. passait devant Stéphane T. parce que ses équipes marquaient moins (poids dans l'équipe 46 % contre 34 %), alors que Stéphane gagnait 67 % de ses matchs contre 50 %. Quatre décisions de Wilfried, simulées sur la sauvegarde du 27/12.
+
+- **Poids dans l'équipe : 20 % → 10 %. Victoires : 15 % → 25 %** (`NOTE_S`). Le poids dans l'équipe départage deux joueurs qui produisent autant ; il ne passe plus devant celui qui fait gagner son équipe. On garde 10 % plutôt que 5 % : les victoires dépendent aussi des coéquipiers.
+- **Note du jour** (`NOTE_D`) : poids dans l'équipe 25 % → 15 %, victoires 15 % → 25 %. Pour les dimanches à venir : les MVP déjà annoncés restent figés.
+- **Adresse** : points marqués par tir tenté (2 × paniers à 2 + 3 × paniers à 3, divisés par les tirs), sur les matchs où les tirs sont notés (niveau Tirs ou Complet, `gpR`). Elle fait partie de l'attaque : `NOTE_AD` = 10 % de la note quand tous les matchs sont suivis, au prorata sinon, pris sur le total de points et passes. Chiffre prudent : 30 tirs fictifs à la moyenne du groupe (`ADR_K`). Elle n'entre pas dans la note du jour : il y a trop peu de tirs en un dimanche. Les lancers francs n'y sont pas.
+- **Note du mois** : la présence est une condition d'entrée (60 % des dimanches et le minimum de matchs), plus une pénalité. Une fois éligible, la régularité vaut 10 pour tous (`noteParts(…,{regFull:true})`). Elle comptait trois fois : la condition, le total de points et passes, et les 20 % de régularité. La vue « mois » des stats suit la même règle. La note de saison garde ses 20 % de régularité.
+- **Hors de la note** : les balles perdues.
+- Ordre des termes dans « Le calcul, terme par terme » : attaque, victoires, régularité, poids dans l'équipe, défense, jeu sans ballon.
+
+Effet au 27/12/2026 :
+
+- Décembre (en cours, figé à la première ouverture du bureau à partir du 1er janvier) : Stéphane T. 9,0, Claude T. 8,8, Landry K. 8,7. Avec l'ancienne formule : Landry K. 9,0, Claude T. 8,7, Claude N. 8,4.
+- Saison : Landry K. reste 1er (9,7 → 9,5). Claude N. passe de 4e à 2e. Stéphane T., Gilles S. et Michel K.B. se tiennent en 0,01 point (3e à 5e). L'adresse pèse 4 % de la note de saison (41 % des matchs joués ont leurs tirs notés).
+- Octobre et novembre sont déjà annoncés et figés (Gilles S., Landry K.). Avec la nouvelle formule, novembre serait allé à Gilles S.
+- Les MVP du jour sont tous figés. Deux auraient changé (20 et 27 décembre).
+- À savoir : la règle a été changée après lecture du classement de décembre, et le nouveau premier est membre du bureau. Recommandation faite à Wilfried : faire valider la règle par Claude N., Stéphane s'abstenant.
