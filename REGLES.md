@@ -1400,3 +1400,7 @@ Un MVP annoncé dans le groupe ne change plus, même quand la formule de la note
 - Les six autres dimanches (11 et 18 octobre, 1er, 8 et 15 novembre, 27 décembre) sont figés dans le code, par date (`MVP_LOCK0`), sur le MVP affiché au moment du passage au jeu sans ballon. Aucun n'avait changé avec la nouvelle formule.
 - Le bureau garde la main : figer un autre joueur depuis la séance l'emporte sur `MVP_LOCK0`.
 - À partir du 3 janvier 2027, le MVP du jour sort de la nouvelle formule. Le bureau le fige après les corrections, comme avant.
+
+### Les explications de la formule, simplifiées (29/12/2026)
+
+Retour de Michel K.B. : l'explication est claire une fois comprise, les textes peuvent être allégés. Chaque explication suit le même ordre : son chiffre, celui du meilleur, sa note sur 10. Plus de division écrite dans le texte, plus de « chiffre prudent ». L'attaque ne cite plus « 20 % » et « 15 % », qui ne collaient plus avec la part affichée : elle dit « la moyenne des deux, le total comptant un peu plus (4 pour 3) ». Pour la suite, on attend les questions des joueurs avant de reformuler.
