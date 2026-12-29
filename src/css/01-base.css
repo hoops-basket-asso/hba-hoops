@@ -509,3 +509,8 @@ html.wide .sheet-bg{align-items:center;padding:24px}html.wide .sheet{border-radi
 .mhc.mois{--mc:#9FB3C8;background:linear-gradient(135deg,#0E1217 0%,#161D26 55%,#1F2A36 100%)}
 .mhw{position:relative;z-index:1;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.28);font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:6px;color:#F4F1EA}
 .mhx{align-self:flex-start;background:none;border:0;padding:4px 0;color:inherit;opacity:.65;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;min-height:28px}
+
+/* Ton mois : le rapport du début de mois */
+.mhgo{position:relative;z-index:1;margin-top:12px;width:100%;background:rgba(255,255,255,.1);color:#F4F1EA;border:1px solid var(--mc,#E8C766);font-weight:800}.potm .mhgo{border-color:#E8C766}
+.st-duo{display:flex;justify-content:center;margin:0 0 14px}.st-duo>*{box-shadow:0 0 0 3px #12151B,0 0 0 5px var(--accent-hi)}.st-duo>*+*{margin-left:-18px}
+.st-care{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.28);font-size:15px;line-height:1.4}

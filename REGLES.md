@@ -1454,3 +1454,24 @@ Idée de Wilfried, avec quatre garde-fous qu'il a validés.
 - **« Ne plus me le dire »** : le choix est gardé sur l'appareil (`hs-care-off`).
 - Décembre 2026 : un seul joueur concerné (19 balles perdues en 14 matchs suivis pour 7 passes). Stéphane T. (13 balles perdues, 17 passes) et Claude N. (15 et 17) ne le sont pas.
 - Les fautes personnelles n'y entrent pas (pas de limite de fautes, décision du bureau).
+
+### Contres et lancers francs dans les meilleurs du mois (29/12/2026)
+
+- **Contreur** : au moins 4 contres dans le mois (`MB_BLK`). **Lancers francs** : au moins 10 tentés et 60 % de réussite (`MB_FTA`, `MB_FTP`).
+- Les seuils laissent ces deux titres vides la plupart des mois : en décembre 2026, le meilleur total est de 2 contres, et un seul joueur atteint 10 lancers (5 sur 10).
+- Ordre des titres : victoires, passes, rebonds, interceptions, contres, points, paniers à 3 points, adresse, lancers francs, capitaine.
+
+## Ton mois : le rapport du début de mois (29/12/2026)
+
+Demande de Wilfried : les duos, les zones de tir et d'autres chiffres existent dans l'appli mais les joueurs s'arrêtent à leur fiche. Le rapport les fait remonter une fois par mois.
+
+- **Pour qui** : tout joueur qui a joué au moins un match dans le mois. À partir de décembre 2026.
+- **Quand** : du 1er du mois au lendemain du premier dimanche. Il s'ouvre seul une fois (sauf si le joueur a coupé les ouvertures automatiques), puis par le bouton « Voir mon mois » de sa carte d'accueil.
+- **Trois pages au plus**, dans le lecteur du film du dimanche :
+  1. **Le mois** : note du mois (s'il est éligible), victoires, points, passes ; ses titres (« N°1 aux passes »), sinon son point fort (son meilleur rang du groupe, dans les cinq premiers) ; son meilleur dimanche.
+  2. **Le duo** : le coéquipier avec qui il gagne le plus, sur deux mois glissants. Au moins 8 matchs ensemble et une victoire sur deux (`MS_DUO`). « L'un sans l'autre » n'est écrit que si le duo fait mieux. Et le coéquipier avec qui il joue le plus.
+  3. **Les tirs** : réussis sur tentés, le terrain par zone, sa meilleure zone (33 % au moins), la zone où il tire le plus. Au moins 8 tirs avec zone.
+- **Une page sans matière positive est sautée** : pas de duo sous 50 %, pas de page de tirs sans une zone à 33 % ou une adresse de 30 %. Le rapport montre ce qui a marché.
+- **Dernière page** : le point d'attention s'il y en a un (privé), une phrase de fin, « Voir ma fiche ».
+- **Carte d'accueil** : chaque joueur du mois a la sienne (podium, meilleurs, ou une carte sobre « ton bilan du mois est prêt »). Sans rang dans les cinq premiers, la carte donne ses dimanches, points et victoires, sans parler de point fort.
+- Tournures neutres pour les joueuses : « N°1 aux points », « Tu joues le plus souvent avec ».
