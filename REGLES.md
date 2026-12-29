@@ -1365,3 +1365,16 @@ Test : `tests/dimanche.js`.
 - Les termes suivent les poids de la note de saison (`NOTE_S`) : attaque 35 %, poids dans l'équipe 20 %, régularité 20 %, victoires 15 %, défense 10 %, moins les techniques.
 - Les chiffres sont arrondis à l'affichage : la somme écrite peut différer de 0,1 de la note.
 - **Trophée « Meilleur rebondeur »** (`reb`) : le plus de rebonds par match suivi en saisie complète, présent deux dimanches sur trois, au moins 10 matchs suivis (`AW_REB_MIN`). Il vient après l'artilleur à 3 points. La note, elle, ne change pas avec ce lot.
+
+## La note compte le jeu sans ballon (29/12/2026)
+
+Décision de Wilfried, après la demande des intérieurs : la saisie complète devient le standard, la note doit suivre.
+
+- **Nouvelle part « jeu sans ballon »** : rebonds + interceptions + contres par match suivi en saisie complète, ramenés au meilleur (= 10).
+- **Son poids suit la saisie** : `NOTE_H` = 15 % quand tous les matchs de la période sont suivis en complet, au prorata sinon (36 % de matchs suivis = 5,4 %). Sans match suivi, la note est exactement celle d'avant.
+- **Elle est prise sur l'attaque et le poids dans l'équipe**, au prorata. À 100 % de matchs suivis : attaque 25 %, poids dans l'équipe 15 %, jeu sans ballon 15 %, régularité 20 %, victoires 15 %, défense 10 %.
+- **Chiffre prudent** : ramené vers la moyenne tant que le joueur a peu de matchs suivis (10 matchs fictifs sur la saison, 3 sur un dimanche).
+- **Hors de la note** : les balles perdues (elles pénaliseraient les meneurs) et les tirs ratés.
+- Un match compte comme « suivi » pour un joueur s'il l'a joué et que le match est en saisie complète (`gpF`).
+- Effet au 27/12/2026 : aucune note de saison ne bouge de plus de 0,3 point. Claude N. passe de 2e à 4e (les 2e, 3e et 4e se tiennent en 0,1), Karl M. de 15e à 13e.
+- Le joueur du mois déjà annoncé reste figé. La fiche du joueur montre le nouveau terme dans « Le calcul, terme par terme ».

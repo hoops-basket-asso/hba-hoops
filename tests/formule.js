@@ -11,13 +11,24 @@ const { chromium } = require('playwright'); const fs=require('fs');
  const pid=await p.evaluate(()=>{ const h=window.__hs; const L=h.ladderOf(h.seasonLadderSessions()); return L.list.length>=3?L.list[1].r.id:null; }); E(pid,'il faut au moins 3 joueurs classés dans le jeu d\'essai');
  await p.evaluate(id=>{ const h=window.__hs,S=h.S; S.nfOpen=null; S.sheet={type:'detail',pid:id,tab:'all'}; h.render(); },pid); await p.waitForTimeout(500);
  const f=await p.evaluate(id=>{ const h=window.__hs; const L=h.ladderOf(h.seasonLadderSessions()); const e=L.list.find(x=>x.r.id===id); const T=[...document.querySelectorAll('#noteFormula [data-act="nf-open"]')].map(b=>({k:b.dataset.id,t:b.textContent.replace(/\s+/g,' ').trim()})); const num=s=>parseFloat(s.replace(',','.')); const terms=T.map(x=>{ const m=x.t.match(/(\d+) % × ([\d,]+)/); return m?[+m[1]/100,num(m[2])]:null; }); const pen=document.querySelector('#noteFormula .nft.pen .num'); return {n:T.length,keys:T.map(x=>x.k).join(),sum:terms.every(Boolean)?terms.reduce((a,t)=>a+t[0]*t[1],0)-(pen?num(pen.textContent):0):null,w:terms.every(Boolean)?terms.reduce((a,t)=>a+t[0],0):0,note:e.note,eq:document.querySelector('#noteFormula .nft.eq b').textContent,why:!!document.querySelector('#nfWhy')}; },pid);
- E(f.n===5&&f.keys==='A,T,R,W,D','cinq termes cliquables, dans l\'ordre des poids : '+f.keys);
+ E((f.n===5&&f.keys==='A,T,R,W,D')||(f.n===6&&f.keys==='A,T,R,W,D,H'),'cinq termes cliquables, six avec le jeu sans ballon : '+f.keys);
  E(Math.abs(f.w-1)<1e-9,'les parts font 100 % : '+f.w);
- E(f.sum!=null&&Math.abs(f.sum-f.note)<0.08,'la somme écrite redonne la note : '+f.sum+' pour '+f.note);
+ E(f.sum!=null&&Math.abs(f.sum-f.note)<0.12,'la somme écrite redonne la note : '+f.sum+' pour '+f.note);
  E(f.eq.replace(',','.')===f.note.toFixed(1)&&!f.why,'le résultat affiché est la note, rien d\'ouvert au départ : '+f.eq);
- for(const k of ['A','T','R','W','D']){ await p.click(`#noteFormula [data-act="nf-open"][data-id="${k}"]`); await p.waitForTimeout(200); const w=await p.evaluate(()=>{ const e=document.querySelector('#nfWhy'); return e?e.textContent.replace(/\s+/g,' '):''; }); E(/= [\d,]+ points? sur les/.test(w)&&/\d/.test(w)&&!/NaN|undefined|Infinity/.test(w),'terme '+k+' : explication chiffrée : '+w.slice(0,160)); }
- await p.waitForTimeout(450); /* la garde anti double appui ignore deux appuis identiques en moins de 350 ms */ await p.click('#noteFormula [data-act="nf-open"][data-id="D"]'); await p.waitForTimeout(300); E(!(await p.$('#nfWhy')),'un second appui referme le terme');
+ for(const k of f.keys.split(',')){ await p.click(`#noteFormula [data-act="nf-open"][data-id="${k}"]`); await p.waitForTimeout(200); const w=await p.evaluate(()=>{ const e=document.querySelector('#nfWhy'); return e?e.textContent.replace(/\s+/g,' '):''; }); E(/= [\d,]+ points? sur les/.test(w)&&/\d/.test(w)&&!/NaN|undefined|Infinity/.test(w),'terme '+k+' : explication chiffrée : '+w.slice(0,160)); }
+ await p.waitForTimeout(450); /* la garde anti double appui ignore deux appuis identiques en moins de 350 ms */ await p.click(`#noteFormula [data-act="nf-open"][data-id="${f.keys.split(',').pop()}"]`); await p.waitForTimeout(300); E(!(await p.$('#nfWhy')),'un second appui referme le terme');
  E(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&[...document.querySelectorAll('#noteFormula .nft')].every(b=>b.getBoundingClientRect().right<=innerWidth)),'la ligne de calcul tient dans l\'écran');
+ // la part « jeu sans ballon » : proportionnelle aux matchs suivis en complet, prise sur l'attaque et le poids dans l'équipe
+ const hp=await p.evaluate(()=>{ const h=window.__hs; const mk=(id,o)=>Object.assign({id,gp:20,gpF:0,sessions:5,w:10,pts:40,ast:10,tech:0,uns:0,min:0,tGp:0,orb:0,drb:0,stl:0,blk:0,tp:400},o);
+   const none=h.noteParts([mk('a',{}),mk('b',{pts:20}),mk('c',{pts:10})],5);
+   const full=h.noteParts([mk('a',{gpF:20,drb:2}),mk('b',{gpF:20,drb:40,orb:10,stl:5,blk:2}),mk('c',{gpF:20,drb:10})],5);
+   const half=h.noteParts([mk('a',{gpF:10,drb:2}),mk('b',{gpF:10,drb:20}),mk('c',{gpF:10,drb:5})],5);
+   const same=h.noteParts([mk('a',{gpF:20,drb:30}),mk('b',{gpF:20,drb:5}),mk('c',{gpF:20,drb:5,pts:5})],5);
+   return {none:[none.a.x.hW,none.a.x.kH,none.a.note],full:[full.a.x.hW,+full.a.x.kH.toFixed(4),full.b.H,full.a.H<full.c.H&&full.c.H<full.b.H],half:[+half.a.x.hW.toFixed(4),half.a.x.cov],same:same.a.note>same.b.note&&same.a.H===10}; });
+ E(hp.none[0]===0&&hp.none[1]===1,'aucun match suivi : la part vaut 0 et rien ne change : '+JSON.stringify(hp.none));
+ E(hp.full[0]===0.15&&hp.full[1]===+(1-0.15/0.55).toFixed(4)&&hp.full[2]===10&&hp.full[3],'tous les matchs suivis : 15 %, pris sur attaque et équipe, le meilleur vaut 10 : '+JSON.stringify(hp.full));
+ E(hp.half[0]===0.075&&hp.half[1]===0.5,'la moitié des matchs suivis : 7,5 % : '+JSON.stringify(hp.half));
+ E(hp.same,'à points et passes égaux, celui qui prend les rebonds a la meilleure note');
  // le trophée du rebondeur
  const aw=await p.evaluate(()=>{ const h=window.__hs; const ss=h.seasonLadderSessions(); const a=h.seasonAwardsRaw(ss,ss.length); const L=a.list||a; const x=L.find(q=>q.k==='reb'); return {keys:L.map(q=>q.k).join(),name:x&&x.name,desc:x&&x.desc}; });
  E(/three,reb,assidu/.test(aw.keys)&&aw.name==='Meilleur rebondeur'&&/10 matchs suivis/.test(aw.desc),'trophée « Meilleur rebondeur » après l\'artilleur : '+JSON.stringify(aw));

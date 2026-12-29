@@ -36,13 +36,13 @@ function sessionStats(sess){ const c=S._cache.stats[sess.id]; const sig=sigOf(se
 function sessionStatsRaw(sess){
   const teams={}; TEAMS.forEach(t=>{ if(sess.teams&&sess.teams[t]&&sess.teams[t].players.length) teams[t]={w:0,l:0,pf:0,pa:0}; });
   const pl={};
-  const P = id => pl[id] || (pl[id]={id,gp:0,gpApprox:0,w:0,pts:0,fg2:0,fg3:0,fta:0,ftm:0,pf:0,tech:0,uns:0,pm:0,ast:0,imp:0,nImp:0,min:0,chp:0,tp:0,onPm:0,onT:0,offPm:0,offT:0,tPts:0,tAst:0,tGp:0,gMin:0,wMin:0,onFor:0,onAg:0,offAg:0});
+  const P = id => pl[id] || (pl[id]={id,gp:0,gpApprox:0,w:0,pts:0,fg2:0,fg3:0,fta:0,ftm:0,pf:0,tech:0,uns:0,pm:0,ast:0,imp:0,nImp:0,min:0,chp:0,tp:0,onPm:0,onT:0,offPm:0,offT:0,tPts:0,tAst:0,tGp:0,gMin:0,wMin:0,onFor:0,onAg:0,offAg:0,gpF:0});
   let done=0;
   for(const m of sess.matches){
     if(m.status!=='done') continue; done++;
     const st=matchState(m,sess);
     for(const t of [m.home,m.away]){ const o=t===m.home?m.away:m.home; if(!teams[t]) continue; teams[t].pf+=st.score[t]; teams[t].pa+=st.score[o]; if(m.winner===t) teams[t].w++; else teams[t].l++;
-      const roster=(m.roster&&m.roster[t===m.home?'home':'away'])||sess.teams[t].players||[]; const tracked=!!st.subsBy[t]||!!m.fiveOk; for(const pid of roster){ if(tracked&&!(st.time[pid]>0)) continue; const p=P(pid); p.gp++; if(m.winner===t)p.w++; if(!tracked) p.gpApprox=(p.gpApprox||0)+1; const share=tracked&&st.dur?Math.min(1,(st.time[pid]||0)/st.dur):1; if(tracked){ p.min+=(st.time[pid]||0); const sp=st.pl[pid]||{}; p.tPts+=sp.pts||0; p.tAst+=sp.ast||0; p.onFor+=sp.onFor||0; p.onAg+=sp.onAg||0; p.tGp++; p.gMin+=share; if(m.winner===t) p.wMin+=share; } p.chp+=(m.winner===t?2:1)*share; p.tp+=st.score[t]; }
+      const roster=(m.roster&&m.roster[t===m.home?'home':'away'])||sess.teams[t].players||[]; const tracked=!!st.subsBy[t]||!!m.fiveOk; for(const pid of roster){ if(tracked&&!(st.time[pid]>0)) continue; const p=P(pid); p.gp++; if(matchLvl(m,sess)===2) p.gpF++; /* match joué et suivi en saisie complète */ if(m.winner===t)p.w++; if(!tracked) p.gpApprox=(p.gpApprox||0)+1; const share=tracked&&st.dur?Math.min(1,(st.time[pid]||0)/st.dur):1; if(tracked){ p.min+=(st.time[pid]||0); const sp=st.pl[pid]||{}; p.tPts+=sp.pts||0; p.tAst+=sp.ast||0; p.onFor+=sp.onFor||0; p.onAg+=sp.onAg||0; p.tGp++; p.gMin+=share; if(m.winner===t) p.wMin+=share; } p.chp+=(m.winner===t?2:1)*share; p.tp+=st.score[t]; }
       if(tracked&&st.dur>0){ const margin=st.score[t]-st.score[o]; for(const pid of roster){ const tm0=st.time[pid]||0; const sp0=st.pl[pid]||{}; const pm0=tm0>0?(sp0.pm||0):0, ag0=tm0>0?(sp0.onAg||0):0; const p0=P(pid); p0.onPm+=pm0; p0.onT+=tm0; p0.offPm+=margin-pm0; p0.offT+=Math.max(0,st.dur-tm0); p0.offAg+=st.score[o]-ag0; } }
       if(st.hasSubs){ const margin=st.score[t]-st.score[o];
         for(const pid of roster){ const tm=st.time[pid]||0; if(tm<15000||tm>st.dur-15000) continue; const x=st.pl[pid]||{pm:0}; const p=P(pid); p.imp=(p.imp||0)+((x.pm||0)-margin*tm/st.dur); p.nImp=(p.nImp||0)+1; } } }
@@ -81,6 +81,13 @@ function defRate(r){ return (r.min||0)>0?(r.onAg||0)/(r.min/600000):null; }
 function defOff(r){ return (r.offT||0)>0?(r.offAg||0)/(r.offT/600000):null; }
 function defOk(r,min=DEF_MIN){ return (r.min||0)>=min*60000; }
 function defLabel(r,min){ const v=defRate(r); return v==null?'–':fmtN(v)+(defOk(r,min)?'':' ≈'); }
+// Jeu sans ballon (29/12/2026) : rebonds + interceptions + contres par match suivi en saisie complète. Demande des intérieurs, qui ont moins le ballon.
+// Sa part vaut NOTE_H quand tous les matchs de la période sont suivis en complet, et elle est proportionnelle à la part de matchs suivis sinon
+// (38 % de matchs suivis = 5,7 %). Elle est prise sur l'attaque et le poids dans l'équipe, au prorata. Sans match suivi, rien ne change.
+// Chiffre prudent, comme la défense : ramené vers la moyenne tant que le joueur a peu de matchs suivis (HUSTLE_K matchs fictifs à la moyenne).
+// Les balles perdues et les tirs ratés n'entrent pas dans la note.
+const NOTE_H=0.15, HUSTLE_K={day:3,season:10};
+function hustle(r){ return (r.orb||0)+(r.drb||0)+(r.stl||0)+(r.blk||0); }
 const NOTE_MIN=30; // minutes chronométrées minimum pour noter l'attaque à la minute ; en dessous, on revient au calcul par match
 function att10(r,avgMin){ return (r.min||0)>=NOTE_MIN*60000?((r.tPts||0)+1.5*(r.tAst||0))/(r.min/600000):((r.pts||0)+1.5*(r.ast||0))/Math.max(1,r.gp)*10/avgMin; }
 function winMin(r){ return (r.gMin||0)>=2?r.wMin/r.gMin:(r.w||0)/Math.max(1,r.gp); }
@@ -90,8 +97,10 @@ function noteParts(rows,nSess){ const ok=rows.filter(r=>r.gp>0); const day=nSess
   // défense prudente : moyenne de la période, puis chaque joueur ramené vers elle selon ses minutes ; le meilleur vaut 10
   const tAg=ok.reduce((a,r)=>a+(r.onAg||0),0), tMin=ok.reduce((a,r)=>a+(r.min||0),0)/600000; const dAvg=tMin>0?tAg/tMin:0; const K=(day?DEF_K.day:DEF_K.season)/10;
   const dAdj=r=>dAvg>0?((r.onAg||0)+K*dAvg)/((r.min||0)/600000+K):1; const dBest=Math.min(...ok.map(dAdj));
-  ok.forEach(r=>{ const E=10*att(r)/mA, V=10*vol(r)/mV, A=day?E:(NOTE_S.vol*V+NOTE_S.eff*E)/wA, T=10*shareOf(r)/mT, Wn=10*win(r)/mW, R=10*reg(r), D=dAvg>0?10*dBest/dAdj(r):10; const pen=NOTE_W.tech*((r.tech||0)+(r.uns||0))/r.gp;
-    out[r.id]={A,T,W:Wn,R,E,V,D,x:{day,att:att(r),mA,vol:vol(r),mV,share:shareOf(r),mT,win:win(r),mW,dAdj:dAvg>0?dAdj(r):null,dBest:dAvg>0?dBest:null,pen,perMin:(r.min||0)>=NOTE_MIN*60000},note:Math.max(0,day?NOTE_D.att*A+NOTE_D.team*T+NOTE_D.def*D+NOTE_D.win*Wn+NOTE_D.reg*R-pen:wA*A+NOTE_S.team*T+NOTE_S.def*D+NOTE_S.win*Wn+NOTE_S.reg*R-pen)}; }); return out; }
+  const tF=ok.reduce((a,r)=>a+(r.gpF||0),0), tG=ok.reduce((a,r)=>a+(r.gp||0),0); const cov=tG?Math.min(1,tF/tG):0; const hW=NOTE_H*cov; const kH=1-hW/((day?NOTE_D.att:wA)+(day?NOTE_D.team:NOTE_S.team)); const hAvg=tF?ok.reduce((a,r)=>a+hustle(r),0)/tF:0; const KH=day?HUSTLE_K.day:HUSTLE_K.season;
+  const hAdj=r=>(hustle(r)+KH*hAvg)/((r.gpF||0)+KH); const hBest=hW>0?Math.max(1e-9,...ok.map(hAdj)):1;
+  ok.forEach(r=>{ const E=10*att(r)/mA, V=10*vol(r)/mV, A=day?E:(NOTE_S.vol*V+NOTE_S.eff*E)/wA, T=10*shareOf(r)/mT, Wn=10*win(r)/mW, R=10*reg(r), D=dAvg>0?10*dBest/dAdj(r):10, Hs=hW>0?10*hAdj(r)/hBest:10; const pen=NOTE_W.tech*((r.tech||0)+(r.uns||0))/r.gp;
+    out[r.id]={A,T,W:Wn,R,E,V,D,H:Hs,x:{day,hW,kH,cov,hAdj:hW>0?hAdj(r):null,hBest:hW>0?hBest:null,hRaw:hustle(r),gpF:r.gpF||0,att:att(r),mA,vol:vol(r),mV,share:shareOf(r),mT,win:win(r),mW,dAdj:dAvg>0?dAdj(r):null,dBest:dAvg>0?dBest:null,pen,perMin:(r.min||0)>=NOTE_MIN*60000},note:Math.max(0,day?kH*(NOTE_D.att*A+NOTE_D.team*T)+hW*Hs+NOTE_D.def*D+NOTE_D.win*Wn+NOTE_D.reg*R-pen:kH*(wA*A+NOTE_S.team*T)+hW*Hs+NOTE_S.def*D+NOTE_S.win*Wn+NOTE_S.reg*R-pen)}; }); return out; }
 // Niveau de la note : un mot doux pour le joueur lui-même, une pastille seule dans les classements publics (le calcul ne change pas).
 const NOTE_LV=[[8.5,'Énorme','lv5'],[7,'Très bon','lv4'],[5.5,'Solide','lv3'],[4,'Correct','lv2'],[0,'En rodage','lv1']];
 function noteLv(v){ return v==null||isNaN(v)?null:NOTE_LV.find(x=>v>=x[0]); }
@@ -116,7 +125,7 @@ function mvpPick(rows,minGp){ const mg=minGp!=null?minGp:Math.min(MIN_DAY,Math.m
 function aggregate(sessions){
   const pl={}; const P = id => pl[id] || (pl[id]={id,sessions:0,gp:0,gpApprox:0,w:0,pts:0,fg2:0,fg3:0,fta:0,ftm:0,pf:0,tech:0,uns:0,pm:0,ast:0,imp:0,nImp:0,min:0,chp:0,shareSum:0,nShare:0,onPm:0,onT:0,offPm:0,offT:0,tPts:0,tAst:0,tGp:0,gMin:0,wMin:0,onFor:0,onAg:0,offAg:0});
   let matches=0;
-  for(const s of sessions){ const ss=sessionStats(s); matches+=ss.done; for(const [pid,x] of Object.entries(ss.pl)){ const p=P(pid); p.sessions++; if(sessFull(s)) p.sessR=(p.sessR||0)+1; for(const k of ['gp','gpApprox','w','pts','fg2','fg3','fta','ftm','pf','tech','uns','pm','ast','imp','nImp','min','chp','onPm','onT','offPm','offT','tPts','tAst','tGp','gMin','wMin','onFor','onAg','offAg','a2','a3','k2','k3','orb','drb','stl','tov','blk']) p[k]=(p[k]||0)+(x[k]||0); if(x.gp){ p.shareSum+=x.tp?((x.pts||0)+1.5*(x.ast||0))/x.tp:0; p.nShare++; } } }
+  for(const s of sessions){ const ss=sessionStats(s); matches+=ss.done; for(const [pid,x] of Object.entries(ss.pl)){ const p=P(pid); p.sessions++; if(sessFull(s)) p.sessR=(p.sessR||0)+1; for(const k of ['gp','gpF','gpApprox','w','pts','fg2','fg3','fta','ftm','pf','tech','uns','pm','ast','imp','nImp','min','chp','onPm','onT','offPm','offT','tPts','tAst','tGp','gMin','wMin','onFor','onAg','offAg','a2','a3','k2','k3','orb','drb','stl','tov','blk']) p[k]=(p[k]||0)+(x[k]||0); if(x.gp){ p.shareSum+=x.tp?((x.pts||0)+1.5*(x.ast||0))/x.tp:0; p.nShare++; } } }
   return {pl:Object.values(pl),matches,sessions:sessions.length};
 }
 function inStats(s){ return !!s&&(s.status==='closed'||s.status==='live')&&!s.excluded; }
