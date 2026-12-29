@@ -1404,3 +1404,7 @@ Un MVP annoncé dans le groupe ne change plus, même quand la formule de la note
 ### Les explications de la formule, simplifiées (29/12/2026)
 
 Retour de Michel K.B. : l'explication est claire une fois comprise, les textes peuvent être allégés. Chaque explication suit le même ordre : son chiffre, celui du meilleur, sa note sur 10. Plus de division écrite dans le texte, plus de « chiffre prudent ». L'attaque ne cite plus « 20 % » et « 15 % », qui ne collaient plus avec la part affichée : elle dit « la moyenne des deux, le total comptant un peu plus (4 pour 3) ». Pour la suite, on attend les questions des joueurs avant de reformuler.
+
+### Explications de la formule : « Lui », « N°1 du groupe », « Sa note » (29/12/2026)
+
+« Le meilleur est à 156,5 → 8,3 sur 10 » prêtait à confusion (retour de Wilfried). Chaque mesure s'écrit maintenant sur trois lignes fixes : **Lui** (son chiffre), **N°1 du groupe** (le plus haut des classés, avec son prénom, « vaut 10 »), **Sa note** sur 10. L'attaque a deux mesures numérotées. Une phrase grise sous les lignes quand il faut une précision.
