@@ -1378,3 +1378,15 @@ Décision de Wilfried, après la demande des intérieurs : la saisie complète d
 - Un match compte comme « suivi » pour un joueur s'il l'a joué et que le match est en saisie complète (`gpF`).
 - Effet au 27/12/2026 : aucune note de saison ne bouge de plus de 0,3 point. Claude N. passe de 2e à 4e (les 2e, 3e et 4e se tiennent en 0,1), Karl M. de 15e à 13e.
 - Le joueur du mois déjà annoncé reste figé. La fiche du joueur montre le nouveau terme dans « Le calcul, terme par terme ».
+
+## Cinq titres de saison, les autres en mentions (29/12/2026)
+
+Décision de Wilfried, après les retours des membres (crainte d'individualisme, trop de récompenses) : moins de titres, tous factuels et ouverts à tous les joueurs.
+
+- **Cinq titres** (`AWARDS` sans `mention`) : MVP de la saison, Meilleur défenseur, La machine à laver, Le plus assidu, Fair-play (vote).
+- **Meilleur défenseur** (`def`) : rebonds + interceptions + contres par match suivi en saisie complète. Deux dimanches sur trois, au moins 10 matchs suivis.
+- **La machine à laver** (`wash`) : meilleur bilan de la saison, le plus haut pourcentage de victoires. Deux dimanches sur trois. Égalité jugée au pour-cent affiché, puis départage habituel (matchs joués d'abord). Le nom est une expression du groupe.
+- **Mentions** (`mention:true`) : meilleur marqueur, meilleur passeur, artilleur à 3 points, meilleur rebondeur, capitaine de la saison. Elles s'affichent sous les titres, sans lot, et n'ont pas de diapositive à la cérémonie.
+- **Supprimé** : meilleure progression (pas de sens dans ce groupe, et trop subjectif).
+- Accueil des visiteurs, « Les meilleurs de la saison » : MVP, défenseur, machine à laver, assidu.
+- Lots proposés aux membres (non figés) : trophée gravé + carte cadeau 50 € pour le MVP, médaille + carte 30 € pour les quatre autres, 239 € sur une enveloppe de 250 €.

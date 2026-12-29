@@ -30,8 +30,12 @@ const { chromium } = require('playwright'); const fs=require('fs');
  E(hp.half[0]===0.075&&hp.half[1]===0.5,'la moitié des matchs suivis : 7,5 % : '+JSON.stringify(hp.half));
  E(hp.same,'à points et passes égaux, celui qui prend les rebonds a la meilleure note');
  // le trophée du rebondeur
- const aw=await p.evaluate(()=>{ const h=window.__hs; const ss=h.seasonLadderSessions(); const a=h.seasonAwardsRaw(ss,ss.length); const L=a.list||a; const x=L.find(q=>q.k==='reb'); return {keys:L.map(q=>q.k).join(),name:x&&x.name,desc:x&&x.desc}; });
- E(/three,reb,assidu/.test(aw.keys)&&aw.name==='Meilleur rebondeur'&&/10 matchs suivis/.test(aw.desc),'trophée « Meilleur rebondeur » après l\'artilleur : '+JSON.stringify(aw));
- console.log(errs.length?'ECHECS:\n- '+errs.join('\n- '):'OK formule de la note : cinq termes cliquables, somme = note, explications chiffrées ; trophée du rebondeur');
+ const aw=await p.evaluate(()=>{ const h=window.__hs; const ss=h.seasonLadderSessions(); const a=h.seasonAwardsRaw(ss,ss.length); const L=a.list||a; const g=k=>L.find(q=>q.k===k)||{}; return {keys:L.map(q=>q.k).join(),titres:L.filter(q=>!q.mention).map(q=>q.name).join(' | '),mentions:L.filter(q=>q.mention).map(q=>q.k).join(),wash:g('wash').w&&g('wash').w.value,washDesc:g('wash').desc,defDesc:g('def').desc}; });
+ E(aw.keys==='mvp,def,wash,assidu,fairplay,scorer,passer,three,reb,captain','cinq titres puis les mentions : '+aw.keys);
+ E(aw.titres==='MVP de la saison | Meilleur défenseur | La machine à laver | Le plus assidu | Fair-play','noms des cinq titres : '+aw.titres);
+ E(aw.mentions==='scorer,passer,three,reb,captain','marqueur, passeur, artilleur, rebondeur et capitaine sont des mentions : '+aw.mentions);
+ E(/meilleur bilan de la saison : le plus haut pourcentage de victoires/.test(aw.washDesc)&&/deux dimanches sur trois/.test(aw.washDesc)&&/rebonds, interceptions et contres/.test(aw.defDesc),'descriptions de la machine à laver et du défenseur');
+ E(!aw.wash||/^\d+ % de victoires \(\d+ sur \d+ matchs\)$/.test(aw.wash),'machine à laver : pourcentage et bilan écrits : '+aw.wash);
+ console.log(errs.length?'ECHECS:\n- '+errs.join('\n- '):'OK formule de la note : cinq termes cliquables, somme = note, explications chiffrées, jeu sans ballon ; cinq titres et mentions');
  await b.close(); process.exit(errs.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});
