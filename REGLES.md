@@ -1475,3 +1475,6 @@ Demande de Wilfried : les duos, les zones de tir et d'autres chiffres existent d
 - **Dernière page** : le point d'attention s'il y en a un (privé), une phrase de fin, « Voir ma fiche ».
 - **Carte d'accueil** : chaque joueur du mois a la sienne (podium, meilleurs, ou une carte sobre « ton bilan du mois est prêt »). Sans rang dans les cinq premiers, la carte donne ses dimanches, points et victoires, sans parler de point fort.
 - Tournures neutres pour les joueuses : « N°1 aux points », « Tu joues le plus souvent avec ».
+- **Visuel du rapport** : page 1, la photo du joueur cerclée à la couleur de son rang (or, argent, bronze, orange) avec une pastille « N°1 », « 2e » ou « 3e », à côté de la note. Page 2, deux barres : le pourcentage de victoires ensemble, et l'un sans l'autre.
+- **Annonce du lauréat allégée** pour les autres joueurs dès qu'il y a un podium : nom, bilan, podium. Les cases de moyennes restent pour le lauréat lui-même (trois puis deux sur téléphone, sans trou).
+- Dans les cartes et le rapport, les titres s'écrivent court : « Marqueur · 41 », « N°1 aux passes : 17 ».

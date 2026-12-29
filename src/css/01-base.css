@@ -514,3 +514,13 @@ html.wide .sheet-bg{align-items:center;padding:24px}html.wide .sheet{border-radi
 .mhgo{position:relative;z-index:1;margin-top:12px;width:100%;background:rgba(255,255,255,.1);color:#F4F1EA;border:1px solid var(--mc,#E8C766);font-weight:800}.potm .mhgo{border-color:#E8C766}
 .st-duo{display:flex;justify-content:center;margin:0 0 14px}.st-duo>*{box-shadow:0 0 0 3px #12151B,0 0 0 5px var(--accent-hi)}.st-duo>*+*{margin-left:-18px}
 .st-care{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.28);font-size:15px;line-height:1.4}
+
+/* Annonce du lauréat : cinq cases sur téléphone, trois puis deux, sans trou */
+@media (max-width:1099px){.potm .pts.five{grid-template-columns:repeat(6,1fr)}.potm .pts.five .pt{grid-column:span 2}.potm .pts.five .pt:nth-child(n+4){grid-column:span 3}}
+
+/* Ton mois : la médaille à côté de la note, et la barre du duo */
+.st-mhead{display:flex;align-items:center;gap:18px;margin:8px 0 18px}.st-mhead .st-big{font-size:104px;margin:0}
+.st-medal{position:relative;flex:none;width:96px}.st-medal>.pav,.st-medal>span:first-child{box-shadow:0 0 0 4px var(--mm),0 0 0 10px color-mix(in srgb,var(--mm) 22%,transparent)}
+.st-medal>span:last-child:not(:first-child){position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);background:var(--mm);color:#14110A;font:800 14px/1 var(--display);letter-spacing:.12em;padding:5px 11px 4px;border-radius:99px;white-space:nowrap}
+.st-cmp{display:grid;gap:10px;margin:14px 0 8px}.st-cmp>div{display:grid;grid-template-columns:118px 1fr 52px;align-items:center;gap:10px;font-size:14px}.st-cmp u{display:block;height:14px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;text-decoration:none}.st-cmp i{display:block;height:100%;border-radius:99px;background:var(--accent)}.st-cmp .lo i{background:#6E7786}.st-cmp .lo{color:#B9C0CC}.st-cmp b{font-family:var(--display);font-size:20px;text-align:right}
+@media (prefers-reduced-motion:no-preference){.st-cmp i{transform-origin:left center;animation:growX .7s cubic-bezier(.2,.8,.2,1) .25s both}.st-cmp .lo i{animation-delay:.55s}.st-medal{animation:stPop .6s .1s cubic-bezier(.2,1.6,.4,1) both}}
