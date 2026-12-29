@@ -1390,3 +1390,12 @@ Décision de Wilfried, après les retours des membres (crainte d'individualisme,
 - **Supprimé** : meilleure progression (pas de sens dans ce groupe, et trop subjectif).
 - Accueil des visiteurs, « Les meilleurs de la saison » : MVP, défenseur, machine à laver, assidu.
 - Lots proposés aux membres (non figés) : trophée gravé + carte cadeau 50 € pour le MVP, médaille + carte 30 € pour les quatre autres, 239 € sur une enveloppe de 250 €.
+
+### Les MVP du jour déjà annoncés sont figés (29/12/2026)
+
+Un MVP annoncé dans le groupe ne change plus, même quand la formule de la note évolue. Les classements, eux, peuvent bouger.
+
+- Du 22/11 au 20/12/2026, le bureau avait déjà figé le MVP depuis la séance (`s.mvp`).
+- Les sept autres dimanches (4, 11 et 18 octobre, 1er, 8 et 15 novembre, 27 décembre) sont figés dans le code, par date (`MVP_LOCK0`), sur le MVP affiché au moment du passage au jeu sans ballon. Aucun n'avait changé avec la nouvelle formule.
+- Le bureau garde la main : figer un autre joueur depuis la séance l'emporte sur `MVP_LOCK0`.
+- À partir du 3 janvier 2027, le MVP du jour sort de la nouvelle formule. Le bureau le fige après les corrections, comme avant.

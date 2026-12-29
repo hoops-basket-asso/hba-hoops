@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-29 14:25';</script>
+window.HS_VERSION = '2026-12-29 14:51';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -1098,7 +1098,10 @@ function leaders(rows,scope,sess){ const min=scope==='day'?MIN_DAY:seasonMin(row
   o.tech=rows.reduce((a,r)=>a+(r.tech||0),0); o.uns=rows.reduce((a,r)=>a+(r.uns||0),0);
   return o; }
 // MVP officiel : s.mvp = id du joueur annoncé le jour même. Une correction de données faite ensuite ne retire pas le titre ; la note, elle, reste calculée.
-function mvpOf(s,rows,minGp){ const p=mvpPick(rows,minGp); const id=s&&s.mvp; if(!id) return p; const r=rows.find(x=>x.id===id); if(!r) return p; const mg=minGp!=null?minGp:Math.min(MIN_DAY,Math.max(1,...rows.map(x=>x.gp||0))); const el=rows.filter(x=>x.gp>=mg); const N=noteParts(el.includes(r)?el:[...el,r],1); return {r,v:(N[r.id]||{}).note||0,parts:N[r.id],official:true}; }
+// Un MVP du jour annoncé au groupe ne change plus, même quand la formule de la note évolue (29/12/2026, passage au jeu sans ballon).
+// Le bureau fige un MVP depuis la séance (s.mvp). Les dimanches annoncés avant ce verrou, ou pas encore figés ce jour-là, le sont ici, par date.
+const MVP_LOCK0={'2026-10-04':'p36','2026-10-11':'p07','2026-10-18':'p11','2026-11-01':'m658dqos9p','2026-11-08':'m658dqos9p','2026-11-15':'p26','2026-12-27':'p38'};
+function mvpOf(s,rows,minGp){ const p=mvpPick(rows,minGp); const id=s&&(s.mvp||(s.mvp===undefined&&s.status==='closed'&&!s.demoTable?MVP_LOCK0[s.date]:null)); if(!id) return p; const r=rows.find(x=>x.id===id); if(!r) return p; const mg=minGp!=null?minGp:Math.min(MIN_DAY,Math.max(1,...rows.map(x=>x.gp||0))); const el=rows.filter(x=>x.gp>=mg); const N=noteParts(el.includes(r)?el:[...el,r],1); return {r,v:(N[r.id]||{}).note||0,parts:N[r.id],official:true}; }
 function mvpPick(rows,minGp){ const mg=minGp!=null?minGp:Math.min(MIN_DAY,Math.max(1,...rows.map(r=>r.gp||0))); return notePick(rows,1,mg); }
 function aggregate(sessions){
   const pl={}; const P = id => pl[id] || (pl[id]={id,sessions:0,gp:0,gpApprox:0,w:0,pts:0,fg2:0,fg3:0,fta:0,ftm:0,pf:0,tech:0,uns:0,pm:0,ast:0,imp:0,nImp:0,min:0,chp:0,shareSum:0,nShare:0,onPm:0,onT:0,offPm:0,offT:0,tPts:0,tAst:0,tGp:0,gMin:0,wMin:0,onFor:0,onAg:0,offAg:0});
