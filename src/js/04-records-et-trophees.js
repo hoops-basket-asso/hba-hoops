@@ -57,11 +57,13 @@ function newRecords(pid,date){ const {R}=recordsOf(pid); return ['pts','ast','fg
 function fiveOfDay(sess){ const ss=sessionStats(sess); const el=Object.values(ss.pl).filter(x=>x.gp>=MIN_DAY); if(el.length<5) return []; const N=noteParts(el,1); const L=el.filter(r=>N[r.id]).map(r=>({r,v:N[r.id].note})).sort((a,c)=>c.v-a.v||c.r.w-a.r.w||c.r.pts-a.r.pts); const mv=mvpOf(sess,Object.values(ss.pl)); return L.slice(0,5).map(x=>({...x,mvp:!!mv&&mv.r.id===x.r.id})); }
 function fiveCard(sess){ const L=fiveOfDay(sess); if(!L.length) return ''; return `<div class="card" id="fiveCard"><h2>Le 5 du jour</h2><p class="muted small" style="margin-top:-4px">Les cinq meilleures notes du dimanche, dans l'ordre.</p>${L.map((x,i)=>`<div class="lead" data-act="player-detail" data-id="${x.r.id}" style="cursor:pointer"><div class="ico">${i+1}</div><div><div class="who">${esc(pname(x.r.id))}${x.mvp?' <span class="pill">MVP</span>':''}</div><div class="what">${x.r.pts} pts · ${x.r.ast||0} passe${(x.r.ast||0)>1?'s':''} · ${x.r.w} V / ${x.r.gp}</div></div><div class="big num">${fmtN(x.v)}</div></div>`).join('')}</div>`; }
 // ---------- awards de fin de saison ----------
+const AW_REB_MIN=10;   /* matchs suivis en saisie complète pour concourir au trophée du rebondeur (décidé le 29/12/2026) */
 const AWARDS=[
   {k:'mvp',icon:'👑',name:'MVP de la saison',desc:'la meilleure note du classement, parmi les joueurs présents au moins deux dimanches sur trois'},
   {k:'scorer',icon:'🏀',name:'Meilleur marqueur',desc:'le plus de points par match, présent au moins deux dimanches sur trois'},
   {k:'passer',icon:'🤝',name:'Meilleur passeur',desc:'le plus de passes décisives par match, présent au moins deux dimanches sur trois'},
   {k:'three',icon:'🎯',name:'Artilleur à 3 points',desc:'le plus de paniers à 3 points par match, présent au moins deux dimanches sur trois'},
+  {k:'reb',icon:'🧲',name:'Meilleur rebondeur',desc:'le plus de rebonds par match suivi en saisie complète, présent au moins deux dimanches sur trois, avec au moins '+AW_REB_MIN+' matchs suivis'},
   {k:'assidu',icon:'📅',name:'Le plus assidu',desc:'le plus de dimanches de présence'},
   {k:'mip',icon:'🚀',name:'Meilleure progression',desc:'plus forte hausse de la note entre les deux moitiés de saison (10 matchs joués dans chaque moitié)'},
   {k:'captain',icon:'©️',name:'Capitaine de la saison',desc:'le meilleur pourcentage de victoires avec ses équipes, parmi ceux qui ont été capitaines au moins 4 dimanches'},
@@ -109,6 +111,7 @@ function seasonAwardsRaw(sess,n){ const b=seasonBounds();
   list.push({...A('scorer'),w:pick(r=>reg(r)&&r.pts>0,r=>r.pts/r.gp,x=>`${fmt1(x.v)} pts par match (${x.r.pts} pts en ${x.r.gp} matchs)`,0.1)});
   list.push({...A('passer'),w:pick(r=>reg(r)&&(r.ast||0)>0,r=>r.ast/r.gp,x=>`${fmt1(x.v)} passes par match (${x.r.ast} en ${x.r.gp} matchs)`,0.1)});
   list.push({...A('three'),w:pick(r=>reg(r)&&r.fg3>0,r=>r.fg3/r.gp,x=>`${(Math.round(100*x.v)/100).toFixed(2).replace('.',',')} panier à 3 pts par match (${x.r.fg3} en ${x.r.gp} matchs)`,0.01)});
+  { const gpR=advPlayed(advCover(sess)); const RB=r=>(r.orb||0)+(r.drb||0); list.push({...A('reb'),w:pick(r=>reg(r)&&(gpR[r.id]||0)>=AW_REB_MIN&&RB(r)>0,r=>RB(r)/gpR[r.id],x=>`${fmt1(x.v)} rebonds par match suivi (${RB(x.r)} en ${gpR[x.r.id]} matchs)`,0.1)}); }
   list.push({...A('assidu'),w:pick(r=>true,r=>r.sessions,x=>`${x.r.sessions} dimanches sur ${n}`)});
   if(half>=4){ const a1=aggregate(first).pl.filter(r=>r.gp>=10), a2=aggregate(second).pl.filter(r=>r.gp>=10); const N1=noteParts(a1,first.length), N2=noteParts(a2,second.length); const cand=rows.filter(r=>N1[r.id]&&N2[r.id]).map(r=>({r,v:N2[r.id].note-N1[r.id].note})).sort((a,b)=>b.v-a.v); list.push({...A('mip'),w:cand.length&&cand[0].v>0?{pid:cand[0].r.id,value:`note ${fmtN(N1[cand[0].r.id].note)} → ${fmtN(N2[cand[0].r.id].note)}`,runner:null,top:cand.filter(x=>x.v>0).slice(0,3).map(x=>({pid:x.r.id,value:`note ${fmtN(N1[x.r.id].note)} → ${fmtN(N2[x.r.id].note)}`}))}:null}); } else list.push({...A('mip'),w:null});
   list.push({...A('captain'),w:captainAward(sess)});

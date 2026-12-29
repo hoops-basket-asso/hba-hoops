@@ -91,7 +91,7 @@ function noteParts(rows,nSess){ const ok=rows.filter(r=>r.gp>0); const day=nSess
   const tAg=ok.reduce((a,r)=>a+(r.onAg||0),0), tMin=ok.reduce((a,r)=>a+(r.min||0),0)/600000; const dAvg=tMin>0?tAg/tMin:0; const K=(day?DEF_K.day:DEF_K.season)/10;
   const dAdj=r=>dAvg>0?((r.onAg||0)+K*dAvg)/((r.min||0)/600000+K):1; const dBest=Math.min(...ok.map(dAdj));
   ok.forEach(r=>{ const E=10*att(r)/mA, V=10*vol(r)/mV, A=day?E:(NOTE_S.vol*V+NOTE_S.eff*E)/wA, T=10*shareOf(r)/mT, Wn=10*win(r)/mW, R=10*reg(r), D=dAvg>0?10*dBest/dAdj(r):10; const pen=NOTE_W.tech*((r.tech||0)+(r.uns||0))/r.gp;
-    out[r.id]={A,T,W:Wn,R,E,V,D,note:Math.max(0,day?NOTE_D.att*A+NOTE_D.team*T+NOTE_D.def*D+NOTE_D.win*Wn+NOTE_D.reg*R-pen:wA*A+NOTE_S.team*T+NOTE_S.def*D+NOTE_S.win*Wn+NOTE_S.reg*R-pen)}; }); return out; }
+    out[r.id]={A,T,W:Wn,R,E,V,D,x:{day,att:att(r),mA,vol:vol(r),mV,share:shareOf(r),mT,win:win(r),mW,dAdj:dAvg>0?dAdj(r):null,dBest:dAvg>0?dBest:null,pen,perMin:(r.min||0)>=NOTE_MIN*60000},note:Math.max(0,day?NOTE_D.att*A+NOTE_D.team*T+NOTE_D.def*D+NOTE_D.win*Wn+NOTE_D.reg*R-pen:wA*A+NOTE_S.team*T+NOTE_S.def*D+NOTE_S.win*Wn+NOTE_S.reg*R-pen)}; }); return out; }
 // Niveau de la note : un mot doux pour le joueur lui-même, une pastille seule dans les classements publics (le calcul ne change pas).
 const NOTE_LV=[[8.5,'Énorme','lv5'],[7,'Très bon','lv4'],[5.5,'Solide','lv3'],[4,'Correct','lv2'],[0,'En rodage','lv1']];
 function noteLv(v){ return v==null||isNaN(v)?null:NOTE_LV.find(x=>v>=x[0]); }

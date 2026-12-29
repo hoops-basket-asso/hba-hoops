@@ -1358,3 +1358,10 @@ Test : `tests/dimanche.js`.
 - **Tri des joueurs, sur tous les écrans** : par nom (départ), par note, par présence.
 - **La ligne d'un joueur** donne dimanches et matchs joués, puis points, passes et rebonds par match (rebonds à partir de 3 matchs suivis).
 - Stats, onglet Trophées : les puces occupent toute la largeur (elles prenaient une colonne entière).
+
+## La formule de la note en clair, et le trophée du rebondeur (29/12/2026)
+
+- **Fiche d'un joueur classé, sous « D'où vient sa note »** : le calcul écrit terme par terme, `part × note sur 10`, puis la note (`noteFormula`). Un appui sur un terme montre ses chiffres : les points et passes, le chiffre du meilleur de la saison, la division. Un second appui le referme.
+- Les termes suivent les poids de la note de saison (`NOTE_S`) : attaque 35 %, poids dans l'équipe 20 %, régularité 20 %, victoires 15 %, défense 10 %, moins les techniques.
+- Les chiffres sont arrondis à l'affichage : la somme écrite peut différer de 0,1 de la note.
+- **Trophée « Meilleur rebondeur »** (`reb`) : le plus de rebonds par match suivi en saisie complète, présent deux dimanches sur trois, au moins 10 matchs suivis (`AW_REB_MIN`). Il vient après l'artilleur à 3 points. La note, elle, ne change pas avec ce lot.
