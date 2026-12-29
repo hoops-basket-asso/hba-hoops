@@ -32,3 +32,16 @@ function instDraw(){ try{ if(!instWanted()||S._instClosed) return; const c=instC
       /* Android : le navigateur met un instant à proposer l'installation ; s'il ne le fait pas, on montre le chemin par le menu */ setTimeout(()=>{ if(!S._a2hs&&!S._instDone){ S._instLate=true; instDraw(); } },3500); }
     const h=instHtml(c); if(el._h!==h){ el._h=h; el.innerHTML=h; } }catch(e){} }
 if(instWanted()){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',instDraw); else instDraw(); }
+
+// Le lien d'installation dans le partage des images du dimanche (29/12/2026, demande de Wilfried).
+// Sous l'affiche, le détail ou le ladder, le bureau a un message d'une ligne avec le lien, et un bouton qui partage les images avec ce message.
+// WhatsApp ne reprend pas toujours le texte joint à des images : il est aussi copié, prêt à coller.
+const APP_PUBLIC='https://hoops-basket-asso.github.io/hba-hoops/';
+function installLink(){ return APP_PUBLIC+'?installer'; }
+function sundayCaption(title){ return `${title} 🏀\nTa note et tes stats sont dans l'appli. Pour l'avoir sur ton téléphone, 10 secondes :\n${installLink()}`; }
+function sundayShareBox(out,imgs,text,name){ if(!out||!(S.unlocked&&!S.scorer)) return; const box=document.createElement('div'); box.className='sharebox'; box.innerHTML=`<p class="small" style="margin:0 0 6px"><b>Le message à poster avec</b> <span class="muted">· avec le lien pour installer l'appli</span></p><pre class="sharetxt">${esc(text)}</pre><div class="row" style="gap:8px;margin-top:8px"><button class="btn primary grow" data-sb="share">Partager avec le message</button><button class="btn ghost" data-sb="copy">Copier</button></div>`; out.appendChild(box);
+  const copy=async()=>{ try{ await navigator.clipboard.writeText(text); return true; }catch(e){ return false; } };
+  box.addEventListener('click',async ev=>{ const b=ev.target.closest('[data-sb]'); if(!b) return; ev.stopPropagation(); if(b.dataset.sb==='copy'){ toast(await copy()?'Message copié':'Copie impossible : sélectionne le texte'); return; }
+    const copied=await copy(); try{ const blobs=await Promise.all(imgs.map(async im=>(await fetch(im.src)).blob())); const files=blobs.map((bl,i)=>new File([bl],name+(blobs.length>1?'-'+(i+1):'')+'.png',{type:'image/png'}));
+      if(navigator.canShare&&navigator.canShare({files})){ await navigator.share({files,text}); if(copied) toast('Message copié : colle-le sous l\'image si WhatsApp ne l\'a pas repris'); return; } }catch(err){ if(err&&err.name==='AbortError') return; }
+    toast(copied?'Message copié : enregistre l\'image par un appui long, puis colle le message':'Appui long sur l\'image pour la partager'); }); }

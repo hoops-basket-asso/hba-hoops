@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-29 19:54';</script>
+window.HS_VERSION = '2026-12-29 21:11';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -729,6 +729,8 @@ html.wide .sheet-bg{align-items:center;padding:24px}html.wide .sheet{border-radi
 .ins-home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;max-width:300px;margin:26px auto 0;padding:18px 16px 14px;border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}.ins-home i{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.08)}
 .ins-home b{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600;font-size:10px;color:#F7F4EE;white-space:nowrap}.ins-home b img{width:100%;aspect-ratio:1;border-radius:14px;box-shadow:0 0 0 2px var(--accent-hi),0 8px 18px rgba(232,121,43,.45)}.ins-home b span{margin:0 -10px}
 @media (prefers-reduced-motion:no-preference){.ins-home b img{animation:stPop .6s .8s cubic-bezier(.2,1.6,.4,1) both}}
+
+.sharebox{margin-top:14px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2,rgba(127,127,127,.08))}.sharetxt{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.4;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);user-select:all}
 
 /* ---- Kits de saison (21/12/2026) : une couleur du logo par saison. Les variables de base sont redéfinies par kit et par thème ; chasubles, alertes et logo ne changent pas. ---- */
 @font-face{font-family:"Kit Bebas";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/bebas-neue-latin-400-normal.woff2) format("woff2")}
@@ -4471,6 +4473,19 @@ function instDraw(){ try{ if(!instWanted()||S._instClosed) return; const c=instC
     const h=instHtml(c); if(el._h!==h){ el._h=h; el.innerHTML=h; } }catch(e){} }
 if(instWanted()){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',instDraw); else instDraw(); }
 
+// Le lien d'installation dans le partage des images du dimanche (29/12/2026, demande de Wilfried).
+// Sous l'affiche, le détail ou le ladder, le bureau a un message d'une ligne avec le lien, et un bouton qui partage les images avec ce message.
+// WhatsApp ne reprend pas toujours le texte joint à des images : il est aussi copié, prêt à coller.
+const APP_PUBLIC='https://hoops-basket-asso.github.io/hba-hoops/';
+function installLink(){ return APP_PUBLIC+'?installer'; }
+function sundayCaption(title){ return `${title} 🏀\nTa note et tes stats sont dans l'appli. Pour l'avoir sur ton téléphone, 10 secondes :\n${installLink()}`; }
+function sundayShareBox(out,imgs,text,name){ if(!out||!(S.unlocked&&!S.scorer)) return; const box=document.createElement('div'); box.className='sharebox'; box.innerHTML=`<p class="small" style="margin:0 0 6px"><b>Le message à poster avec</b> <span class="muted">· avec le lien pour installer l'appli</span></p><pre class="sharetxt">${esc(text)}</pre><div class="row" style="gap:8px;margin-top:8px"><button class="btn primary grow" data-sb="share">Partager avec le message</button><button class="btn ghost" data-sb="copy">Copier</button></div>`; out.appendChild(box);
+  const copy=async()=>{ try{ await navigator.clipboard.writeText(text); return true; }catch(e){ return false; } };
+  box.addEventListener('click',async ev=>{ const b=ev.target.closest('[data-sb]'); if(!b) return; ev.stopPropagation(); if(b.dataset.sb==='copy'){ toast(await copy()?'Message copié':'Copie impossible : sélectionne le texte'); return; }
+    const copied=await copy(); try{ const blobs=await Promise.all(imgs.map(async im=>(await fetch(im.src)).blob())); const files=blobs.map((bl,i)=>new File([bl],name+(blobs.length>1?'-'+(i+1):'')+'.png',{type:'image/png'}));
+      if(navigator.canShare&&navigator.canShare({files})){ await navigator.share({files,text}); if(copied) toast('Message copié : colle-le sous l\'image si WhatsApp ne l\'a pas repris'); return; } }catch(err){ if(err&&err.name==='AbortError') return; }
+    toast(copied?'Message copié : enregistre l\'image par un appui long, puis colle le message':'Appui long sur l\'image pour la partager'); }); }
+
 // ---------- actions ----------
 function startSetup(prep){ const T0={A:{name:TNAMES.A,color:'noir',players:[]},B:{name:TNAMES.B,color:'vert',players:[]},C:{name:TNAMES.C,color:'rouge',players:[]},D:{name:TNAMES.D,color:'jaune',players:[]}};
   // séance préparée dont le lancement a été annulé : on reprend ses équipes, sa formule, l'affiche du 1er match et le niveau de saisie
@@ -4846,12 +4861,14 @@ document.addEventListener('click',async ev=>{
       for(const [pt,ttl,sub,fn] of parts){ const c=await summaryImage(sx,pt); const w=document.createElement('div'); w.className='imgpart'; w.dataset.part=pt; w.innerHTML=`<p class="small" style="margin:14px 0 6px"><b>${ttl}</b> <span class="muted">· ${sub}</span></p><img src="${c.toDataURL('image/png')}" alt="Le Débrief : ${ttl}" style="width:100%;border-radius:12px;box-shadow:var(--shadow)">`; out.appendChild(w);
         if(S.downloads){ const b=document.createElement('button'); b.className='btn navy sm'; b.style.marginTop='8px'; b.textContent='Enregistrer '+(pt==='poster'?'l\'affiche':'le détail'); b.onclick=async()=>{ try{ const blob=await new Promise(r=>c.toBlob(r,'image/png')); await S.downloads.save({filename:'hoops-'+fn+'-'+sx.date+'.png',data:blob}); toast('Image enregistrée'); }catch(e){ if(e&&e.code!=='declined') toast('Enregistrement impossible'); } }; w.appendChild(b); } }
       out.insertAdjacentHTML('beforeend','<p class="muted small" style="margin-top:10px">Appui long sur une image pour l\'enregistrer ou la partager.</p>');
+      sundayShareBox(out,[...out.querySelectorAll('.imgpart img')],sundayCaption('Le Débrief du '+fmtShort(sx.date)),'hoops-debrief-'+sx.date);
       break; }
     case 'my-month': { const ym=monthOf(S.me); const c=ym?await myMonthImage(S.me,ym):null; const out=$('#myMonthOut'); if(!out) break; if(!c){ out.innerHTML='<p class="muted small">Pas encore de dimanche joué ce mois-ci.</p>'; break; } shareCanvas(c,out,'Mon récap du mois','mon-mois-hoops-'+ym+'.png'); useCount('recaps'); break; }
     case 'my-card': { const sid=id||lastPlayed(S.me); const c=sid?await myCardImage(S.me,sid):null; const out=$('#'+(el.dataset.out||'myCardOut')); if(!out) break; if(!c){ out.innerHTML='<p class="muted small">Pas de dimanche joué à montrer.</p>'; break; } shareCanvas(c,out,'Ma fiche du dimanche','ma-fiche-hoops-'+((S.sessions[sid]||{}).date||today())+'.png'); useCount('cards'); featOut(S.me,sid,out); break; }
     case 'ladder-img': { const c=await ladderImage(); const out=$('#'+(el.dataset.id||'imgOut')); if(!out) break; const url=c.toDataURL('image/png'); const ses=seasonLadderSessions(); const d=(ses[ses.length-1]||{}).date||today();
       out.innerHTML=`<img src="${url}" alt="Le ladder de la saison" style="width:100%;border-radius:12px;box-shadow:var(--shadow)"><p class="muted small">Appui long sur l'image pour l'enregistrer ou la partager.</p>`;
       if(S.downloads){ const b=document.createElement('button'); b.className='btn navy sm'; b.textContent='Enregistrer l\'image'; b.onclick=async()=>{ try{ const blob=await new Promise(r=>c.toBlob(r,'image/png')); await S.downloads.save({filename:'ladder-hoops-'+d+'.png',data:blob}); toast('Image enregistrée'); }catch(e){ if(e&&e.code!=='declined') toast('Enregistrement impossible'); } }; out.appendChild(b); }
+      sundayShareBox(out,[...out.querySelectorAll('img')],sundayCaption('Le ladder après le '+fmtShort(d)),'hoops-ladder-'+d);
       break; }
     case 'photo-del': { const p=S.players[id]; if(!p||!confirm('Retirer la photo de '+p.name+' ?')) break; const q={...p}; delete q.photo; savePlayer(q); toast('Photo retirée'); render(); break; }
     case 'rank-view': S.rankTable=!S.rankTable; render(); break;
