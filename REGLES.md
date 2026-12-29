@@ -1442,3 +1442,15 @@ Demande de Wilfried : le joueur du mois ne doit pas être le seul mis en avant, 
 - **Aperçu** : `?jdm=2026-12` montre l'annonce d'un mois avant sa fin, `&comme=<id joueur>` l'accueil de ce joueur. Un aperçu ne fige rien.
 - Dans l'annonce du lauréat, rebonds et interceptions sont maintenant rapportés aux matchs suivis en complet (ils étaient divisés par le nombre de dimanches entièrement en complet, ce qui affichait « 13 rebonds par dimanche » pour 13 rebonds dans le mois).
 - Test : `tests/podium.js`.
+
+### Point d'attention du mois (29/12/2026)
+
+Idée de Wilfried, avec quatre garde-fous qu'il a validés.
+
+- **Privé** : seul le joueur concerné le voit, dans son accueil du mois. Jamais dans une liste, une image ou la fiche publique.
+- **Jamais seul** : un joueur sans podium ni titre reçoit une carte « Ton mois de … » qui commence par son point fort (son meilleur rang du groupe sur un chiffre, dans les cinq premiers ; sinon son bilan de victoires). Un joueur du podium, un meilleur du mois ou le lauréat le lit en bas de sa carte.
+- **Un seul point, et net** : 2 techniques ou antisportives dans le mois (« Calma 😉 »), sinon des balles perdues nettement au-dessus du groupe : au moins 5, sur 8 matchs suivis en complet ou plus, 1,5 fois la moyenne du groupe par match suivi, et plus de balles perdues que de passes (un meneur qui distribue n'est pas visé).
+- **Pas de rang** : « tu en perds 1,4 par match suivi, le groupe 0,6 ».
+- **« Ne plus me le dire »** : le choix est gardé sur l'appareil (`hs-care-off`).
+- Décembre 2026 : un seul joueur concerné (19 balles perdues en 14 matchs suivis pour 7 passes). Stéphane T. (13 balles perdues, 17 passes) et Claude N. (15 et 17) ne le sont pas.
+- Les fautes personnelles n'y entrent pas (pas de limite de fautes, décision du bureau).
