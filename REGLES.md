@@ -1427,3 +1427,18 @@ Effet au 27/12/2026 :
 - Octobre et novembre sont déjà annoncés et figés (Gilles S., Landry K.). Avec la nouvelle formule, novembre serait allé à Gilles S.
 - Les MVP du jour sont tous figés. Deux auraient changé (20 et 27 décembre).
 - À savoir : la règle a été changée après lecture du classement de décembre, et le nouveau premier est membre du bureau. Recommandation faite à Wilfried : faire valider la règle par Claude N., Stéphane s'abstenant.
+
+## Podium du mois et meilleurs du mois (29/12/2026)
+
+Demande de Wilfried : le joueur du mois ne doit pas être le seul mis en avant, et la mesure de marge d'erreur va dans le même sens (une note du mois bouge d'environ 0,6 point selon les matchs joués : le groupe de tête est solide, l'ordre l'est moins).
+
+- **Podium** : le 2e et le 3e à la note du mois, affichés sous le lauréat dans l'annonce de l'accueil et sur sa ligne dans Trophées.
+- **Meilleurs du mois** : le premier du groupe sur chaque chiffre, dans cet ordre (le collectif d'abord) : victoires (% de matchs gagnés, 12 matchs au minimum), passes, rebonds, interceptions, points, paniers à 3 points, adresse (20 tirs au minimum), et le capitaine au meilleur bilan (au moins 2 dimanches comme capitaine et plus de 50 % de victoires). Même condition de présence que le joueur du mois. À égalité : celui qui a joué le moins de matchs.
+- **Rang dans l'histoire** : à la moyenne par dimanche, car les mois n'ont pas le même nombre de dimanches. « Record de Hoops Stats » ou « 2e à 5e de notre jeune histoire » ; au-delà, rien. Il faut au moins deux mois de relevés sur le chiffre.
+- **Accueil personnel** : du 1er du mois au lendemain du premier dimanche, comme l'annonce du lauréat. Un seul par joueur : podium (argent pour le 2e, bronze pour le 3e, avec ses chiffres en tête s'il en a), ou « Félicitations » orange pour un joueur en tête d'un ou plusieurs chiffres. Le lauréat garde le sien, avec la ligne « aussi en tête du mois sur ». Une phrase de fin par titre, sur le ton de la blague.
+- **Animation** : la carte se déploie et des confettis tombent, une fois par ouverture de l'appli. Rien si l'appareil demande moins d'animations.
+- **À partir de décembre 2026** (`POD_FROM`) : octobre et novembre ont été annoncés avec une autre formule, ils n'ont ni podium ni meilleurs.
+- **Figés avec le lauréat**, à la première ouverture du bureau après la fin du mois : `config.monthPodium` et `config.monthBests`. Les chiffres affichés suivent les corrections, les noms non.
+- **Aperçu** : `?jdm=2026-12` montre l'annonce d'un mois avant sa fin, `&comme=<id joueur>` l'accueil de ce joueur. Un aperçu ne fige rien.
+- Dans l'annonce du lauréat, rebonds et interceptions sont maintenant rapportés aux matchs suivis en complet (ils étaient divisés par le nombre de dimanches entièrement en complet, ce qui affichait « 13 rebonds par dimanche » pour 13 rebonds dans le mois).
+- Test : `tests/podium.js`.
