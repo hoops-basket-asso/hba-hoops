@@ -1478,3 +1478,17 @@ Demande de Wilfried : les duos, les zones de tir et d'autres chiffres existent d
 - **Visuel du rapport** : page 1, la photo du joueur cerclée à la couleur de son rang (or, argent, bronze, orange) avec une pastille « N°1 », « 2e » ou « 3e », à côté de la note. Page 2, deux barres : le pourcentage de victoires ensemble, et l'un sans l'autre.
 - **Annonce du lauréat allégée** pour les autres joueurs dès qu'il y a un podium : nom, bilan, podium. Les cases de moyennes restent pour le lauréat lui-même (trois puis deux sur téléphone, sans trou).
 - Dans les cartes et le rapport, les titres s'écrivent court : « Marqueur · 41 », « N°1 aux passes : 17 ».
+
+## Écran d'installation : le lien « ?installer » (29/12/2026)
+
+Constat de Wilfried : beaucoup de joueurs ouvrent l'appli par le lien sans l'ajouter à leur écran d'accueil, le chemin leur paraît long. Aucun lien ne peut installer en un clic ; ce lien-là réduit le chemin au minimum.
+
+- **Adresse** : `https://hoops-basket-asso.github.io/hba-hoops/?installer`, à glisser dans le message du dimanche.
+- **Android** : un seul gros bouton « Installer », puis la confirmation du téléphone. Si le navigateur ne propose pas l'installation au bout de 3,5 secondes, l'écran montre le chemin par le menu ⋮.
+- **iPhone et iPad** : Apple n'autorise pas de bouton. Trois images, une zone orange par image : Partager, « Sur l'écran d'accueil », Ajouter. Une flèche « C'est ici » pointe la barre de Safari.
+- **Navigateur intégré** (Instagram, Facebook…) : « Ouvre ce lien dans Safari » ou « dans Chrome », avec un bouton pour copier le lien.
+- **Appli déjà installée** : pas d'écran. **Ordinateur** : « Ouvre ce lien sur ton téléphone ».
+- « Plus tard, voir l'appli » ferme l'écran et retire le paramètre de l'adresse.
+- La carte « Garde Hoops Stats sous le pouce » de l'accueil est maintenant montrée à tous les visiteurs sur téléphone, plus seulement aux joueurs qui ont dit qui ils sont.
+- `?installer=ios`, `=android`, `=attente`, `=inapp`, `=ok` forcent une version (aperçu). Test : `tests/installer.js`.
+- Non vérifié sur un vrai iPhone : la place du bouton Partager change selon la version d'iOS, d'où la phrase « Tu ne vois pas Partager ? Touche d'abord ⋯ ».
