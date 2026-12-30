@@ -1493,3 +1493,28 @@ Constat de Wilfried : beaucoup de joueurs ouvrent l'appli par le lien sans l'ajo
 - `?installer=ios`, `=android`, `=attente`, `=inapp`, `=ok` forcent une version (aperçu). Test : `tests/installer.js`.
 - Non vérifié sur un vrai iPhone : la place du bouton Partager change selon la version d'iOS, d'où la phrase « Tu ne vois pas Partager ? Touche d'abord ⋯ ».
 - **Dans le partage des images du dimanche** : sous l'affiche et le détail du Débrief, et sous l'image du ladder, le bureau a un message de trois lignes qui finit par le lien d'installation, un bouton « Partager avec le message » (les images et le texte) et un bouton « Copier ». Le texte est toujours copié en même temps : WhatsApp ne reprend pas toujours le texte joint à des images. Le lien est celui de l'appli en ligne (`APP_PUBLIC`), même si le bureau travaille sur une autre copie.
+
+## Guides et documents, la table en 6 gestes, la visite guidée (30/12/2026)
+
+Trois demandes de Wilfried, avec le même constat : les joueurs trouvent tout trop long.
+
+### Guides et documents
+
+- Les documents sont des fichiers posés dans `guides/`, à côté de l'appli : `guide-table-saisie-simple.pdf` (9 pages), `guide-table-saisie-complete.pdf` (7 pages), `reglement-interieur.pdf` (version 3 du 1er octobre 2026, 5 pages ; Wilfried a confirmé qu'il peut être public).
+- **Le dépôt est public** : tout fichier posé là peut être ouvert par qui a l'adresse. On n'y met rien qui soit réservé au bureau.
+- La fenêtre « Guides et documents » (bouton en bas de la carte de l'accueil) liste cinq entrées : la table en 6 gestes, les deux guides, le règlement, « Comment c'est calculé ». Chaque PDF a « Ouvrir » et « Télécharger ». Les liens pointent vers l'appli en ligne (`APP_PUBLIC`), pour marcher aussi depuis une autre copie.
+- Un PDF vieillit : sa date est affichée. À régénérer quand la table change.
+
+### La table en 6 gestes
+
+- En tête du guide de la table : chrono, panier (+2, +3, puis le passeur), faute, tout le reste par le nom du joueur, une erreur, fin du match. Les touches sont dessinées comme sur la table. Moins de cent mots.
+- Le guide en quatre étapes reste, replié dessous (« Le guide complet, étape par étape »), avec les liens vers les deux guides illustrés.
+
+### La visite guidée
+
+- À la première ouverture, une bulle pointe chaque onglet, sur sa page : Accueil, Stats, Joueurs, Moi (ou Débrief tant que le joueur n'a pas dit qui il est), Bureau pour un membre du bureau. Puis « À toi de jouer », qui renvoie aux guides.
+- « Suivant », ou toucher l'onglet éclairé, avance. « Passer » ferme. La visite n'est proposée qu'une fois par appareil (`hs-tour`) et se relance depuis « Guides et documents ».
+- Elle ne part pas pendant l'écran d'installation, un film ou une fenêtre ouverte ; elle part après « Plus tard » sur l'écran d'installation. Le jour où elle a tourné, le rapport du mois et le film du dimanche ne s'ouvrent pas seuls à la suite.
+- Les joueurs déjà habitués la verront une fois à leur prochaine ouverture : c'est voulu, la plupart ne sortent pas de leur fiche.
+- `?visite` la lance d'office. Elle ne part jamais seule quand un test pilote le navigateur (`navigator.webdriver`), sinon elle couvrirait l'écran de tous les tests.
+- Test : `tests/documents.js`.

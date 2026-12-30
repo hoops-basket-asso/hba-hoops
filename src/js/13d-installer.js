@@ -26,7 +26,7 @@ function instHtml(c){ const head=(t,s)=>`<img class="ins-logo" src="img/logo-hba
 function instDraw(){ try{ if(!instWanted()||S._instClosed) return; const c=instCtx(); let el=document.getElementById('install'); if(c.standalone){ if(el) el.remove(); return; }
     if(!el){ el=document.createElement('div'); el.id='install'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Installer Hoops Stats'); document.body.appendChild(el);
       el.addEventListener('click',async ev=>{ const b=ev.target.closest('[data-inst]'); if(!b) return; const a=b.dataset.inst;
-        if(a==='later'){ S._instClosed=true; el.remove(); try{ history.replaceState(null,'',location.pathname); }catch(e){} return; }
+        if(a==='later'){ S._instClosed=true; el.remove(); try{ history.replaceState(null,'',location.pathname); }catch(e){} setTimeout(maybeTour,600); return; }
         if(a==='copy'){ const u=location.origin+location.pathname+'?installer'; try{ await navigator.clipboard.writeText(u); b.textContent='Lien copié'; }catch(e){ b.textContent=u; } return; }
         if(a==='go'){ const p=S._a2hs; if(!p){ S._instLate=true; instDraw(); return; } try{ p.prompt(); const r=await p.userChoice; S._a2hs=null; if(r&&r.outcome==='accepted'){ S._instDone=true; try{ localStorage.setItem('hs-a2hs','1'); }catch(e){} } }catch(e){} instDraw(); } });
       /* Android : le navigateur met un instant à proposer l'installation ; s'il ne le fait pas, on montre le chemin par le menu */ setTimeout(()=>{ if(!S._a2hs&&!S._instDone){ S._instLate=true; instDraw(); } },3500); }
