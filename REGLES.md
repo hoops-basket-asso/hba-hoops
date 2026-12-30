@@ -1513,6 +1513,7 @@ Trois demandes de Wilfried, avec le même constat : les joueurs trouvent tout tr
 ### La visite guidée
 
 - À la première ouverture, une bulle pointe chaque onglet, sur sa page : Accueil, Stats, Joueurs, Moi (ou Débrief tant que le joueur n'a pas dit qui il est), Bureau pour un membre du bureau. Puis « À toi de jouer », qui renvoie aux guides.
+- Chaque onglet a trois lignes sur ce qu'on y trouve. Entre les onglets, la visite éclaire trois éléments de la page : « Dis qui tu es » (pour un visiteur qui ne s'est pas identifié), le bouton qui passe du dimanche à la saison, et le livre « Comment c'est calculé ». Sept étapes au plus pour un joueur, huit pour le bureau. Un élément absent de l'écran fait sauter son étape.
 - « Suivant », ou toucher l'onglet éclairé, avance. « Passer » ferme. La visite n'est proposée qu'une fois par appareil (`hs-tour`) et se relance depuis « Guides et documents ».
 - Elle ne part pas pendant l'écran d'installation, un film ou une fenêtre ouverte ; elle part après « Plus tard » sur l'écran d'installation. Le jour où elle a tourné, le rapport du mois et le film du dimanche ne s'ouvrent pas seuls à la suite.
 - Les joueurs déjà habitués la verront une fois à leur prochaine ouverture : c'est voulu, la plupart ne sortent pas de leur fiche.

@@ -570,3 +570,6 @@ html.wide .sheet-bg{align-items:center;padding:24px}html.wide .sheet{border-radi
 
 .tr-hole.none{box-shadow:0 0 0 9999px rgba(6,8,11,.78);animation:none;cursor:default}
 a.btn{text-decoration:none}
+
+.tr-li{margin:8px 0 0;padding:0;list-style:none}.tr-li li{position:relative;padding:4px 0 4px 26px;font-size:15px;line-height:1.3;color:#14181F;font-weight:600}.tr-li li::before{content:'';position:absolute;left:2px;top:9px;width:14px;height:8px;border-left:3px solid #E8792B;border-bottom:3px solid #E8792B;transform:rotate(-45deg) scale(.8);transform-origin:left top}
+#tour{overflow:hidden}
