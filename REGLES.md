@@ -1519,3 +1519,18 @@ Trois demandes de Wilfried, avec le même constat : les joueurs trouvent tout tr
 - Les joueurs déjà habitués la verront une fois à leur prochaine ouverture : c'est voulu, la plupart ne sortent pas de leur fiche.
 - `?visite` la lance d'office. Elle ne part jamais seule quand un test pilote le navigateur (`navigator.webdriver`), sinon elle couvrirait l'écran de tous les tests.
 - Test : `tests/documents.js`.
+
+## L'affiche des équipes du jour (30/12/2026)
+
+Demande de Wilfried : dès que les équipes sont faites, une affiche à poster dans le groupe, façon affiche de combat, avec le lien pour suivre le direct.
+
+- **Le dessin** (`teamsPoster`) : 1080 x 1350. Un panneau en biais par équipe, à la couleur de sa chasuble ; le capitaine en grand dans un éclat, son bilan dessous ; l'effectif avec la photo et la note de saison de chacun ; la note moyenne de l'équipe ; des éclats « VS » entre les panneaux. De 2 à 4 équipes. Le logo de l'association est posé entier.
+- **Le titre change chaque dimanche** (`TP_TITLES`, douze titres : Sunday Service, All-Star du dimanche, Winner Stays, La bataille du dimanche, Brunch & Buckets…), avec une phrase d'accroche. « Sunday Service » tombe le 3 janvier 2027 ; ensuite un par semaine. Le bureau peut en choisir un autre avec les flèches.
+- **Deux versions** : nuit (par défaut) et jour. Le choix est gardé sur l'appareil.
+- **Le bilan du capitaine** : « Au brassard : 19 V · 18 D » s'il a déjà été capitaine sur au moins 4 matchs ; sinon son pourcentage de victoires de la saison ; sinon « Première au brassard ».
+- **Les notes** sont celles du ladder avant ce dimanche. Un joueur non classé n'a pas de note affichée. La note moyenne demande au moins trois joueurs classés.
+- **Où** : à l'étape des équipes de la préparation, et dans le Débrief du bureau. Bureau seulement.
+- **Le message à poster** : le titre, le nombre d'équipes, et le lien `?direct`.
+- **Le lien `?direct`** ouvre l'appli sur le direct. Sur téléphone, l'écran d'installation est proposé la première fois seulement, et jamais à qui a déjà installé l'appli. Sur ordinateur, jamais.
+- Dessin original : aucun logo de ligue ni personnage existant.
+- Test : `tests/affiche.js`.

@@ -1,58 +1,33 @@
-const { chromium } = require('playwright'); const fsx=require('fs'); console.log=(...a)=>fsx.appendFileSync('/tmp/alog.txt',a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ')+'\n');
-(async()=>{
-  const b=await chromium.launch(); const p=await b.newPage({viewport:{width:400,height:900}}); p.setDefaultTimeout(5000);
-  let html=require('fs').readFileSync((process.env.APP||'index.html'),'utf8');
-  const fake=`window.__w=0;window.claude={use:async(n)=>{ if(n!=='db') return null; return { doc:(path)=>({onSnapshot:(f)=>{ if(path==='config/main') f({exists:true,data:()=>({pin:'2018'})}); return ()=>{}; }, set:async(d)=>{ window.__w++; window.__last=d; }, delete:async()=>{} }), collection:(c)=>({onSnapshot:(f)=>{ f({docs:[],empty:true,metadata:{fromCache:false}}); return ()=>{}; }, doc:()=>({set:async()=>{}}) }) }; }};`;
-  html='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0">'+html.replace('<script>','<script>'+fake)+'</body></html>';
-  const errs=[]; p.on('pageerror',e=>{errs.push(e.message);console.log('PAGEERR',e.message);});
-  await p.setContent(html,{waitUntil:'load'}); await p.waitForTimeout(400);
-  await p.fill('#pinIn','2018'); await p.click('[data-act="unlock"]'); await p.waitForTimeout(100);
-  await p.click('[data-go="players"]'); await p.click('[data-act="import-players"]'); await p.fill('#impTxt',Array.from({length:17},(_,i)=>'J'+(i+1)).join('\n')); await p.click('[data-act="import-confirm"]'); await p.waitForTimeout(200);
-  await p.click('[data-go="home"]'); await p.click('[data-act="new-session"]'); await p.waitForTimeout(100);
-  for(let i=0;i<17;i++){ await (await p.$$('[data-act="toggle-present"]'))[i].click(); }
-  await p.click('[data-act="setup-step"][data-id="2"]'); await p.click('[data-act="fmt"][data-id="rotation"]').catch(()=>{}); await p.waitForTimeout(100);
-  // choose captains
-  const selOpt=async(sel,v)=>p.evaluate(([q,v])=>{ const e=document.querySelector(q); e.value=v; e.dispatchEvent(new Event('change',{bubbles:true})); },[sel,v]);
-  const sels=await p.$$('select[data-team-cap]'); console.log('captain selects', sels.length);
-  console.log('a'); const ids=await p.$$eval('select[data-team-cap] option',o=>o.map(x=>x.value).filter(Boolean));
-  console.log('b',ids.length); await selOpt('select[data-team-cap="A"]',ids[0]); console.log('c'); await p.waitForTimeout(80); console.log('d');
-  await selOpt('select[data-team-cap="B"]',ids[1]); await p.waitForTimeout(80);
-  await selOpt('select[data-team-cap="C"]',ids[2]); await p.waitForTimeout(80);
-  let guard=0; while(guard++<30){ const c=await p.$('.dpool .dp'); if(!c) break; await c.click(); await p.waitForTimeout(30); }
-  await p.waitForTimeout(450);
-  await p.click('[data-act="setup-step"][data-id="3"]'); await p.click('[data-act="start-session"]'); await p.waitForTimeout(350); await p.click('[data-act="five-ok"][data-run="1"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(300);
-  await p.waitForTimeout(300); p.on('dialog',d=>d.accept());
-  const snap=()=>p.evaluate(()=>{ const h=window.__hs, s=h.curSession(), m=h.liveMatch(s); return {st:s.status,n:s.matches.length,mn:m&&m.n,home:m&&m.home,away:m&&m.away,teams:['A','B','C'].map(t=>s.teams[t].players.join(',')),pres:s.present.length,delM:Object.keys(s.delM||{}).length,sheet:h.S.sheet&&h.S.sheet.type,ros:m&&m.roster&&m.roster.home.join(',')}; });
-  const before=await snap(); console.log('avant',before);
-  await p.evaluate(()=>{ window.__hs.S.sheet=null; window.__hs.render(); }); await p.click('[data-act="rematch-open"]'); await p.waitForTimeout(500);
-  if(!(await p.$('[data-act="rematch"]'))) errs.push('« Pas les bonnes équipes ? » absent du tableau avant la 1re action');
-  const sel=async(q,v)=>p.evaluate(([q,v])=>{ const e=document.querySelector(q); e.value=v; e.dispatchEvent(new Event('change',{bubbles:true})); },[q,v]);
-  await sel('#rmHome','C'); await sel('#rmAway','A'); await p.click('[data-act="rematch"]'); await p.waitForTimeout(400);
-  const after=await snap(); console.log('après',after);
-  if(!(after.n===1&&after.mn===1&&after.home==='C'&&after.away==='A')) errs.push('nouvelle affiche mal appliquée');
-  if(after.teams.join('|')!==before.teams.join('|')||after.pres!==before.pres) errs.push('les équipes ou les présents ont changé');
-  if(after.delM!==1) errs.push('l\'ancien match 1 n\'est pas marqué supprimé');
-  if(after.sheet!=='five') errs.push('le cinq de départ doit être redemandé');
-  if(after.ros!==before.teams[2]) errs.push('feuille du match : mauvaise équipe à domicile');
-  await p.evaluate(()=>{ window.__hs.S.sheet=null; window.__hs.render(); }); await p.click('[data-act="live-more"]'); await p.waitForTimeout(400); await p.click('[data-act="unlaunch"]'); await p.waitForTimeout(500);
-  const un=await p.evaluate(()=>{ const s=Object.values(window.__hs.S.sessions)[0]; return {st:s.status,teams:['A','B','C'].map(t=>s.teams[t].players.join(','))}; });
-  if(un.st!=='setup'||un.teams.join('|')!==before.teams.join('|')) errs.push('annuler le lancement ne doit pas défaire les équipes : '+JSON.stringify(un));
-  await p.evaluate(()=>{ const h=window.__hs; const s=Object.values(h.S.sessions)[0]; h.startSetup(s); }); await p.waitForTimeout(300);
-  const su=await p.evaluate(()=>{ const st=window.__hs.S.setup; return {teams:['A','B','C'].map(t=>st.teams[t].players.join(',')),home:st.home,away:st.away,lv:st.richLvl}; });
-  if(su.teams.join('|')!==before.teams.join('|')||su.home!=='C'||su.away!=='A') errs.push('la préparation ne reprend pas les équipes et l\'affiche : '+JSON.stringify(su));
-  await p.evaluate(()=>{ window.__hs.startSession(); }); await p.waitForTimeout(400);
-  const re=await snap(); console.log('relance',re); if(!(re.st==='live'&&re.home==='C'&&re.away==='A'&&re.delM>=1&&re.teams.join('|')===before.teams.join('|'))) errs.push('relance : '+JSON.stringify(re));
-  // vérification de fin de match : 6e faute sans lancers → alerte → « Saisir » → 2 lancers → retour à la fin de match, sans alerte
-  await p.evaluate(()=>{ const h=window.__hs, s=h.curSession(), m=h.liveMatch(s); h.S.sheet=null; const st=h.matchState(m,s); for(let i=0;i<6;i++) h.addEvent(s,m,{type:'foul',team:m.home,pid:st.on[m.home][i%st.on[m.home].length]}); h.S.ftStrip=null; h.S.sheet={type:'end'}; h.render(); }); await p.waitForTimeout(500);
-  if(!(await p.$('.endchk'))||!/6e faute/.test(await p.textContent('.endchk'))) errs.push('fin de match : alerte « 6e faute sans lancers » absente');
-  await p.click('.endchk [data-act="chk-ft"]'); await p.waitForTimeout(300); await p.click('.ftbar [data-act="ft-who"]'); await p.waitForTimeout(150); await p.click('.ftbar [data-act="ft-go"][data-made="1"]'); await p.waitForTimeout(450); await p.click('.ftbar [data-act="ft-go"][data-made="0"]'); await p.waitForTimeout(450);
-  { const r=await p.evaluate(()=>{ const h=window.__hs, m=h.liveMatch(h.curSession()); return {sheet:h.S.sheet&&h.S.sheet.type,chk:!!document.querySelector('.endchk'),ft:m.events.filter(e=>e.type==='ft').length,rb:!!document.querySelector('.rebbar')}; }); if(!(r.sheet==='end'&&!r.chk&&r.ft===2&&!r.rb)) errs.push('rattrapage des lancers : '+JSON.stringify(r)); }
-  // technique sans lancers → alerte ; double technique → pas d'alerte
-  await p.evaluate(()=>{ const h=window.__hs, s=h.curSession(), m=h.liveMatch(s); h.S.sheet=null; const st=h.matchState(m,s); h.addEvent(s,m,{type:'tech',team:m.home,pid:st.on[m.home][0]}); h.S.ftStrip=null; h.S.sheet={type:'end'}; h.render(); }); await p.waitForTimeout(400);
-  if(!(await p.$('.endchk'))||!/Technique/.test(await p.textContent('.endchk'))) errs.push('fin de match : alerte technique sans lancers absente');
-  await p.evaluate(()=>{ const h=window.__hs, s=h.curSession(), m=h.liveMatch(s); h.S.sheet=null; const st=h.matchState(m,s); h.addEvent(s,m,{type:'uns',team:m.away,pid:st.on[m.away][0]}); h.S.ftStrip=null; h.S.sheet={type:'end'}; h.render(); }); await p.waitForTimeout(400);
-  if(await p.$('.endchk')) errs.push('double technique / antisportive : aucune alerte attendue');
-  await p.evaluate(()=>{ window.__hs.S.sheet=null; window.__hs.render(); });
-  if(await p.$('[data-act="rematch-open"]')) errs.push('« Pas les bonnes équipes ? » ne doit plus apparaître une fois le match commencé');
-  console.log('errors',errs); await b.close(); if(errs.length) process.exit(1);
+// L'affiche des équipes du jour (30/12/2026) : dessinée à partir des équipes, titre qui tourne, versions nuit et jour, message avec le lien du direct.
+const { chromium } = require('playwright'); const fs=require('fs');
+(async()=>{ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const fake=fs.readFileSync('tests/fake-firebase.js','utf8'); const errs=[]; const E=(c,m)=>{ if(!c) errs.push(m); };
+ const mk=async(ua)=>{ const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce',...(ua?{userAgent:ua}:{})}); await ctx.addInitScript(()=>{ try{ localStorage.setItem('hs-fact-off','1'); localStorage.setItem('hs-film-off','1'); localStorage.setItem('hs-ph-nudge','{"n":2,"d":"2020-01-01"}'); }catch(e){} }); await ctx.route(/gstatic\.com\/firebasejs\//, r=>r.fulfill({contentType:'application/javascript',body:'/* noop */'})); await ctx.route(/gstatic\.com\/firebasejs\/.*firebase-app-compat/, r=>r.fulfill({contentType:'application/javascript',body:fake})); const p=await ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror',e=>errs.push(e.message)); p.on('dialog',d=>d.accept()); return p; };
+ const base='http://127.0.0.1:8099/index.html'; const p=await mk();
+ await p.goto(base); await p.waitForTimeout(1000); await p.click('[data-act="show-login"]',{timeout:1500}).catch(()=>{}); await p.waitForTimeout(300); await p.fill('#fbEmail','claude.test@example.org'); await p.fill('#fbPass','x'); await p.click('[data-act="fb-login"]'); await p.waitForTimeout(500);
+ await p.setInputFiles('#impFile','tests/fixture-export.json'); await p.fill('#bureauEmails','claude.test@example.org'); await p.click('[data-act="fb-import"]'); await p.waitForTimeout(1500); await p.goto(base); await p.waitForTimeout(1500);
+ // le dessin : une image portrait, un panneau par équipe à sa couleur, deux versions qui diffèrent
+ const d=await p.evaluate(async()=>{ const h=window.__hs; const s=Object.values(h.S.sessions).filter(x=>h.tpTeams(x).length>=2).sort((a,c)=>a.date<c.date?1:-1)[0]; if(!s) return null; const T=h.tpTeams(s); const px=(c,x,y)=>[...c.getContext('2d').getImageData(x,y,1,1).data].slice(0,3); const n=await h.teamsPoster(s,{theme:'nuit',title:0}), j=await h.teamsPoster(s,{theme:'jour',title:0}), o=await h.teamsPoster(s,{theme:'nuit',title:1});
+   const cols=T.map((t,i)=>px(n,Math.round((i+0.5)*1080/T.length),1180)); const diff=(a,c)=>{ const A=a.getContext('2d').getImageData(0,150,1080,220).data, B=c.getContext('2d').getImageData(0,150,1080,220).data; let k=0; for(let i=0;i<A.length;i+=40) if(Math.abs(A[i]-B[i])>30) k++; return k; };
+   return {w:n.width,h:n.height,teams:T.length,cols,headN:px(n,20,20),headJ:px(j,20,20),titleDiff:diff(n,o),one:(await h.teamsPoster({...s,teams:{A:s.teams[T[0].k]}},{}))===null,titles:h.TP_TITLES.length,sunday:h.TP_TITLES[h.tpTitleIdx({date:'2027-01-03'})][0],next:h.TP_TITLES[h.tpTitleIdx({date:'2027-01-10'})][0],forced:h.TP_TITLES[h.tpTitleIdx({date:'2027-01-03',posterTitle:3})][0]}; });
+ E(d&&d.w===1080&&d.h===1350&&d.teams>=2,'une image portrait 1080 x 1350 : '+JSON.stringify(d&&[d.w,d.h,d.teams]));
+ E(d&&new Set(d.cols.map(c=>c.join())).size===d.teams,'chaque équipe a son panneau, à sa couleur : '+JSON.stringify(d&&d.cols));
+ E(d&&d.headN[0]<40&&d.headJ[0]>200,'la version nuit est sombre, la version jour est claire : '+JSON.stringify(d&&[d.headN,d.headJ]));
+ E(d&&d.titleDiff>60&&d.one,'changer de titre change l\'affiche ; pas d\'affiche avec une seule équipe : '+JSON.stringify(d&&[d.titleDiff,d.one]));
+ E(d&&d.titles>=10&&d.sunday==='SUNDAY SERVICE'&&d.next!==d.sunday&&d.forced===d.next.constructor(d.forced)&&d.forced!==d.sunday,'le titre tourne chaque dimanche (« Sunday Service » le 3 janvier) et le bureau peut en imposer un : '+JSON.stringify(d&&[d.sunday,d.next,d.forced]));
+ // dans l'appli : la carte du Débrief, pour le bureau
+ await p.click('[data-go="share"]'); await p.waitForTimeout(300); E(!!(await p.$('#tpCard')),'le bureau a la carte « L\'affiche des équipes » dans le Débrief');
+ const t0=await p.evaluate(()=>document.querySelector('#tpTitle').textContent); await p.click('#tpCard [data-act="tp-title"][data-id="1"]'); await p.waitForTimeout(450); const t1=await p.evaluate(()=>document.querySelector('#tpTitle').textContent); E(t0&&t1&&t0!==t1,'la flèche change le titre : '+t0+' -> '+t1);
+ await p.click('#tpCard [data-act="tp-theme"][data-id="jour"]'); await p.waitForTimeout(450); await p.click('#tpCard [data-act="teams-poster"]'); await p.waitForTimeout(3500);
+ const o=await p.evaluate(()=>{ const out=document.querySelector('#tpOut'); const im=out.querySelector('img'); const sb=out.querySelector('.sharebox .sharetxt'); return {img:!!im&&im.naturalWidth===1080,txt:sb?sb.textContent:null,theme:localStorage.getItem('hs-tp-theme'),ovf:document.documentElement.scrollWidth>innerWidth+1}; });
+ E(o.img&&o.theme==='jour'&&!o.ovf,'« Créer l\'affiche » affiche l\'image, la version choisie est gardée : '+JSON.stringify(o));
+ E(o.txt&&o.txt.startsWith(t1+' · les ')&&/https:\/\/hoops-basket-asso\.github\.io\/hba-hoops\/\?direct$/.test(o.txt)&&o.txt.split('\n').length===3,'le message à poster : le titre, puis le lien du direct : '+o.txt);
+ await p.waitForTimeout(450); await p.click('#tpCard [data-act="tp-theme"][data-id="nuit"]'); await p.waitForTimeout(3500); E(await p.evaluate(()=>!!document.querySelector('#tpOut img')&&localStorage.getItem('hs-tp-theme')==='nuit'),'changer de version redessine l\'affiche');
+ await p.evaluate(()=>{ const h=window.__hs; h.S.unlocked=false; h.render(); }); await p.waitForTimeout(300); E(!(await p.$('#tpCard')),'hors bureau : pas de carte d\'affiche');
+ // le lien « ?direct » : l'installation est proposée une fois sur téléphone, puis plus ; jamais sur ordinateur
+ const AND='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
+ { const q=await mk(AND); await q.goto(base+'?direct'); await q.waitForTimeout(1200); const t=await q.evaluate(()=>{ const e=document.getElementById('install'); return e?e.innerText.replace(/\s+/g,' '):null; }); E(t&&/Installe Hoops Stats/.test(t)&&/Plus tard, voir le direct/.test(t),'« ?direct » sur téléphone, première fois : l\'installation est proposée : '+t);
+   await q.goto(base+'?direct'); await q.waitForTimeout(1200); E(!(await q.$('#install')),'« ?direct », la fois suivante : l\'appli s\'ouvre directement'); await q.context().close(); }
+ { const q=await mk(); await q.goto(base+'?direct'); await q.waitForTimeout(1200); E(!(await q.$('#install')),'« ?direct » sur ordinateur : pas d\'écran d\'installation'); await q.context().close(); }
+ console.log(errs.length?'ECHECS:\n- '+errs.join('\n- '):'OK affiche des équipes : dessin par équipe, nuit et jour, titre qui tourne, message avec le lien du direct, lien « ?direct »');
+ await b.close(); process.exit(errs.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});
