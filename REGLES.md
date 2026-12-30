@@ -1525,12 +1525,14 @@ Trois demandes de Wilfried, avec le même constat : les joueurs trouvent tout tr
 Demande de Wilfried : dès que les équipes sont faites, une affiche à poster dans le groupe, façon affiche de combat, avec le lien pour suivre le direct.
 
 - **Le dessin** (`teamsPoster`) : 1080 x 1350. Un panneau en biais par équipe, à la couleur de sa chasuble ; le capitaine en grand dans un éclat, son bilan dessous ; l'effectif avec la photo et la note de saison de chacun ; la note moyenne de l'équipe ; des éclats « VS » entre les panneaux. De 2 à 4 équipes. Le logo de l'association est posé entier.
-- **Le titre change chaque dimanche** (`TP_TITLES`, douze titres : Sunday Service, All-Star du dimanche, Winner Stays, La bataille du dimanche, Brunch & Buckets…), avec une phrase d'accroche. « Sunday Service » tombe le 3 janvier 2027 ; ensuite un par semaine. Le bureau peut en choisir un autre avec les flèches.
+- **Le titre change chaque dimanche** (`TP_TITLES`, douze titres : Sunday Service, All-Star du dimanche, Winner Stays, La bataille du dimanche, Brunch & Buckets…). « Sunday Service » tombe le 3 janvier 2027 ; ensuite un par semaine.
+- **La phrase sous le titre** (`TP_TAGS`, douze phrases) tourne à part, pour que les couples changent. Ton voulu par Wilfried : un humour sec, un peu sarcastique, jamais contre quelqu'un. Les trois premières sont les siennes (« Notre messe du dimanche est cool », « Fun, compétition, fair-play au programme », « Un peu de sport pour préparer la 3e mi-temps »). Pas de « 3 équipes, 1 terrain », pas de formule qui ne serait pas vraie. Le bureau choisit titre et phrase avec les flèches.
 - **Deux versions** : nuit (par défaut) et jour. Le choix est gardé sur l'appareil.
 - **Le bilan du capitaine** : « Au brassard : 19 V · 18 D » s'il a déjà été capitaine sur au moins 4 matchs ; sinon son pourcentage de victoires de la saison ; sinon « Première au brassard ».
 - **Les notes** sont celles du ladder avant ce dimanche. Un joueur non classé n'a pas de note affichée. La note moyenne demande au moins trois joueurs classés.
 - **Où** : à l'étape des équipes de la préparation, et dans le Débrief du bureau. Bureau seulement.
 - **Le message à poster** : le titre, le nombre d'équipes, et le lien `?direct`.
-- **Le lien `?direct`** ouvre l'appli sur le direct. Sur téléphone, l'écran d'installation est proposé la première fois seulement, et jamais à qui a déjà installé l'appli. Sur ordinateur, jamais.
+- **Le lien `?direct`** ouvre l'appli sur le direct.
+- **Tout lien partagé passe d'abord par l'installation** (demande de Wilfried, 30/12/2026) : sur un téléphone où l'appli n'est pas installée, la première ouverture montre l'écran d'installation, quel que soit le lien (accueil, fiche d'un joueur, point du mois, direct). Une seule fois par appareil ; « Plus tard » mène à la page demandée. Jamais sur ordinateur, ni pour un lien de table de marque, la table d'entraînement ou un aperçu. `?installer` force l'écran à chaque fois.
 - Dessin original : aucun logo de ligue ni personnage existant.
 - Test : `tests/affiche.js`.

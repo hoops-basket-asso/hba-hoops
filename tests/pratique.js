@@ -36,7 +36,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
  // ---- trace : qui a lancé, qui a clôturé ----
  const tr=await p.evaluate(()=>{ const S=window.__hs.S; return Object.values(S.sessions).length; }); E(tr>0,'séances chargées');
  // visiteur identifié sur téléphone : pas de règles tant que non publiées, rappel d'installation
- const {p:q}=await mk({viewport:{width:390,height:800},userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1'});
+ const {p:q}=await mk({viewport:{width:390,height:800},userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1'}); await q.addInitScript(()=>{ try{ localStorage.setItem('hs-inst-seen','1'); }catch(e){} }); /* l'écran d'installation de la première visite a son propre test */
  const fsData=await p.evaluate(()=>localStorage.getItem('fakefs')); const pid=await p.evaluate(()=>Object.values(window.__hs.S.sessions).find(s=>s.date>='2026-09-01').teams.A.players[0]);
  await q.goto(base); await q.evaluate(([d,id])=>{ localStorage.setItem('fakefs',d); localStorage.setItem('hs-me',id); localStorage.setItem('hs-ph-sent',id); },[fsData,pid]); await q.goto(base); await q.waitForTimeout(1800);
  E(!(await q.$('#bureauTools')),'joueur : pas d\'outils du bureau'); E(!(await q.$('#rulesBtn')),'joueur : pas de règles tant que le bureau ne les affiche pas'); E(await q.$('#nextCard [data-act="next-ics"]'),'joueur : bouton agenda');

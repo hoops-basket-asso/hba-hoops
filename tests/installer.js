@@ -5,7 +5,12 @@ const { chromium } = require('playwright'); const fs=require('fs');
  const base='http://127.0.0.1:8099/index.html'; const txt=p=>p.evaluate(()=>{ const e=document.getElementById('install'); return e?e.innerText.replace(/\s+/g,' '):null; });
  const AND='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36', IOS='Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1', INSTA=IOS+' Instagram 300.0';
  // sans le paramètre : rien
- { const p=await mk(AND); await p.goto(base); await p.waitForTimeout(900); E((await txt(p))===null,'sans « ?installer », pas d\'écran d\'installation'); await p.context().close(); }
+ // tout lien passe d'abord par l'installation : la première ouverture sur un téléphone, une seule fois ; « Plus tard » garde la page demandée
+ { const p=await mk(AND); await p.goto(base+'?joueur=p01'); await p.waitForTimeout(900); const t=await txt(p); E(t&&/Installe Hoops Stats/.test(t)&&/Plus tard, voir l'appli/.test(t),'premier lien ouvert sur un téléphone : l\'installation d\'abord : '+t);
+   await p.click('#install [data-inst="later"]'); await p.waitForTimeout(300); E((await txt(p))===null&&/joueur=p01/.test(await p.evaluate(()=>location.search)),'« Plus tard » ferme l\'écran et garde le lien demandé');
+   await p.goto(base+'?joueur=p01'); await p.waitForTimeout(900); E((await txt(p))===null,'à la visite suivante, le lien ouvre sa page sans repasser par l\'installation'); await p.context().close(); }
+ { const p=await mk(); await p.goto(base); await p.waitForTimeout(900); E((await txt(p))===null,'sur ordinateur, pas d\'écran d\'installation'); await p.context().close(); }
+ { const p=await mk(AND); await p.goto(base+'?mode=test&demo=table'); await p.waitForTimeout(900); E((await txt(p))===null,'pas d\'écran d\'installation sur la table d\'entraînement'); await p.context().close(); }
  // Android : le bouton apparaît quand le navigateur propose l'installation, un appui lance la demande
  { const p=await mk(AND); await p.goto(base+'?installer'); await p.waitForTimeout(900); const t0=await txt(p); E(t0&&/Installe Hoops Stats/.test(t0)&&/Préparation/.test(t0),'Android : écran affiché, bouton en attente : '+t0);
    await p.evaluate(()=>{ const ev=new Event('beforeinstallprompt'); ev.prompt=()=>{ window.__prompted=(window.__prompted||0)+1; }; ev.userChoice=Promise.resolve({outcome:'accepted'}); window.dispatchEvent(ev); }); await p.waitForTimeout(300);
