@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-30 21:34';</script>
+window.HS_VERSION = '2026-12-30 21:58';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -1804,7 +1804,7 @@ function roundRect(x,l,t,w,h,r){ x.beginPath(); x.moveTo(l+r,t); x.arcTo(l+w,t,l
 // Dessin original : trames de points, lignes de vitesse, éclats. Aucun logo ni personnage emprunté. Le logo de l'association est posé entier, non recadré.
 const TP_TITLES=['SUNDAY SERVICE','ALL-STAR DU DIMANCHE','WINNER STAYS','LA BATAILLE DU DIMANCHE','BRUNCH & BUCKETS','GAME DAY','LE CLASICO D\'AUBER','NO EASY BUCKETS','RUN IT BACK','SHOWTIME','MONEY TIME','RÈGLEMENT DE COMPTES'];
 // Les phrases sous le titre : l'humour de Wilfried, sec, un peu sarcastique, jamais contre quelqu'un. Les trois premières sont les siennes.
-const TP_TAGS=['Notre messe du dimanche est cool','Fun, compétition, fair-play au programme','Un peu de sport pour préparer la 3e mi-temps','Le vainqueur reste. Les excuses aussi','Rappel : la passe est autorisée','Échauffement conseillé. Rarement pratiqué','Fautes sifflées par ceux qui attendent. Bonne chance','Personne ne joue pour ses stats. Évidemment','Ici, on défend. Enfin, certains','Venez comme vous êtes. Repartez avec des courbatures','Tout se règle sur le terrain. Ou à la 3e mi-temps','Les stats ne mentent pas. Dommage pour certains'];
+const TP_TAGS=['Notre messe du dimanche','Fun, compétition, fair-play au programme','Un peu de sport pour préparer la 3e mi-temps','Le vainqueur reste. Les excuses aussi','Rappel : la passe est autorisée','Échauffement conseillé. Rarement pratiqué','Fautes sifflées par ceux qui attendent. Bonne chance','Personne ne joue pour ses stats. Évidemment','Ici, on défend. Enfin, certains','Venez comme vous êtes. Repartez avec des courbatures','Tout se règle sur le terrain. Ou à la 3e mi-temps','Les stats ne mentent pas. Dommage pour certains'];
 function tpWeek(sess){ return Math.round((new Date((sess&&sess.date||today())+'T12:00:00')-new Date('2027-01-03T12:00:00'))/6048e5); }
 function tpMod(v,n){ return ((v%n)+n)%n; }
 function tpTitleIdx(sess){ return tpMod(sess&&Number.isInteger(sess.posterTitle)?sess.posterTitle:tpWeek(sess),TP_TITLES.length); }
