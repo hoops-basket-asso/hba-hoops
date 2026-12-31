@@ -153,6 +153,7 @@ document.addEventListener('click',async ev=>{
     case 'prof-ax': { if(S.sheet&&S.sheet.type==='detail'){ S.sheet.ax=S.sheet.ax===id?null:id; render(); } break; }
     case 'fiche-menu': { if(S.sheet&&S.sheet.type==='detail'){ S.sheet.menu=!S.sheet.menu; render(); } break; }
     case 'detail-tab': { if(S.sheet&&S.sheet.type==='detail'){ S.sheet.tab=id; S.sheet.ax=null; } render(); { const sc=document.querySelector('.sheet'); const tb=document.getElementById('ficheTabs'); if(sc&&tb&&el.classList.contains('door')){ sc.scrollTop=Math.max(0,tb.offsetTop-12); } } break; }
+    case 'perf-more': { if(S.sheet&&S.sheet.type==='detail'){ const sc0=document.querySelector('.sheet'); const y=sc0?sc0.scrollTop:0; S.sheet.perfAll=!S.sheet.perfAll; render(); const sc=document.querySelector('.sheet'); if(sc) sc.scrollTop=y; } break; }
     case 'pos-toggle': S.posOpen=!S.posOpen; render(); break;
     case 'pos-set': { const p=S.players[id]; if(!p) break; const k=el.dataset.pos; savePlayer({...p,pos:p.pos===k?'':k}); render(); break; }
     case 'home-more': S.homeMore=!S.homeMore; render(); break;

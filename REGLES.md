@@ -1613,3 +1613,16 @@ Relecture de tous les écrans en largeur 360 px (petit téléphone), avec les do
 - Les dates s'espacent seules quand les colonnes se resserrent.
 - Visite guidée : l'étape « Joueurs » cite les quatre onglets et les paliers ; le bureau a sa version de l'étape « Débrief » (les 4 affiches, l'affiche des équipes, les images et les corrections).
 - Jusqu'à 16 dimanches, un carré par match. Au-delà, chaque colonne devient une barre pleine (victoires vers le haut, défaites vers le bas) : même lecture, plus net quand la saison s'allonge. Vérifié par simulation à 30 et 40 dimanches sur un écran de 360 px. La première et la dernière date sont calées sur les bords.
+
+## Ce qui doit rester lisible quand la saison s'allonge (31 décembre 2026)
+
+Simulation d'une saison de 40 dimanches (les séances réelles recopiées de semaine en semaine), puis relecture de chaque écran.
+
+- **Courbe « Sa note, dimanche par dimanche »** : jusqu'à 16 dimanches, un rond par dimanche. Au-delà, une ligne seule ; ne restent marqués que le meilleur dimanche et le dernier. La première valeur ne s'écrit que si elle ne gêne pas celle du meilleur.
+- **Tableau « Présences et performances »** : les 8 derniers dimanches d'emblée, puis un bouton « Voir toute la saison · N dimanches ». La page ne saute pas quand on déplie.
+- **Menus de choix de la séance** (Stats, Débrief) : rangés par mois dès qu'il y a deux mois.
+- **Matchs par dimanche** : barres pleines au-delà de 16 dimanches (voir plus haut).
+- **Liste des joueurs** : le champ « Chercher un joueur… » existe déjà en tête de liste ; rien à ajouter.
+- Tiennent sans changement : ladder, podium, trophées, les 4 affiches (nombre fixe de joueurs), paliers (« au max »), séances passées et mouvements de caisse (déjà repliés). Poids : 32 Ko par séance en moyenne.
+- Test : `tests/longue-saison.js`.
+
