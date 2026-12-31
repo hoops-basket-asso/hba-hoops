@@ -270,7 +270,6 @@ function detailCard(z,bare,sFull,noMini){ if(z&&!z.gT&&z.gp&&sFull&&!bare) retur
 // à partir de ACT_MIN matchs complets. Le rang n'est affiché que pour le premier tiers ; les autres voient seulement leur barre face à la médiane.
 const ACT_MIN=5, ACT_ATR_MIN=4; // ACT_ATR_MIN : passes + balles perdues, en dessous le rapport ne veut rien dire
 const ACT=[['reb','Rebonds','par match'],['orb','Rebonds offensifs','par match'],['stl','Interceptions','par match'],['blk','Contres','par match'],['atr','Passes par balle perdue','']];
-const ACT_TAG={reb:['Rebondeur','rebonds par match'],orb:['Chasseur de rebonds offensifs','rebonds offensifs par match'],stl:['Voleur de ballons','interceptions par match'],blk:['Protecteur du cercle','contres par match'],atr:['Gestionnaire','passes pour une balle perdue']};
 function activityData(){ const sess=seasonClosed(); const key=sess.map(s=>s.id+':'+(s.matches||[]).map(m=>(m.lvl||0)+'.'+(m.events||[]).length).join(',')).join('|')+'#'+Object.keys(S.players).length; if(S._act&&S._act.key===key) return S._act;
   const ids=new Set(); sess.forEach(s=>(s.matches||[]).forEach(m=>['home','away'].forEach(k=>((m.roster&&m.roster[k])||(s.teams[m[k]]&&s.teams[m[k]].players)||[]).forEach(p=>ids.add(p)))));
   const pl={}; ids.forEach(id=>{ if(!S.players[id]) return; const z=myDetail(id,sess); if(!z.gF) return; const g=z.gF; pl[id]={id,g,gp:z.gp,tot:{reb:z.orb+z.drb,orb:z.orb,stl:z.stl,blk:z.blk,ast:z.ast,tov:z.tov},v:{reb:(z.orb+z.drb)/g,orb:z.orb/g,stl:z.stl/g,blk:z.blk/g,atr:z.ast+z.tov>=ACT_ATR_MIN?z.ast/Math.max(1,z.tov):null}}; });
@@ -279,10 +278,42 @@ function activityData(){ const sess=seasonClosed(); const key=sess.map(s=>s.id+'
   return S._act={key,pl,st,n:grp.length}; }
 function actRank(A,k,pid){ const p=A.pl[pid]; if(!p||p.g<ACT_MIN||p.v[k]==null||!A.st[k].n) return 0; return 1+A.st[k].order.filter(id=>A.pl[id].v[k]>p.v[k]+1e-9).length; }
 function actFmt(k,v){ return v==null?'–':k==='atr'?v.toFixed(1).replace('.',','):fmt1(v); }
-// Le titre du joueur : sa meilleure ligne, s'il est dans le premier tiers du groupe sur celle-ci.
-function actHead(pid){ const A=activityData(); const p=A.pl[pid]; if(!p||p.g<ACT_MIN) return null; let best=null; ACT.forEach(([k])=>{ const s=A.st[k]; if(!s.n||!s.max||!(p.v[k]>0)) return; const r=actRank(A,k,pid); if(r&&r<=Math.ceil(s.n/3)&&(!best||r/s.n<best.r/best.n)) best={k,r,n:s.n}; });
-  if(!best) return {tag:'Joueur d\'équilibre',txt:'Dans la moyenne du groupe sur l\'activité : aucune ligne ne domine les autres.',k:null};
-  return {k:best.k,r:best.r,tag:ACT_TAG[best.k][0],txt:`<b>${actFmt(best.k,p.v[best.k])}</b> ${ACT_TAG[best.k][1]} : ${best.r===1?'le meilleur du groupe':'le '+best.r+'e du groupe'} (${best.n} joueurs comparés).`}; }
+// Surnom de jeu (01/01/2027, demande de Wilfried) : un surnom doit se mériter.
+// L'appli en propose un quand les chiffres sont nets : dans les STYLE_N premiers du groupe sur une ligne, avec un volume minimum.
+// Groupe : les joueurs à STYLE_GP matchs et plus (STYLE_GF matchs suivis en complet pour les rebonds, interceptions et contres).
+// Sinon le bureau en choisit un dans la liste (fiche du joueur), ou corrige celui de l'appli. Sans surnom, la fiche montre le point fort avec son chiffre brut.
+const STYLE_N=5, STYLE_GP=10, STYLE_GF=8;
+// Le plus marqué l'emporte (écart à la moyenne du groupe). Les rebonds offensifs et les lancers ne servent que si rien d'autre ne sort.
+const STYLE_2ND=['orb','fta'];
+const STYLES=[
+  ['pts','Scoreur',r=>r.pts/r.gp,r=>r.pts>=40,r=>`${r.pts} points en ${r.gp} matchs`,0],
+  ['fg3','Artilleur',r=>r.fg3/r.gp,r=>r.fg3>=8,r=>`${r.fg3} paniers à 3 points en ${r.gp} matchs`,0],
+  ['ast','Distributeur',r=>r.ast/r.gp,r=>r.ast>=12,r=>`${r.ast} passes en ${r.gp} matchs`,0],
+  ['fta','Abonné aux lancers',r=>r.fta/r.gp,r=>r.fta>=10,r=>`${r.fta} lancers tentés en ${r.gp} matchs`,0],
+  ['reb','Rebondeur',r=>(r.orb+r.drb)/r.gpF,r=>r.orb+r.drb>=12,r=>`${r.orb+r.drb} rebonds en ${r.gpF} matchs suivis`,1],
+  ['orb','Chasseur de rebonds offensifs',r=>r.orb/r.gpF,r=>r.orb>=6,r=>`${r.orb} rebonds offensifs en ${r.gpF} matchs suivis`,1],
+  ['stl','Voleur de ballons',r=>r.stl/r.gpF,r=>r.stl>=6,r=>`${r.stl} interceptions en ${r.gpF} matchs suivis`,1],
+  ['blk','Protecteur du cercle',r=>r.blk/r.gpF,r=>r.blk>=4,r=>`${r.blk} contres en ${r.gpF} matchs suivis`,1],
+];
+const STYLE_BUREAU={dho:'Défenseur sur l\'homme',ecr:'Poseur d\'écrans',csu:'Couteau suisse',men:'Meneur de jeu',fin:'Finisseur',sho:'Shooteur',six:'Sixième homme',lea:'Leader de vestiaire',com:'Combattant',int:'Intérieur solide'};
+const styleName=k=>STYLE_BUREAU[k]||((STYLES.find(s=>s[0]===k)||[])[1])||'';
+function styleData(){ const A=activityData(); if(S._style&&S._style.key===A.key) return S._style;
+  const F=['gp','gpF','pts','fg3','ast','fta','orb','drb','stl','blk']; const rows=aggregate(seasonClosed()).pl.filter(r=>S.players[r.id]).map(r=>{ const o={id:r.id}; F.forEach(k=>o[k]=r[k]||0); return o; });
+  const best={}, raw={};
+  STYLES.forEach(([k,tag,val,vol,txt,full])=>{ const g=rows.filter(r=>r.gp>=STYLE_GP&&(!full||r.gpF>=STYLE_GF)); if(g.length<STYLE_N+1) return; const avg=g.reduce((a,r)=>a+val(r),0)/g.length; if(!(avg>0)) return;
+    const sd=Math.sqrt(g.reduce((a,r)=>a+(val(r)-avg)**2,0)/g.length)||1; const second=STYLE_2ND.includes(k);
+    g.forEach(r=>{ (raw[r.id]=raw[r.id]||{})[k]=txt(r); if(!vol(r)) return; const rank=1+g.filter(o=>val(o)>val(r)+1e-9).length; if(rank>STYLE_N) return; const x={k,tag,rank,n:g.length,z:(val(r)-avg)/sd,second,raw:txt(r)}; const b=best[r.id]; if(!b||(b.second&&!x.second)||(b.second===x.second&&x.z>b.z)) best[r.id]=x; }); });
+  return S._style={key:A.key,best,raw}; }
+function playStyle(pid){ const p=S.players[pid]; if(!p) return null; const D=styleData(); const auto=D.best[pid]||null; const c=p.style||'';
+  if(c==='none') return null;
+  if(c&&styleName(c)){ const r=(D.raw[pid]||{})[c]; return {k:c,tag:styleName(c),by:'bureau',raw:r||'',txt:r?`<b>${r}</b>.`:'Choisi par le bureau.'}; }
+  return auto?{...auto,by:'auto',txt:`<b>${auto.raw}</b> : ${auto.rank===1?'le meilleur du groupe':'le '+auto.rank+'e du groupe'} (${auto.n} joueurs comparés).`}:null; }
+// Le titre de la carte d'activité : le surnom s'il y en a un ; sinon le point fort (sa meilleure ligne, à la médiane du groupe ou au-dessus), avec le chiffre brut et sans surnom.
+function actHead(pid){ const st=playStyle(pid); if(st) return {...st,style:true};
+  const A=activityData(); const p=A.pl[pid]; if(!p||p.g<ACT_MIN) return null; let best=null;
+  ACT.forEach(([k,lab])=>{ const s=A.st[k]; if(k==='atr'||!s.n||!(p.v[k]>=s.med)||!(p.tot[k]>=3)) return; const x=actRank(A,k,pid)/s.n; if(!best||x<best.x) best={k,lab,x}; });
+  if(!best) return {tag:'',txt:'',k:null,style:false};
+  return {k:best.k,style:false,door:`Point fort : les ${best.lab.toLowerCase()}, ${p.tot[best.k]} en ${p.g} matchs suivis`,tag:'Son point fort : les '+best.lab.toLowerCase(),txt:`<b>${p.tot[best.k]} en ${p.g} matchs suivis</b>. Pas encore de surnom : il se mérite dans les ${STYLE_N} premiers du groupe.`}; }
 function activityCard(pid){ const A=activityData(); const p=A.pl[pid];
   if(!p) return '';
   if(p.g<ACT_MIN) return `<div class="actc" id="actCard"><div class="actk">Son activité</div><p class="small" id="actLock" style="margin:6px 0 0">🔒 Les barres d'activité s'affichent à partir de <b>${ACT_MIN} matchs saisis en complet</b> (${p.g} pour l'instant).</p><p class="muted small" style="margin:6px 0 0">Déjà noté : ${p.tot.reb} rebond${p.tot.reb>1?'s':''}, ${p.tot.stl} interception${p.tot.stl>1?'s':''}${p.tot.blk?', '+p.tot.blk+' contre'+(p.tot.blk>1?'s':''):''}.</p></div>`;
@@ -300,7 +331,7 @@ function actSheet(k,pid){ const A=activityData(); const def=ACT.find(a=>a[0]===k
 // Une « porte » : carte cliquable qui envoie vers un autre onglet de la fiche, avec une phrase d'accroche tirée des chiffres du joueur.
 function ficheDoor(tab,ico,kick,hook){ return `<button class="door" data-act="detail-tab" data-id="${tab}"><span class="dico">${ico}</span><span class="dtx"><small>${kick}</small><b>${hook}</b></span><span class="dgo">›</span></button>`; }
 function ficheHooks(pid,perf){ const A=activityData(); const h=actHead(pid); const z=myDetail(pid,perf.map(x=>x.s)); const At=z.a2+z.a3, K=z.k2+z.k3; const sp=perf.reduce((n,x)=>n+shotSpots(x.s,pid).length,0);
-  const game=h&&h.k?`${h.tag} : ${actFmt(h.k,A.pl[pid].v[h.k])} ${ACT_TAG[h.k][1]}`:At>=SHOT_MIN?`${pct(K,At)} % au tir sur ${At} tirs notés`:sp?`${sp} tir${sp>1?'s':''} placé${sp>1?'s':''} sur le terrain, ses zones, ses duos`:'Ses moyennes, ses partenaires, sa défense';
+  const game=h&&h.style?(h.raw?`${h.tag} : ${h.raw}`:h.tag):h&&h.door?h.door:At>=SHOT_MIN?`${pct(K,At)} % au tir sur ${At} tirs notés`:sp?`${sp} tir${sp>1?'s':''} placé${sp>1?'s':''} sur le terrain, ses zones, ses duos`:'Ses moyennes, ses partenaires, sa défense';
   const best=[...perf].sort((a,b)=>b.r.pts-a.r.pts||(a.s.date<b.s.date?-1:1))[0]; /* à égalité, le premier en date, comme dans « Ses records » */ const n=perf.filter(x=>x.r.gp>0).length;
   const road=best&&best.r.pts?`Record : ${best.r.pts} points le ${fmtShort(best.s.date).replace(/\.$/,'')} · ${n} dimanche${n>1?'s':''} joué${n>1?'s':''}`:`${n} dimanche${n>1?'s':''} joué${n>1?'s':''}, ses paliers et son historique`;
   return {game:esc(game),road:esc(road),resume:'Sa note, sa forme, ses trois chiffres'}; }

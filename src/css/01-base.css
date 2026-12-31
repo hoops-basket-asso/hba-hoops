@@ -637,3 +637,7 @@ h1,h2,h3,.btn,.who,.nm,.tile .k,.hkick,.bl,.pill{text-wrap:balance}
 .wlc .wk{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .wlc .wk.v{background:var(--good)}
 .wlc .wk.d{background:color-mix(in srgb,var(--bad) 62%,var(--panel))}
+
+/* Vote du fair-play : le rappel de celui qui n'a pas voté */
+.votec.todo{border-color:var(--accent,#e2682a)}
+.votec .votel{float:right;font-size:12px;font-weight:700;color:var(--accent,#e2682a);white-space:nowrap}

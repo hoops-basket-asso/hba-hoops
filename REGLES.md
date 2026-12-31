@@ -1626,3 +1626,33 @@ Simulation d'une saison de 40 dimanches (les séances réelles recopiées de sem
 - Tiennent sans changement : ladder, podium, trophées, les 4 affiches (nombre fixe de joueurs), paliers (« au max »), séances passées et mouvements de caisse (déjà repliés). Poids : 32 Ko par séance en moyenne.
 - Test : `tests/longue-saison.js`.
 - **Visite guidée, relue bulle par bulle** (31 déc.) pour un visiteur, un joueur identifié et le bureau, sur téléphone et tablette : chaque bulle pointe un élément présent, tient dans l'écran et ne le recouvre pas. Deux bulles du bureau corrigées : « Accueil » (préparer la séance, le point du lundi) et « Bureau », qui annonçait les séances et la table de marque alors que l'onglet contient la discipline, la trésorerie et les réglages.
+
+
+## Trophées passés au crible et surnoms mérités (1er janvier 2027)
+
+Demande de Wilfried : des surnoms pertinents, un meilleur défenseur jugé sur la défense, et la même rigueur pour chaque trophée.
+
+**Ce que les chiffres savent dire.** Saison coupée en deux (dimanches pairs, dimanches impairs), 11 dimanches à fin décembre. Un chiffre qui se retrouve d'une moitié à l'autre mesure le joueur : fautes (0,75), rebonds défensifs (0,67), points (0,62), passes et paniers à 3 points (0,5). Les points encaissés sur le terrain (0,05), le +/- (−0,15), les contres (18 sur la saison) et le pourcentage de victoires (0,12) ne disent encore presque rien d'un joueur seul. À refaire à mi-saison.
+
+**Meilleur défenseur.** Indice, 100 = la moyenne du groupe.
+- 75 % : actions défensives par match suivi en complet. Une interception vaut 1, un contre 0,7, un rebond défensif 0,3. Sur un tir raté, la défense prend déjà le rebond trois fois sur quatre (334 sur 436) : le rebond défensif est le cas normal, l'interception crée un ballon qui n'existait pas.
+- 25 % : points encaissés en 10 minutes quand il est sur le terrain (matchs chronométrés), comparés au groupe.
+- Les deux parts sont prudentes (ramenées vers la moyenne tant qu'il y a peu de matchs ou de minutes). Rebonds offensifs et fautes hors calcul.
+- Conditions inchangées : deux dimanches sur trois, 10 matchs suivis en complet.
+- Le « jeu sans ballon » de la note garde, lui, les rebonds offensifs : ce n'est pas le même sujet.
+
+**Artilleur à 3 points.** Le plus de paniers à 3 points par match, à condition de réussir au moins un tir sur quatre, sur 12 tirs notés au moins.
+
+**Meilleur passeur.** Un dimanche où les passes n'ont pas été notées (moins d'une passe pour dix paniers) sort de la moyenne. C'est le cas du 18 octobre 2026.
+
+**Le plus assidu.** À égalité de dimanches : co-lauréats. Le nombre de matchs joués ne départage plus (il dépend des victoires de l'équipe).
+
+**Meilleur marqueur.** Inchangé, choix de Wilfried : le match à 100 points compte comme un match normal, même s'il dure quatre fois plus longtemps.
+
+**Surnom de jeu.** Il se mérite : dans les 5 premiers du groupe sur une ligne, avec un volume minimum (40 points, 8 paniers à 3 points, 12 passes, 12 rebonds, 6 interceptions, 4 contres ; à défaut 6 rebonds offensifs ou 10 lancers tentés). Groupe : les joueurs à 10 matchs et plus (8 matchs suivis en complet pour rebonds, interceptions, contres). Si plusieurs lignes sortent, la plus marquée l'emporte. Le surnom « Gestionnaire » disparaît (il tenait sur deux ou trois passes).
+- Sinon le bureau choisit dans sa liste (fiche du joueur, « Surnom de jeu ») : défenseur sur l'homme, poseur d'écrans, couteau suisse, meneur de jeu, finisseur, shooteur, sixième homme, leader de vestiaire, combattant, intérieur solide. Il peut aussi corriger ou retirer le surnom de l'appli.
+- Sans surnom, la fiche montre le point fort avec son chiffre brut (« 4 en 13 matchs suivis »).
+
+**Vote du fair-play : les relances.** Le joueur qui n'a pas voté voit le rappel et le nombre de jours restants sur l'accueil. Le bureau voit la liste des habitués (présents à la moitié des dimanches) qui n'ont pas voté, jamais pour qui les autres ont voté, et copie un message de relance prêt pour le groupe. L'appli n'envoie pas de notification à un téléphone fermé.
+
+**Tests.** Le fait du jour ne passait plus un 1er du mois (« ton mois » s'ouvre avant, c'est voulu) : le test le note comme déjà vu.
