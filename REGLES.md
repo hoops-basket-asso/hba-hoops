@@ -1565,3 +1565,22 @@ Demande de Wilfried : dès que les équipes sont faites, une affiche à poster d
 - **Affiche des équipes** : une miniature dans la carte montre l'affiche avant d'appuyer ; elle suit le titre, la phrase et le thème choisis.
 - **Visite guidée** : la dernière bulle cite le bon bouton (« Guides, règlement et visite guidée »). Aucune vue ni aucun accès du joueur n'a changé.
 
+## Les 4 affiches du dimanche (31 décembre 2026)
+
+- Dans le Débrief du bureau, un bouton « Créer les 4 affiches » dessine quatre images 1080 x 1350 : **1. le MVP du jour**, **2. l'équipe du jour**, **3. la course au MVP** (top 6 de la saison), **4. les trophées du jour**. Elles partent en un seul partage, avec le message et le lien. À quatre images, WhatsApp les range en mosaïque.
+- Même direction artistique que l'affiche des équipes. Versions nuit et jour (le même réglage que l'affiche des équipes). En version jour, le logo est posé entier sur un disque sombre pour rester lisible.
+- La phrase sous chaque titre tourne chaque dimanche. Une affiche sans matière (pas de MVP, moins de trois trophées) n'est pas dessinée.
+- Les notes des deux suivants du MVP sont affichées telles quelles, même si elles égalent celle du MVP (choix de transparence).
+- **L'équipe du jour** : le classement reste celui de l'appli (pourcentage de victoires, puis nombre de victoires, puis écart de points). L'affiche dit de combien :
+  - **machine à laver** : au moins 5 matchs, 70 % de victoires, 25 points de pourcentage d'avance sur le deuxième, écart de points positif. Tampon « MACHINE À LAVER » et phrase dédiée ;
+  - **devant** : plus de victoires que le deuxième ;
+  - **d'un cheveu** : pas plus de victoires que le deuxième, le pourcentage ou l'écart de points départage. La phrase le dit ;
+  - **pas de patron** : égalité parfaite (ou équipes approximatives). Les équipes à égalité sont côte à côte.
+- Le bilan affiche toujours le pourcentage et le nombre de matchs, pour l'équipe du jour comme pour les autres.
+- Réservé au bureau. Test : `tests/affiches-dimanche.js`.
+
+## Participation d'une fiche disparue (31 décembre 2026)
+
+- Une fiche fusionnée ou supprimée ne doit plus de participation : elle sort des règlements attendus, des relances et du point du mois. On ne réclame rien à un « ? ».
+- Si un règlement reste enregistré à son nom, la ligne affiche « Fiche fusionnée ou supprimée » et le bouton « Annuler » l'enlève.
+

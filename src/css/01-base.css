@@ -600,4 +600,7 @@ a.btn{text-decoration:none}
 .tpctl .row>span.small.muted{display:none}
 .tpctl #tpTitle{flex:1 0 100%;order:-1;min-width:0;overflow-wrap:anywhere;font-size:18px!important;line-height:1.1}
 .tpctl .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px}
+/* les 4 affiches du dimanche : aperçu en mosaïque, comme dans le groupe */
+.dpgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dpgrid img{display:block;width:100%;border-radius:10px;box-shadow:var(--shadow)}
 
