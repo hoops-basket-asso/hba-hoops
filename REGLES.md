@@ -1612,4 +1612,4 @@ Relecture de tous les écrans en largeur 360 px (petit téléphone), avec les do
 - Au-dessus : le total (« 25 victoires · 22 défaites sur 11 dimanches »). En dessous : la légende et, à partir de trois dimanches, le meilleur dimanche (le plus grand écart victoires moins défaites).
 - Les dates s'espacent seules quand les colonnes se resserrent.
 - Visite guidée : l'étape « Joueurs » cite les quatre onglets et les paliers ; le bureau a sa version de l'étape « Débrief » (les 4 affiches, l'affiche des équipes, les images et les corrections).
-
+- Jusqu'à 16 dimanches, un carré par match. Au-delà, chaque colonne devient une barre pleine (victoires vers le haut, défaites vers le bas) : même lecture, plus net quand la saison s'allonge. Vérifié par simulation à 30 et 40 dimanches sur un écran de 360 px. La première et la dernière date sont calées sur les bords.
