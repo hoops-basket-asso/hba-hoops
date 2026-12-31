@@ -1,5 +1,5 @@
 // Lot du 1er janvier 2027 : trophées passés au crible et surnoms mérités.
-// Meilleur défenseur = indice (interception 1, contre 0,7, rebond défensif 0,3, plus les points encaissés sur le terrain) ; les rebonds offensifs n'y comptent plus.
+// Meilleur défenseur = indice (interceptions, contres et rebonds défensifs à 1 chacun, plus les points encaissés sur le terrain) ; les rebonds offensifs n'y comptent plus.
 // Artilleur : il faut réussir un tir sur quatre. Plus assidu : co-lauréats. Surnom de jeu : top 5 et volume minimum, sinon le bureau choisit. Vote : relances.
 const { chromium } = require('playwright'); const fs=require('fs');
 (async()=>{ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}); const fake=fs.readFileSync('tests/fake-firebase.js','utf8'); const errs=[]; const E=(c,m)=>{ if(!c) errs.push(m); };
@@ -12,13 +12,13 @@ const { chromium } = require('playwright'); const fs=require('fs');
  // ---- l'indice défensif ----
  const d=await p.evaluate(()=>{ const h=window.__hs; const R=(id,o)=>({id,gp:20,gpF:20,min:20*8*60000,onAg:160,stl:0,blk:0,drb:0,orb:0,...o});
    const rows=[R('vol',{stl:20}),R('reb',{drb:40}),R('off',{orb:60}),R('mur',{stl:20,onAg:110}),R('neutre',{stl:5,drb:15})]; const I=h.defIndex(rows); const v=Object.fromEntries(rows.map(r=>[r.id,Math.round(I(r))])); return v; });
- E(d.vol>d.reb,'20 interceptions pèsent plus que 40 rebonds défensifs (1 contre 0,3) : '+JSON.stringify(d)); E(d.off<d.reb&&d.off<d.neutre,'les rebonds offensifs ne comptent pas en défense : '+JSON.stringify(d)); E(d.mur>d.vol,'à actions égales, celui dont l\'équipe encaisse moins passe devant : '+JSON.stringify(d));
+ E(d.reb>d.vol,'un rebond défensif vaut une interception (modèle PIR) : 40 rebonds pèsent plus que 20 interceptions : '+JSON.stringify(d)); E(d.off<d.reb&&d.off<d.neutre,'les rebonds offensifs ne comptent pas en défense : '+JSON.stringify(d)); E(d.mur>d.vol,'à actions égales, celui dont l\'équipe encaisse moins passe devant : '+JSON.stringify(d));
  // ---- le palmarès sur le jeu d'essai ----
  const a=await p.evaluate(()=>{ const h=window.__hs,S=h.S; S._cache.season=null; const A=h.seasonAwards(); const by=k=>A.list.find(x=>x.k===k); const row=id=>A.rows.find(r=>r.id===id); const mx=Math.max(...A.rows.map(r=>r.sessions)); const as=by('assidu').w; const th=by('three').w, df=by('def');
    return {assN:A.rows.filter(r=>r.sessions===mx).length,assT:as?as.ties.length:-1,assTb:as&&as.tb,three:th?{a3:row(th.pid).a3||0,k3:row(th.pid).k3||0,v:th.value}:null,defDesc:df.desc,defV:df.w&&df.w.value,threeDesc:by('three').desc,assDesc:by('assidu').desc}; });
  E(a.assT===a.assN-1&&!a.assTb,'plus assidu : tous les joueurs au maximum de dimanches sont co-lauréats, sans départage : '+JSON.stringify(a));
  E(!a.three||(a.three.a3>=12&&a.three.k3/a.three.a3>=0.25&&/sur les tirs notés/.test(a.three.v)),'artilleur : au moins 12 tirs notés et un sur quatre réussi, et le pourcentage est écrit : '+JSON.stringify(a.three));
- E(/une interception vaut 1/.test(a.defDesc)&&/un quart/.test(a.defDesc)&&!/rebonds, interceptions et contres par match/.test(a.defDesc),'la règle du défenseur est expliquée : '+a.defDesc); E(!a.defV||/^indice \d+ · /.test(a.defV),'le défenseur affiche son indice et ses chiffres bruts : '+a.defV); E(/un tir sur quatre/.test(a.threeDesc)&&/co-lauréats/.test(a.assDesc),'les deux autres règles sont écrites');
+ E(/chacun compte pour 1/.test(a.defDesc)&&/un quart/.test(a.defDesc)&&!/rebonds, interceptions et contres par match/.test(a.defDesc),'la règle du défenseur est expliquée : '+a.defDesc); E(!a.defV||/^indice \d+ · /.test(a.defV),'le défenseur affiche son indice et ses chiffres bruts : '+a.defV); E(/un tir sur quatre/.test(a.threeDesc)&&/co-lauréats/.test(a.assDesc),'les deux autres règles sont écrites');
  // ---- le surnom de jeu ----
  const s=await p.evaluate(()=>{ const h=window.__hs,S=h.S; const D=h.styleData(); const best=Object.entries(D.best); const bad=best.filter(([id,x])=>x.rank>5||!x.raw); const ids=Object.keys(S.players); const without=ids.find(id=>!D.best[id]); const withA=best.length?best[0][0]:null;
    const out={n:best.length,bad:bad.length,without,withA,auto:withA&&h.playStyle(withA).tag,none0:without?h.playStyle(without):'x'};

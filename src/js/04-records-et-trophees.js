@@ -58,11 +58,11 @@ function fiveOfDay(sess){ const ss=sessionStats(sess); const el=Object.values(ss
 function fiveCard(sess){ const L=fiveOfDay(sess); if(!L.length) return ''; return `<div class="card" id="fiveCard"><h2>Le 5 du jour</h2><p class="muted small" style="margin-top:-4px">Les cinq meilleures notes du dimanche, dans l'ordre.</p>${L.map((x,i)=>`<div class="lead" data-act="player-detail" data-id="${x.r.id}" style="cursor:pointer"><div class="ico">${i+1}</div><div><div class="who">${esc(pname(x.r.id))}${x.mvp?' <span class="pill">MVP</span>':''}</div><div class="what">${x.r.pts} pts · ${x.r.ast||0} passe${(x.r.ast||0)>1?'s':''} · ${x.r.w} V / ${x.r.gp}</div></div><div class="big num">${fmtN(x.v)}</div></div>`).join('')}</div>`; }
 // ---------- awards de fin de saison ----------
 // Meilleur défenseur (01/01/2027, choix de Wilfried) : indice 100 = la moyenne du groupe.
-// 75 % d'actions défensives par match suivi en complet : une interception vaut 1, un contre 0,7, un rebond défensif 0,3.
-// Pourquoi 0,3 : sur un tir raté, la défense prend déjà le rebond trois fois sur quatre (334 sur 436 à fin décembre) ; l'interception, elle, crée un ballon qui n'existait pas.
+// 75 % d'actions défensives par match suivi en complet : interceptions, contres et rebonds défensifs, chacun pour 1, comme l'évaluation (PIR) de l'Euroleague.
+// Décision de Wilfried (01/01/2027) : dans notre pratique, le rebond défensif est une stat majeure de défense. Le barème pondéré (0,3 pour un rebond) a été écarté.
 // 25 % de défense collective : points encaissés par 10 minutes quand il est sur le terrain (matchs chronométrés), comparés au groupe.
 // Les deux parts sont des chiffres prudents, ramenés vers la moyenne tant que le joueur a peu de matchs ou de minutes. Les rebonds offensifs et les fautes ne comptent pas.
-const DEF_W={stl:1,blk:0.7,drb:0.3}, DEF_ACT=0.75, DEF_TEAM=0.25, DEF_AK=10;
+const DEF_W={stl:1,blk:1,drb:1}, DEF_ACT=0.75, DEF_TEAM=0.25, DEF_AK=10;
 function defActs(r){ return DEF_W.stl*(r.stl||0)+DEF_W.blk*(r.blk||0)+DEF_W.drb*(r.drb||0); }
 function defIndex(rows){ const ok=rows.filter(r=>r.gp>0); const tF=ok.reduce((a,r)=>a+(r.gpF||0),0); const avg=tF?ok.reduce((a,r)=>a+defActs(r),0)/tF:0; const tMin=ok.reduce((a,r)=>a+(r.min||0),0)/600000; const dAvg=tMin>0?ok.reduce((a,r)=>a+(r.onAg||0),0)/tMin:0; const K=DEF_K.season/10;
   return r=>{ const a=avg>0?((defActs(r)+DEF_AK*avg)/((r.gpF||0)+DEF_AK))/avg:1; const t=dAvg>0?dAvg/(((r.onAg||0)+K*dAvg)/((r.min||0)/600000+K)):1; return 100*(DEF_ACT*a+DEF_TEAM*t); }; }
@@ -73,7 +73,7 @@ const AW_REB_MIN=10;   /* matchs suivis en saisie complète pour concourir au tr
 // Les autres classements restent des « mentions » au bilan de saison (mention:true) : pas de lot, pas de diapositive à la cérémonie.
 const AWARDS=[
   {k:'mvp',icon:'👑',name:'MVP de la saison',desc:'la meilleure note du classement, parmi les joueurs présents au moins deux dimanches sur trois'},
-  {k:'def',icon:'🛡️',name:'Meilleur défenseur',desc:'ses interceptions, contres et rebonds défensifs par match suivi (une interception vaut 1, un contre 0,7, un rebond défensif 0,3) pour les trois quarts, les points encaissés quand il est sur le terrain pour un quart. Indice 100 = la moyenne du groupe. Présent au moins deux dimanches sur trois, avec au moins '+AW_REB_MIN+' matchs suivis'},
+  {k:'def',icon:'🛡️',name:'Meilleur défenseur',desc:'ses interceptions, contres et rebonds défensifs par match suivi (chacun compte pour 1, comme à l\'Euroleague) pour les trois quarts, les points encaissés quand il est sur le terrain pour un quart. Indice 100 = la moyenne du groupe. Présent au moins deux dimanches sur trois, avec au moins '+AW_REB_MIN+' matchs suivis'},
   {k:'wash',icon:'🌀',name:'La machine à laver',desc:'meilleur bilan de la saison : le plus haut pourcentage de victoires, présent au moins deux dimanches sur trois'},
   {k:'assidu',icon:'📅',name:'Le plus assidu',desc:'le plus de dimanches de présence. À égalité : co-lauréats'},
   {k:'fairplay',icon:'🤍',name:'Fair-play',desc:'voté par les joueurs en fin de saison, parmi ceux qui n\'ont eu ni technique ni sanction',vote:true},

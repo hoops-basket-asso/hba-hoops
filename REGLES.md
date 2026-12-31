@@ -1635,7 +1635,7 @@ Demande de Wilfried : des surnoms pertinents, un meilleur défenseur jugé sur l
 **Ce que les chiffres savent dire.** Saison coupée en deux (dimanches pairs, dimanches impairs), 11 dimanches à fin décembre. Un chiffre qui se retrouve d'une moitié à l'autre mesure le joueur : fautes (0,75), rebonds défensifs (0,67), points (0,62), passes et paniers à 3 points (0,5). Les points encaissés sur le terrain (0,05), le +/- (−0,15), les contres (18 sur la saison) et le pourcentage de victoires (0,12) ne disent encore presque rien d'un joueur seul. À refaire à mi-saison.
 
 **Meilleur défenseur.** Indice, 100 = la moyenne du groupe.
-- 75 % : actions défensives par match suivi en complet. Une interception vaut 1, un contre 0,7, un rebond défensif 0,3. Sur un tir raté, la défense prend déjà le rebond trois fois sur quatre (334 sur 436) : le rebond défensif est le cas normal, l'interception crée un ballon qui n'existait pas.
+- 75 % : actions défensives par match suivi en complet. Interceptions, contres et rebonds défensifs comptent chacun pour 1, sur le modèle de l'évaluation (PIR) de l'Euroleague. Décision de Wilfried : dans notre pratique, le rebond défensif est une stat majeure de défense. Le barème pondéré de Hollinger (0,3 pour un rebond défensif) a été étudié puis écarté.
 - 25 % : points encaissés en 10 minutes quand il est sur le terrain (matchs chronométrés), comparés au groupe.
 - Les deux parts sont prudentes (ramenées vers la moyenne tant qu'il y a peu de matchs ou de minutes). Rebonds offensifs et fautes hors calcul.
 - Conditions inchangées : deux dimanches sur trois, 10 matchs suivis en complet.
