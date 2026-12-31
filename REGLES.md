@@ -1554,3 +1554,14 @@ Demande de Wilfried : dès que les équipes sont faites, une affiche à poster d
 - Ce qui reste à faire, c'est la relance. Le bouton « Relancer » ouvre le point du mois, où la relance se note (nom du bureau, date). Une relance faite hors de l'appli se note au même endroit : le message est copié, rien n'oblige à l'envoyer.
 - Dès que toutes les relances sont notées, la ligne est cochée. Elle garde écrit « inscription bloquée jusqu'au règlement » avec les noms : le blocage ne se lève qu'au paiement.
 
+## Retouches visuelles (31 décembre 2026)
+
+- **Ladder** : deux lignes par joueur au lieu de trois ou quatre. Ligne 1, les moyennes (« pts · pas. · reb. », la mention « Moyennes par match » est écrite une fois en tête). Ligne 2, le pourcentage de victoires et le nombre de matchs. Le nombre de dimanches se lit dans la fiche.
+- **Hors trophées** : une étiquette « Hors trophées · 6 dim. sur 8 » remplace la phrase en italique. La règle ne change pas (deux dimanches sur trois).
+- **Carte du n° 1 et du MVP du jour** : le surnom sous le nom, les chiffres en pastilles sur toute la largeur.
+- **Feuille de stats** : la tuile s'appelle « Intercept. », le mot n'est plus coupé en deux.
+- **Accueil du bureau** : la carte « Point validé » s'efface seule 14 jours après la validation. Dans le point du lundi, ce qui reste à faire passe en premier ; dès que deux points sont faits, ils se replient en une ligne.
+- **Fiche d'un joueur** : pas de courbe « Points par séance » avec moins de trois dimanches.
+- **Affiche des équipes** : une miniature dans la carte montre l'affiche avant d'appuyer ; elle suit le titre, la phrase et le thème choisis.
+- **Visite guidée** : la dernière bulle cite le bon bouton (« Guides, règlement et visite guidée »). Aucune vue ni aucun accès du joueur n'a changé.
+

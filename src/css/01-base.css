@@ -575,3 +575,23 @@ a.btn{text-decoration:none}
 #tour{overflow:hidden}
 /* statut du joueur : quatre choix, deux par ligne pour que tout se voie sur un téléphone */
 .seg.st4{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+/* retouches du 31 déc. 2026 : ladder plus court, carte du premier en pastilles, point du lundi replié, miniature de l'affiche */
+.hero .hfoot{grid-column:1/-1;position:relative;z-index:1;margin-top:-2px}
+.hero .hnk{font-size:14px;opacity:.9;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero .hchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:0}
+.hero .hchips span{background:rgba(255,255,255,.17);border-radius:999px;padding:4px 10px;font-weight:600;line-height:1.2;white-space:nowrap}
+.hero .hchips em{font-style:normal;font-size:12px;opacity:.85;margin-left:2px}
+.noaw{font-style:normal}
+.noaw .tg{display:inline-block;font-size:12px;font-weight:600;line-height:1.2;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-top:3px}
+.hero .noaw .tg{border-color:rgba(255,255,255,.4);color:#fff}
+.mdone{margin-top:2px}
+.mdone>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.mdone>summary::-webkit-details-marker{display:none}
+.mdone>summary::after{content:"▾";margin-left:auto;opacity:.7}
+.mdone[open]>summary::after{content:"▴"}
+.mdone>summary .mck{background:var(--good);color:#fff;border-color:transparent}
+.tpgrid{display:grid;grid-template-columns:108px minmax(0,1fr);gap:12px;align-items:center}
+.tpmini{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel-2,var(--panel));aspect-ratio:4/5;cursor:pointer;display:block;width:108px}
+.tpmini img{display:block;width:100%;height:100%;object-fit:cover}
+.tpmini img:not([src]){visibility:hidden}
+
