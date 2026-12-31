@@ -375,7 +375,7 @@ function vShareCore(){
   const all=Object.values(S.sessions).filter(s=>s.status==='closed'||s.status==='live').sort((a,b)=>a.date<b.date?1:-1);
   const s=S.sessions[S.sid]||all.find(x=>!x.excluded)||all[0];
   if(!s) return `<div class="empty">Le Débrief du dimanche se génère ici dès qu'une séance existe.</div>`;
-  return `<div class="card"><div class="row"><h2 class="grow">${meTabOn()?'Les images du groupe':'Le Débrief'}</h2><select id="refSess" style="max-width:200px">${all.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${esc(fmtShort(x.date))}</option>`).join('')}</select></div>
+  return `<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px 12px"><h2 style="white-space:nowrap;flex:1 0 auto">${meTabOn()?'Les images du groupe':'Le Débrief'}</h2><select id="refSess" style="max-width:200px;flex:0 1 150px">${all.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${esc(fmtShort(x.date))}</option>`).join('')}</select></div>
   <p class="muted small">Les deux images à partager dans le groupe après la séance.</p>
   <div class="row" style="margin-top:10px"><button class="btn primary grow" data-act="make-img">Image du Débrief</button><button class="btn navy grow" data-act="ladder-img" data-id="imgOut">Image du ladder</button></div>
   ${S.unlocked&&s.status==='closed'?`<div class="row" style="margin-top:8px"><button class="btn ghost grow" data-act="wa-msg" data-id="${s.id}">💬 Copier le message WhatsApp</button></div><p class="muted small" style="margin:4px 0 0">Avec deux liens : chacun ouvre directement sa fiche du dimanche, et le ladder.</p><textarea id="waBox" hidden rows="4" style="width:100%;margin-top:6px"></textarea>`:''}

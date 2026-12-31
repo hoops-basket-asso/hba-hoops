@@ -1591,3 +1591,17 @@ Demande de Wilfried : dès que les équipes sont faites, une affiche à poster d
 - Sur tablette et PC, les cartes « L'affiche des équipes » et « Les 4 affiches du dimanche » ne s'étirent plus sur toute la largeur : miniature plus grande, commandes resserrées.
 - Réglages confirmés par Wilfried : seuils de la machine à laver inchangés (5 matchs, 70 %, 25 points d'avance, écart positif) ; disque sombre derrière le logo en version jour.
 
+## Affichage passé au crible (31 décembre 2026)
+
+Relecture de tous les écrans en largeur 360 px (petit téléphone), avec les données réelles, à l'œil et avec un détecteur de mots isolés, de cases inégales et de textes coupés.
+
+- **Paliers de la saison** : trois lignes courtes par palier (« Points », « palier 25 ✓ », « puis 50 »), sans retour à la ligne. Les cinq colonnes sont alignées.
+- **Règle générale** : plus de mot seul sur la dernière ligne d'un paragraphe ; titres, boutons et libellés courts équilibrés sur leurs lignes.
+- **Fiche d'un joueur** : le nom tient sur une ligne, l'initiale ne se détache plus ; surnom, signature et poste restent chacun d'un seul tenant. Les trois tuiles du résumé ont une seule ligne d'explication (« 10 avec stats », « par dimanche », « 29 sur 55 »). Les dates sous la courbe de la note ne se chevauchent plus.
+- **Feuilles de stats dans une carte** (onglet Moi, « Mon dernier dimanche ») : deux colonnes sur téléphone au lieu de trois.
+- **« Intercept. »** partout où le mot était coupé en deux.
+- **Trophées** : « 2e Claude N. » et « 3e … » ne se coupent plus au milieu d'un nom.
+- **Trésorerie** : les trois tuiles de la caisse ont une explication courte (« le détail › », « au Hoops », « le 27 juin »).
+- **En-tête** : sur petit écran, le nom de l'association s'affiche en entier ; le badge « Consultation » (sans action) est masqué sous 400 px, le badge « Bureau » reste.
+- **« Les images du groupe »** : le titre garde sa ligne, le choix de la séance passe dessous.
+
