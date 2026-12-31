@@ -451,7 +451,7 @@ Le message WhatsApp accompagne les deux images sans les répéter : la caisse et
 
 - **Le direct vu par un spectateur** (toute personne qui ne saisit pas) : sous le score, les 3 dernières actions avec le score à chaque panier ; puis les deux équipes côte à côte, avec les points et les fautes de chaque joueur (« T » s'il a une technique), les joueurs sur le terrain d'abord, le banc à part, et une flamme pour le meilleur marqueur du match ; puis « Aujourd'hui » (résultats des matchs joués et bilan des équipes) ; enfin tout le match dans un volet. La ligne « Saisie du jour » n'est plus montrée aux spectateurs. La table de celui qui saisit ne change pas. Sur PC et tablette en paysage, le spectateur a une colonne centrée de 820 px au plus (et non la grille à trois colonnes du marqueur).
 - **Trophées de la saison en trois volets** : Trophées (awards et joueurs du mois), Leaders (cumuls, zones de tir, lancers francs, stats avancées), Duos. Un volet à la fois : la page passe d'environ 4 écrans à 2 sur téléphone.
-- **Préparation de séance** : les habitués (présents à au moins 2 des 4 derniers dimanches) sont listés en premier, puis « Les autres ». Une légende explique les signes : ★ membre, 🎓 étudiant, 🍺 amende à régler, 🚫 suspendu.
+- **Préparation de séance** : les habitués (présents à au moins 2 des 4 derniers dimanches) sont listés en premier, puis « Les autres ». Une légende explique les signes : ★ membre, 🎓 étudiant, 🎟 invité, 🍺 amende à régler, 🚫 suspendu.
 - **Guide de la table de marque** : une fiche en 4 étapes (avant, pendant, une erreur, après), ouverte depuis « 📖 Guide » en préparation et depuis « ⋯ » pendant un match, avec le lien vers la table d'entraînement.
 
 ## Le film du dimanche, la bienvenue, les animations (01/12/2026, soir)
@@ -701,7 +701,7 @@ Test : `tests/zones.js`.
 - **Bouton « Ma photo » permanent** (`#phChip`) : sur l'accueil du joueur sans photo, quand le rappel n'est pas affiché (rappels épuisés ou repoussé). Il disparaît une fois la photo envoyée.
 - **Bilan équipe / joueur** (`#myVsTeam`) : dans « Mon dernier dimanche », si le bilan de l'équipe diffère de celui du joueur (il n'a pas joué tous les matchs), une ligne le dit : « Bilan de ton équipe sur la journée. Toi : 3 victoires en 5 matchs joués. »
 - **Accueil joueur et visiteur** : plus de carte « Table de marque ». Un lien « Accès bureau » en bas de page ouvre la connexion.
-- **Liste des joueurs** : deux filtres pour les joueurs (Ont joué, Tous). Adhérents, Participants, Étudiants, Archivés : bureau seulement. Un ancien choix mémorisé retombe sur « Ont joué ».
+- **Liste des joueurs** : deux filtres pour les joueurs (Ont joué, Tous). Adhérents, Participants, Étudiants, Invités, Archivés : bureau seulement. Un ancien choix mémorisé retombe sur « Ont joué ».
 - **Outils du bureau** : repliés par défaut (`data-fold="btools"`, le choix est gardé). Ils s'ouvrent seuls s'il y a une photo à valider, et l'alerte « À traiter » les ouvre.
 
 Tests : `tests/simplif.js`, `tests/photoprop.js`, `tests/photo.js`, `tests/pratique.js`.
@@ -1537,3 +1537,13 @@ Demande de Wilfried : dès que les équipes sont faites, une affiche à poster d
 - **Tout lien partagé passe d'abord par l'installation** (demande de Wilfried, 30/12/2026) : sur un téléphone où l'appli n'est pas installée, la première ouverture montre l'écran d'installation, quel que soit le lien (accueil, fiche d'un joueur, point du mois, direct). Une seule fois par appareil ; « Plus tard » mène à la page demandée. Jamais sur ordinateur, ni pour un lien de table de marque, la table d'entraînement ou un aperçu. `?installer` force l'écran à chaque fois.
 - Dessin original : aucun logo de ligue ni personnage existant.
 - Test : `tests/affiche.js`.
+
+## Statut « Invité » (31 décembre 2026)
+
+- Quatre statuts, un seul à la fois : **Adhérent** (cotisation annuelle), **Participant** (participation à chaque séance), **Étudiant** (gratuit, statuts de l'association), **Invité** (gratuit, sur invitation du bureau).
+- L'invité ne doit aucune participation : il n'apparaît pas dans les règlements à encaisser, ni dans les relances, ni dans le blocage pour impayé. Un règlement déjà saisi pour lui reste visible, marqué « à reclasser ou annuler ».
+- Seul le bureau donne ce statut, dans la fiche du joueur (« Modifier le joueur »). Les quatre choix tiennent sur deux lignes pour rester visibles sur un téléphone.
+- Affichage : « sur invitation » à côté du nom (liste des joueurs, fiche, réguliers hors adhérents), signe 🎟 dans la préparation de séance, filtre « Invités » pour le bureau. Le filtre « Participants » ne compte plus que ceux qui paient.
+- Dans la fréquentation et le point du président, l'invité est compté avec les non-adhérents, comme l'étudiant.
+- Si une fiche porte plusieurs statuts (fusion de doublons), l'adhérent l'emporte, puis l'invité, puis l'étudiant.
+- Champ : `invite` (vrai/faux) sur le joueur. Test : `tests/invite.js`.

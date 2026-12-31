@@ -573,3 +573,5 @@ a.btn{text-decoration:none}
 
 .tr-li{margin:8px 0 0;padding:0;list-style:none}.tr-li li{position:relative;padding:4px 0 4px 26px;font-size:15px;line-height:1.3;color:#14181F;font-weight:600}.tr-li li::before{content:'';position:absolute;left:2px;top:9px;width:14px;height:8px;border-left:3px solid #E8792B;border-bottom:3px solid #E8792B;transform:rotate(-45deg) scale(.8);transform-origin:left top}
 #tour{overflow:hidden}
+/* statut du joueur : quatre choix, deux par ligne pour que tout se voie sur un téléphone */
+.seg.st4{display:grid;grid-template-columns:1fr 1fr;overflow:visible}

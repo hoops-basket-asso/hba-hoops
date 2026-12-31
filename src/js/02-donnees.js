@@ -95,7 +95,7 @@ function mergePlayers(src,dst){ const a=S.players[src], b=S.players[dst]; if(!a|
     if(hit){ (sx.corrections=sx.corrections||[]).push({t:Date.now(),by:'bureau',what:'Fiche « '+a.name+' » fusionnée dans « '+b.name+' »'}); touched.sessions++; saveSession(sx); } });
   Object.values(S.sanctions).forEach(x=>{ if(x.pid===src){ x.pid=dst; touched.sanctions++; save('sanctions',x.id,x); } });
   Object.values(S.payments).forEach(pd=>{ if(pd.paid&&pd.paid[src]){ pd.paid[dst]=pd.paid[dst]||pd.paid[src]; delete pd.paid[src]; touched.payments++; save('payments',pd.date,pd); } });
-  b.aliases=[...new Set([...(b.aliases||[]),a.name,...(a.aliases||[])])]; if(!b.pos&&a.pos) b.pos=a.pos; if(a.member) b.member=true; if(a.student) b.student=true; if(a.note&&!b.note) b.note=a.note; b.note=((b.note||'')+(b.note?' · ':'')+'Fusion avec '+a.name+' le '+today()).slice(0,400); savePlayer(b);
+  b.aliases=[...new Set([...(b.aliases||[]),a.name,...(a.aliases||[])])]; if(!b.pos&&a.pos) b.pos=a.pos; if(a.member) b.member=true; if(a.student) b.student=true; if(a.invite) b.invite=true; if(a.note&&!b.note) b.note=a.note; b.note=((b.note||'')+(b.note?' · ':'')+'Fusion avec '+a.name+' le '+today()).slice(0,400); savePlayer(b);
   S._cache={stats:{},badges:{}}; return touched; }
 function saveSanction(x){ S.sanctions[x.id]=x; save('sanctions',x.id,x); }
 async function deleteSanction(id){ delete S.sanctions[id]; if(S.db&&!S.demo){ try{ await S.db.doc('sanctions/'+id).delete(); }catch(e){ toast('Suppression impossible'); } } }
