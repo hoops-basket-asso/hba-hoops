@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2026-12-31 22:27';</script>
+window.HS_VERSION = '2026-12-31 23:16';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -4857,13 +4857,13 @@ function tableMemo(){ const row=(keys,t,s)=>`<div class="mm"><div class="mks">${
 // Chaque étape éclaire un onglet (go) ou un élément de la page (in), et dit en trois lignes au plus ce qu'on y trouve.
 // Une étape dont l'élément n'est pas à l'écran est sautée.
 function tourSteps(){ const me=meTabOn(); const bur=!!document.querySelector('#tabs [data-go="bureau"]')&&S.unlocked; const anon=!S.me&&!S.unlocked; return [
-  {go:'home',t:'Accueil',d:'Ta page de départ.',li:['Le résultat du dernier dimanche','Le direct, pendant les matchs','La prochaine séance']},
+  {go:'home',t:'Accueil',d:'Ta page de départ.',li:bur?['Préparer la séance et lancer la table de marque','Le point du lundi : ce qu\'il reste à faire','Le résultat du dernier dimanche']:['Le résultat du dernier dimanche','Le direct, pendant les matchs','La prochaine séance']},
   ...(anon?[{go:'home',in:'#whoCard, #meSel, #whoLink',t:'Dis qui tu es',d:'Choisis ton prénom ici. L\'appli te montre alors ta note, ta fiche et ta carte du dimanche. Pas de compte, pas de mot de passe.'}]:[]),
   {go:'stats',t:'Stats',d:'Tous les classements.',li:['Le classement de chaque dimanche','Le ladder : le classement de la saison','Les trophées et le joueur du mois']},
   {go:'stats',in:'[data-period="season"]',t:'Dimanche ou saison',d:'Ce bouton passe du classement d\'un dimanche au ladder de toute la saison.'},
   {go:'players',t:'Joueurs',d:'Tout l\'effectif.',li:['La fiche de chaque joueur, en quatre onglets','Sa note, ses tirs, ses duos, ses paliers','Touche un nom pour l\'ouvrir']},
   {go:'share',t:me?'Moi':'Débrief',d:me?'Ta page à toi.':'Le dimanche en images.',li:me?['Ta note et ta feuille de stats','Ton film du dimanche','Ta carte à partager dans le groupe']:bur?['Les 4 affiches du dimanche, en un seul envoi','L\'affiche des équipes, avant la séance','Les images du Débrief et les corrections']:['L\'affiche et le détail du dimanche','Les images à partager dans le groupe','Dis qui tu es : cet onglet devient « Moi »']},
-  ...(bur?[{go:'bureau',t:'Bureau',d:'L\'espace du bureau.',li:['Les séances et la table de marque','La caisse','La discipline et les réglages']}]:[]),
+  ...(bur?[{go:'bureau',t:'Bureau',d:'L\'espace du bureau.',li:['La discipline : sanctions et amendes','La trésorerie : caisse, participations, cotisations','Les réglages du jeu']}]:[]),
   {go:'home',in:'[data-act="rules"]',t:'Comprendre ta note',d:'Ce livre explique le calcul de la note. Dans ta fiche, touche chaque partie de ta note pour voir d\'où elle vient.'},
   {go:'home',end:true,t:'À toi de jouer',d:'Les guides de la table et le règlement sont en bas de l\'accueil, sous «\u00a0Guides, règlement et visite guidée\u00a0». Tu peux revoir cette visite au même endroit.'}]; }
 function tourTarget(st){ if(st.end) return null; if(st.in){ for(const q of st.in.split(',')){ const e=[...document.querySelectorAll('#main '+q.trim())].find(x=>x.offsetParent!==null); if(e) return e; } return null; } return document.querySelector('#tabs [data-go="'+st.go+'"]'); }

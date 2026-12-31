@@ -1625,4 +1625,4 @@ Simulation d'une saison de 40 dimanches (les séances réelles recopiées de sem
 - **Liste des joueurs** : le champ « Chercher un joueur… » existe déjà en tête de liste ; rien à ajouter.
 - Tiennent sans changement : ladder, podium, trophées, les 4 affiches (nombre fixe de joueurs), paliers (« au max »), séances passées et mouvements de caisse (déjà repliés). Poids : 32 Ko par séance en moyenne.
 - Test : `tests/longue-saison.js`.
-
+- **Visite guidée, relue bulle par bulle** (31 déc.) pour un visiteur, un joueur identifié et le bureau, sur téléphone et tablette : chaque bulle pointe un élément présent, tient dans l'écran et ne le recouvre pas. Deux bulles du bureau corrigées : « Accueil » (préparer la séance, le point du lundi) et « Bureau », qui annonçait les séances et la table de marque alors que l'onglet contient la discipline, la trésorerie et les réglages.
