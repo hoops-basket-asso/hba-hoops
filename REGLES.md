@@ -1601,7 +1601,7 @@ Relecture de tous les écrans en largeur 360 px (petit téléphone), avec les do
 - **Feuilles de stats dans une carte** (onglet Moi, « Mon dernier dimanche ») : deux colonnes sur téléphone au lieu de trois.
 - **« Intercept. »** partout où le mot était coupé en deux.
 - **Trophées** : « 2e Claude N. » et « 3e … » ne se coupent plus au milieu d'un nom.
-- **Trésorerie** : les trois tuiles de la caisse ont une explication courte (« le détail › », « au Hoops », « le 27 juin »).
+- **Trésorerie** : les trois tuiles de la caisse ont une explication courte (« le détail › », « au Hoops · prévu le … », « le 27 juin »).
 - **En-tête** : sur petit écran, le nom de l'association s'affiche en entier ; le badge « Consultation » (sans action) est masqué sous 400 px, le badge « Bureau » reste.
 - **« Les images du groupe »** : le titre garde sa ligne, le choix de la séance passe dessous.
 
