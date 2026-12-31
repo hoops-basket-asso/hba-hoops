@@ -1605,3 +1605,11 @@ Relecture de tous les écrans en largeur 360 px (petit téléphone), avec les do
 - **En-tête** : sur petit écran, le nom de l'association s'affiche en entier ; le badge « Consultation » (sans action) est masqué sous 400 px, le badge « Bureau » reste.
 - **« Les images du groupe »** : le titre garde sa ligne, le choix de la séance passe dessous.
 - **Table de marque** relue en saisie simple et complète, sur téléphone, tablette et en paysage : aucun texte coupé, aucun débordement. Un seul défaut, en match à 100 points : « QT 1/4 · OBJECTIF 25 » laissait le chiffre seul sur une ligne ; il reste maintenant avec son mot.
+
+## Matchs gagnés et perdus, dimanche par dimanche (31 décembre 2026)
+
+- Dans l'onglet Parcours de la fiche, la frise de carrés verts et gris (tous les matchs de la saison à la suite, sans repère) est remplacée par un graphique : **une colonne par dimanche joué**, du plus ancien au plus récent. Les victoires s'empilent au-dessus de la ligne (vert), les défaites en dessous (rouge sombre).
+- Au-dessus : le total (« 25 victoires · 22 défaites sur 11 dimanches »). En dessous : la légende et, à partir de trois dimanches, le meilleur dimanche (le plus grand écart victoires moins défaites).
+- Les dates s'espacent seules quand les colonnes se resserrent.
+- Visite guidée : l'étape « Joueurs » cite les quatre onglets et les paliers ; le bureau a sa version de l'étape « Débrief » (les 4 affiches, l'affiche des équipes, les images et les corrections).
+

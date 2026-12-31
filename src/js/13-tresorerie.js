@@ -453,7 +453,7 @@ function renderSheet(){
     ${sh.tab==='all'||sh.tab==='history'?`
     ${S.players[sh.pid]&&tot.gp?palierCard(sh.pid):''}
     ${(()=>{ const rc=recordsCard(sh.pid); return rc&&String(rc).trim()?`<div class="gblock" id="recBlock"><div class="actk">Ses records</div>${rc}</div>`:''; })()}
-    ${tot.gp?`<h3 style="margin:10px 0 4px">Matchs gagnés / perdus <span class="muted" style="text-transform:none;letter-spacing:0">(du plus ancien au plus récent)</span></h3><div class="wl">${[...perf].reverse().map(x=>Array.from({length:x.r.gp},(_,i)=>`<i class="${i<x.r.w?'w':''}"></i>`).join('')).join('')}</div>`:''}
+    ${tot.gp?wlChart(perf):''}
     ${best&&best.r.pts?`<p class="small">🔥 Meilleure perf : <b>${best.r.pts} pts</b> le ${esc(fmtDate(best.s.date))}</p>`:''}
     <h3 style="margin:10px 0 6px">Présences et performances</h3>
     ${perf.length?`<div class="tbl"><table><thead><tr><th>Date</th><th>Équipe</th><th>Pts</th><th>PD</th><th>V-D</th><th>3 pts</th><th>+/-</th><th>T/AS</th></tr></thead><tbody>${perf.map(x=>`<tr><td class="name">${esc(fmtShort(x.s.date))}</td><td class="num">${x.ts.length?x.ts.map(t=>`${dot(x.s.teams,t)} ${esc(x.s.teams[t].name||TNAMES[t])}`).join(' / '):'–'}</td><td class="num">${x.r.pts}</td><td class="num">${x.r.ast||0}</td><td class="num">${x.r.w}-${x.r.gp-x.r.w}</td><td class="num">${x.r.fg3}</td><td class="num">${x.r.pm>0?'+':''}${x.r.pm}</td><td class="num">${x.r.tech}/${x.r.uns}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted small">Aucune séance jouée.</p>'}

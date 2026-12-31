@@ -628,3 +628,12 @@ h1,h2,h3,.btn,.who,.nm,.tile .k,.hkick,.bl,.pill{text-wrap:balance}
 /* en-tête sur petit écran : le nom de l'association en entier, à côté du badge Bureau */
 @media (max-width:400px){ .top{gap:9px} .top .brand small{font-size:10px;letter-spacing:.055em} }
 
+
+/* matchs gagnés et perdus, une colonne par dimanche */
+.wlc .wv{fill:var(--good)}
+.wlc .wd{fill:color-mix(in srgb,var(--bad) 62%,var(--panel))}
+.wlc .wb{stroke:var(--muted);stroke-width:1;opacity:.55}
+.wlc .wt{fill:var(--muted)}
+.wlc .wk{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.wlc .wk.v{background:var(--good)}
+.wlc .wk.d{background:color-mix(in srgb,var(--bad) 62%,var(--panel))}
