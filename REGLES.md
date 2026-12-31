@@ -1547,3 +1547,10 @@ Demande de Wilfried : dès que les équipes sont faites, une affiche à poster d
 - Dans la fréquentation et le point du président, l'invité est compté avec les non-adhérents, comme l'étudiant.
 - Si une fiche porte plusieurs statuts (fusion de doublons), l'adhérent l'emporte, puis l'invité, puis l'étudiant.
 - Champ : `invite` (vrai/faux) sur le joueur. Test : `tests/invite.js`.
+
+## Point du lundi : la ligne des impayés (31 décembre 2026)
+
+- La ligne parlait de « cotisations en retard » alors qu'elle suit les **participations** impayées depuis plus d'un mois. Elle le dit maintenant, avec le nom des joueurs.
+- Ce qui reste à faire, c'est la relance. Le bouton « Relancer » ouvre le point du mois, où la relance se note (nom du bureau, date). Une relance faite hors de l'appli se note au même endroit : le message est copié, rien n'oblige à l'envoyer.
+- Dès que toutes les relances sont notées, la ligne est cochée. Elle garde écrit « inscription bloquée jusqu'au règlement » avec les noms : le blocage ne se lève qu'au paiement.
+
