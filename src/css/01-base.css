@@ -603,4 +603,14 @@ a.btn{text-decoration:none}
 /* les 4 affiches du dimanche : aperçu en mosaïque, comme dans le groupe */
 .dpgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .dpgrid img{display:block;width:100%;border-radius:10px;box-shadow:var(--shadow)}
+/* carte de l'affiche des équipes sur tablette et PC : miniature plus grande, commandes resserrées à côté au lieu de s'étirer sur toute la largeur */
+@media (min-width:700px){
+  #tpCard .tpgrid{grid-template-columns:168px minmax(0,360px);gap:18px;justify-content:start}
+  #tpCard .tpmini{width:168px}
+  #tpCard .tpctl #tpTitle{font-size:22px!important}
+  #tpCard>.row{max-width:546px}
+  #tpCard>.btn.primary{max-width:546px}
+  #dpCard>.row,#dpCard>.btn.primary{max-width:546px}
+  #dpOut .dpgrid{max-width:546px}
+}
 

@@ -1584,3 +1584,10 @@ Demande de Wilfried : dès que les équipes sont faites, une affiche à poster d
 - Une fiche fusionnée ou supprimée ne doit plus de participation : elle sort des règlements attendus, des relances et du point du mois. On ne réclame rien à un « ? ».
 - Si un règlement reste enregistré à son nom, la ligne affiche « Fiche fusionnée ou supprimée » et le bouton « Annuler » l'enlève.
 
+## Accueil d'un joueur absent, carte de l'affiche sur grand écran (31 décembre 2026)
+
+- Un joueur qui n'a pas joué le dernier dimanche ne lit plus « Tu n'as pas joué le … » en ouvrant l'appli. L'accueil montre son dernier dimanche joué (victoires, points, passes). S'il n'a encore jamais joué : « Pas encore de dimanche joué. On t'attend sur le terrain. »
+- La carte « Mon dernier dimanche » garde sa précision (« Tu n'as pas joué le … : voici ta dernière séance jouée »).
+- Sur tablette et PC, les cartes « L'affiche des équipes » et « Les 4 affiches du dimanche » ne s'étirent plus sur toute la largeur : miniature plus grande, commandes resserrées.
+- Réglages confirmés par Wilfried : seuils de la machine à laver inchangés (5 matchs, 70 %, 25 points d'avance, écart positif) ; disque sombre derrière le logo en version jour.
+
