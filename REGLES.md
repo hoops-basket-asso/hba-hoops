@@ -1604,4 +1604,4 @@ Relecture de tous les écrans en largeur 360 px (petit téléphone), avec les do
 - **Trésorerie** : les trois tuiles de la caisse ont une explication courte (« le détail › », « au Hoops · prévu le … », « le 27 juin »).
 - **En-tête** : sur petit écran, le nom de l'association s'affiche en entier ; le badge « Consultation » (sans action) est masqué sous 400 px, le badge « Bureau » reste.
 - **« Les images du groupe »** : le titre garde sa ligne, le choix de la séance passe dessous.
-
+- **Table de marque** relue en saisie simple et complète, sur téléphone, tablette et en paysage : aucun texte coupé, aucun débordement. Un seul défaut, en match à 100 points : « QT 1/4 · OBJECTIF 25 » laissait le chiffre seul sur une ligne ; il reste maintenant avec son mot.
