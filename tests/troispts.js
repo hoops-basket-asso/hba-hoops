@@ -13,7 +13,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
  // ---- tireur à 3 points : la moyenne par match, parmi les réguliers ----
  const T=await p.evaluate(()=>{ const h=window.__hs; const a=h.seasonAwards(); const w=a.list.find(x=>x.k==='three'); const mvp=a.list.find(x=>x.k==='scorer'); return {w:w.w,desc:w.desc,rows:a.rows.map(r=>({id:r.id,fg3:r.fg3||0,gp:r.gp,s:r.sessions})),n:a.n}; });
  if(T.w){ const win=T.rows.find(r=>r.id===T.w.pid); E(Math.abs(T.w.v-win.fg3/win.gp)<1e-9&&T.w.top.every((x,i)=>i===0||Math.round(100*T.w.top[i-1].v)>=Math.round(100*x.v)),'le tireur à 3 points est classé à la moyenne par match : '+JSON.stringify(T.w.top)); const tot=Math.max(...T.w.top.map(x=>T.rows.find(r=>r.id===x.pid).fg3)); E(/par match \(\d+ en \d+ matchs\)/.test(T.w.value),'la valeur donne la moyenne et le total : '+T.w.value); }
- E(/par match/.test(T.desc),'la règle affichée dit « par match »');
+ E(/par 10 minutes jouées/.test(T.desc),'la règle affichée dit « par 10 minutes jouées » (règle du 01/01/2027 ; par match tant que personne n\'a 60 minutes chronométrées)');
  // ---- chiffres qui défilent ----
  await p.evaluate((me)=>{ const h=window.__hs,S=h.S; S.unlocked=false; S.me=me; S.view='home'; S._cuT={}; h.render(); },me); await p.waitForTimeout(150);
  const C1=await p.evaluate(()=>({cu:[...document.querySelectorAll('.cu')].map(n=>[n.textContent.trim(),n.style.getPropertyValue('--to')]),hero:[...document.querySelectorAll('.hello .hstats .hs b')].map(n=>n.textContent.trim())}));
