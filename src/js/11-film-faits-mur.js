@@ -47,7 +47,7 @@ function openStory(slides,opt){ closeStory(); opt=opt||{}; if(!slides||!slides.l
     if(a==='prev'){ if(i>0){ i--; draw(); } return; } if(i<slides.length-1){ i++; draw(); } else if(!slides[i].end) closeStory(); });
   draw(); }
 function storyKey(pid,sid){ return 'hs-film-'+pid+'-'+sid; }
-function playMySunday(sid,manual){ const D=storyData(S.me,sid); if(!D) return false; try{ localStorage.setItem(storyKey(S.me,sid),'1'); }catch(e){} openStory(storySlides(D),{label:'Ton dimanche',manual:!!manual,onCard:()=>{ S.view='home'; S.meTab='day'; render(); const b=document.querySelector('#myLast [data-act="my-card"]'); if(b){ b.scrollIntoView({block:'center'}); b.click(); } }}); useCount('films'); return true; }
+function playMySunday(sid,manual){ const D=storyData(S.me,sid); if(!D) return false; try{ localStorage.setItem(storyKey(S.me,sid),'1'); }catch(e){} openStory(storySlides(D),{label:'Ton dimanche',manual:!!manual,onCard:()=>{ S.view='home'; S.meTab='day'; render(); const b=document.querySelector('#myLast [data-act="my-card"]'); if(!b){ S.sid=sid; go('share'); b=document.querySelector('#meHub [data-act="my-card"]')||document.querySelector('[data-act="my-card"]'); } if(b){ b.scrollIntoView({block:'center'}); b.click(); } }}); useCount('films'); return true; }
 // ---------- Ton mois : le rapport du début de mois, trois pages au plus (29/12/2026, demande de Wilfried) ----------
 // Ce que les joueurs ne vont pas chercher dans leur fiche remonte ici : titres du mois, meilleur coéquipier, zones de tir.
 // Page 1 : le mois (note, chiffres, titres ou point fort). Page 2 : le duo, sur deux mois (MS_DUO matchs ensemble au minimum). Page 3 : les tirs (MS_SHOTS tirs avec zone au minimum).

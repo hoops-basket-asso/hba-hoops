@@ -17,7 +17,7 @@
   appId: "1:7886544443:web:4681a55c9e13d80494061e"
 };
 
-window.HS_VERSION = '2027-01-01 11:51';</script>
+window.HS_VERSION = '2027-01-01 12:09';</script>
 <script>// ---------- Hoops Stats · couche Firebase (remplace la base de l'artefact Claude) ----------
 (function(){
   const cfg = window.FIREBASE_CONFIG;
@@ -835,6 +835,10 @@ details.cfold>summary::-webkit-details-marker{display:none}
 details.cfold>summary::after{content:'›';position:absolute;right:6px;top:50%;transform:translateY(-50%) rotate(90deg);font-size:20px;color:var(--muted);transition:transform .15s}
 details.cfold[open]>summary::after{transform:translateY(-50%) rotate(-90deg)}
 details.cfold>.cfbody{padding:0 0 12px}
+
+/* Accueil du bureau : une seule carte « À faire », trois rubriques */
+#bureauTodo .tsec{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+#bureauTodo .tsec h2{font-size:19px}
 
 /* ---- Kits de saison (21/12/2026) : une couleur du logo par saison. Les variables de base sont redéfinies par kit et par thème ; chasubles, alertes et logo ne changent pas. ---- */
 @font-face{font-family:"Kit Bebas";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/bebas-neue-latin-400-normal.woff2) format("woff2")}
@@ -2502,6 +2506,8 @@ function applyKit(){ const k=kitNow(), r=document.documentElement; if(k==='orang
 const SKINS={braise:['Braise','#E4692B'],ocean:['Océan','#3B82F6'],prune:['Prune','#8B5CF6'],emeraude:['Émeraude','#14B8A6'],or:['Or','#D9A520']};
 function applySkin(){ const k=(S.config||{}).skin; if(kitNow()!=='orange'){ applyKit(); return; } document.documentElement.style.setProperty('--season',(SKINS[k]||SKINS.braise)[1]); applyKit(); }
 function markSegs(){ document.querySelectorAll('.seg').forEach(g=>{ const more=g.scrollWidth-g.clientWidth-g.scrollLeft>6; g.classList.toggle('more',more); if(!g._ms){ g._ms=1; g.addEventListener('scroll',()=>g.classList.toggle('more',g.scrollWidth-g.clientWidth-g.scrollLeft>6),{passive:true}); const on=g.querySelector('.on'); if(on&&on.offsetLeft+on.offsetWidth>g.clientWidth) g.scrollLeft=on.offsetLeft-12; } }); }
+// Accueil du bureau (01/01/2027) : une seule carte « À faire » au lieu de trois. Le point du mois, le point du lundi et « À traiter » y deviennent trois rubriques.
+function tidyBureauHome(){ try{ if(S.view!=='home'||!S.unlocked||document.getElementById('bureauTodo')) return; const L=['pointTodo','mondayCard','todoCard'].map(i=>document.getElementById(i)).filter(Boolean); if(L.length<2) return; const w=document.createElement('div'); w.className='card'; w.id='bureauTodo'; w.innerHTML='<h2 style="margin:0">À faire</h2>'; L[0].before(w); L.forEach(e=>{ e.classList.remove('card'); e.classList.add('tsec'); e.style.border=''; w.appendChild(e); }); }catch(e){} }
 function render(){ try{ sheetTrail(); vxSync(); demoLeakClean(); tabletFit(); applySkin(); renderInner(); { const sh=S._sheetAn&&document.querySelector('.sheet'); if(sh) sh.classList.add('an'); S._sheetAn=false; } scorePop(); ladGlide(); markSegs(); restoreOuts(); crtFit(); runCu(); iconify(document.body); if(S.loaded) setTimeout(maybeStory,350); document.querySelectorAll('input,textarea').forEach(el=>{ if(el.value&&el.value.indexOf('\u2060')>=0) el.value=el.value.replace(/\u2060/g,''); }); countUp(); }catch(err){ console.error(err); const m=$('#main'); if(m) m.insertAdjacentHTML('afterbegin',`<div class="alert"><b>Affichage interrompu.</b> ${esc(err&&err.message||err)}<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="recover">Revenir à l'accueil</button></div></div>`); } }
 function renderInner(){
   openPointLink(); if(S.sheet&&S.sheet.type==='medit') setTimeout(editionPreview,30);
@@ -2516,7 +2522,7 @@ function renderInner(){
   if(S.view==='bureau') S.view=S.bureauView||'discipline';
   const V={home:vHome,setup:vSetup,live:vLive,stats:vStats,players:vPlayers,share:vShare,treasury:vTreasury,discipline:vDiscipline,settings:vSettings}[S.view]||vHome;
   { const ch=S._lastView!==S.view; const ord=v=>{ const i=T.findIndex(t=>t[0]===v||(t[0]==='home'&&['setup','live'].includes(v))||(t[0]==='bureau'&&['discipline','treasury','settings'].includes(v))); return i; }; const a=ord(S._lastView||'home'), b=ord(S.view); main.classList.toggle('enter',ch); main.classList.toggle('fw',ch&&a>=0&&b>a); main.classList.toggle('bk',ch&&b>=0&&a>b); } S._lastView=S.view;
-  main.innerHTML=(S.demo?`<div class="demo">Mode démo : données fictives, rien n'est enregistré. <button class="btn sm ghost" data-act="demo-off">Quitter la démo</button></div>`:'')+pageBand()+V();
+  main.innerHTML=(S.demo?`<div class="demo">Mode démo : données fictives, rien n'est enregistré. <button class="btn sm ghost" data-act="demo-off">Quitter la démo</button></div>`:'')+pageBand()+V(); tidyBureauHome();
   { const ov=$('#overlay'); const sheetKey=S.sheet?JSON.stringify([S.sheet.type,S.sheet.pid,S.sheet.sid,S.sheet.i,S.sheet.kind]):''; if(sheetKey&&sheetKey!==S._lastSheetKey) S.sheetAt=Date.now(); S._lastSheetKey=sheetKey; const old=ov.querySelector('.sheet'); const st=old?old.scrollTop:0; ov.innerHTML=(S.sheet?renderSheet():'')+withZone(astHtml()+rebHtml()+ftHtml()+toHtml()+blkHtml())+toastHtml(); const nw=ov.querySelector('.sheet'); if(nw){ if(sheetKey===S._lastSheet){ nw.style.animation='none'; nw.scrollTop=st; } } S._lastSheet=sheetKey; }
   restoreForms(forms);
   if(S.view==='players'&&S.pq){ const inp=$('#pq2'); if(inp){ inp.value=S.pq; inp.dispatchEvent(new Event('input',{bubbles:true})); } }
@@ -3198,6 +3204,7 @@ function statSheet(r,n,o){ o=o||{}; const tr=n>0, reb=(r.orb||0)+(r.drb||0), B=o
 function statBest(rows){ const B={}; for(const r of rows){ [['pts',r.pts||0],['ast',r.ast||0],['reb',(r.orb||0)+(r.drb||0)],['stl',r.stl||0],['blk',r.blk||0]].forEach(([k,v])=>{ if(v>(B[k]||0)) B[k]=v; }); } return B; }
 // La ligne d'un joueur dans un classement : ses points et ses passes, puis ce qu'il a fait d'autre. On n'écrit que ce qui existe.
 function statLine(r,n){ const reb=(r.orb||0)+(r.drb||0); const a=[]; if(n>0){ if(reb) a.push('<b>'+reb+'</b> reb.'); if(r.stl) a.push(r.stl+' int.'); if(r.blk) a.push('<b>'+r.blk+'</b> ctr.'); if(r.tov) a.push(r.tov+' bp'); } return a.length?' · '+a.join(' · '):''; }
+// Nettoyage du 01/01/2027 : pour un joueur, « Ma fiche à partager » et « Mon film » ne sont plus que dans l'onglet Moi. Un membre du bureau connecté n'a pas cet onglet : il garde les deux boutons ici.
 function myLastCard(me,past){ const s=past.find(x=>{ const r=sessionStats(x).pl[me.id]; return r&&r.gp>0; }); if(!s) return '';
   const ss=sessionStats(s); const r=ss.pl[me.id]; const tn=t=>s.teams[t]&&(s.teams[t].name||TNAMES[t]);
   const t=TEAMS.find(t=>s.teams&&s.teams[t]&&s.teams[t].players.includes(me.id))||TEAMS.find(t=>s.matches.some(m=>['home','away'].some(k=>m[k]===t&&m.roster&&m.roster[k]&&m.roster[k].includes(me.id))));
@@ -3218,7 +3225,7 @@ function myLastCard(me,past){ const s=past.find(x=>{ const r=sessionStats(x).pl[
     <div class="tile"><div class="k">Temps de jeu</div><div class="v num" style="${mins==null?'font-size:16px':''}">${mins==null?'non chronométré':(r.tGp<r.gp?'≈ ':'')+mins+'<span class="muted" style="font-size:16px"> min</span>'}</div><div class="s">${esc(minSub)}</div></div>
   </div>
   ${mates.length>1?`<p class="small" style="margin:6px 0 0;font-weight:600">Mon équipe du jour (${mates.length} joueurs)</p><div class="tbl" style="margin-top:6px"><table><thead><tr><th>Joueur</th><th>MJ</th><th>Pts</th><th>PD</th><th>F</th></tr></thead><tbody>${[...mates].sort((a,b)=>ss.pl[b].pts-ss.pl[a].pts).map(row).join('')}</tbody></table></div>`:''}</details>
-  <div class="row" style="margin-top:10px"><button class="btn sm navy" data-act="my-card" data-id="${s.id}">🖼️ Ma fiche à partager</button><button class="btn sm ghost" data-act="my-film" data-id="${s.id}" title="Revoir le film de mon dimanche">▶ Mon film</button><button class="btn sm ghost" data-act="stats-of" data-id="${s.id}">Toute la séance</button></div><div id="myCardOut" style="margin-top:8px"></div></div>`; }
+  <div class="row" style="margin-top:10px">${meTabOn()?'':`<button class="btn sm navy" data-act="my-card" data-id="${s.id}">🖼️ Ma fiche à partager</button><button class="btn sm ghost" data-act="my-film" data-id="${s.id}" title="Revoir le film de mon dimanche">▶ Mon film</button>`}<button class="btn sm ghost" data-act="stats-of" data-id="${s.id}">Toute la séance</button></div><div id="myCardOut" style="margin-top:8px"></div></div>`; }
 // ---------- « mes matchs suivis en détail » : ce que la saisie complète apporte à UN joueur, avec la couverture toujours affichée ----------
 // Les tirs ne comptent que sur les matchs saisis avec les tirs (lvl 1 ou 2) ; rebonds, interceptions, balles perdues et contres que sur les matchs en complet (lvl 2).
 function myDetail(pid,sess){ const z={gp:0,gT:0,gF:0,ms:[],fgAll:0,fg3All:0,a2:0,a3:0,k2:0,k3:0,pts:0,ast:0,orb:0,drb:0,stl:0,tov:0,blk:0,blkOn:false,one:sess.length===1};
@@ -3608,7 +3615,7 @@ function openStory(slides,opt){ closeStory(); opt=opt||{}; if(!slides||!slides.l
     if(a==='prev'){ if(i>0){ i--; draw(); } return; } if(i<slides.length-1){ i++; draw(); } else if(!slides[i].end) closeStory(); });
   draw(); }
 function storyKey(pid,sid){ return 'hs-film-'+pid+'-'+sid; }
-function playMySunday(sid,manual){ const D=storyData(S.me,sid); if(!D) return false; try{ localStorage.setItem(storyKey(S.me,sid),'1'); }catch(e){} openStory(storySlides(D),{label:'Ton dimanche',manual:!!manual,onCard:()=>{ S.view='home'; S.meTab='day'; render(); const b=document.querySelector('#myLast [data-act="my-card"]'); if(b){ b.scrollIntoView({block:'center'}); b.click(); } }}); useCount('films'); return true; }
+function playMySunday(sid,manual){ const D=storyData(S.me,sid); if(!D) return false; try{ localStorage.setItem(storyKey(S.me,sid),'1'); }catch(e){} openStory(storySlides(D),{label:'Ton dimanche',manual:!!manual,onCard:()=>{ S.view='home'; S.meTab='day'; render(); const b=document.querySelector('#myLast [data-act="my-card"]'); if(!b){ S.sid=sid; go('share'); b=document.querySelector('#meHub [data-act="my-card"]')||document.querySelector('[data-act="my-card"]'); } if(b){ b.scrollIntoView({block:'center'}); b.click(); } }}); useCount('films'); return true; }
 // ---------- Ton mois : le rapport du début de mois, trois pages au plus (29/12/2026, demande de Wilfried) ----------
 // Ce que les joueurs ne vont pas chercher dans leur fiche remonte ici : titres du mois, meilleur coéquipier, zones de tir.
 // Page 1 : le mois (note, chiffres, titres ou point fort). Page 2 : le duo, sur deux mois (MS_DUO matchs ensemble au minimum). Page 3 : les tirs (MS_SHOTS tirs avec zone au minimum).
@@ -4117,7 +4124,7 @@ function vStats(){
   if(S.period==='session'){
     if(ref&&ref.excluded) h+=`<div class="alert warn" style="margin-top:8px">Séance <b>hors stats</b> : ses chiffres ne comptent ni ici ni dans la saison${ref.statsNote?' · '+esc(ref.statsNote):''}.${S.unlocked&&S.canWrite!==false?` <button class="btn sm ghost" data-act="stats-include" data-id="${ref.id}">Réintégrer</button>`:''}</div>`;
     else if(ref&&S.unlocked&&S.canWrite!==false&&ref.status==='closed') h+=`<p class="right" style="margin:6px 0 0;text-align:right"><button class="btn sm ghost" data-act="stats-exclude" data-id="${ref.id}" title="Retirer cette séance de tous les classements (réversible)">Exclure des stats</button>${!S.scorer&&!S.demo?` <button class="btn sm ghost" style="color:var(--bad)" data-act="session-delete" data-id="${ref.id}" title="Effacer définitivement cette séance (essai, doublon)">🗑 Supprimer</button>`:''}</p>`; }
-  else h+=`<p class="muted small" style="margin:8px 0 0"><b>Saison ${esc(seasonLabel())}</b> · ${seasonN.length} dimanche${seasonN.length>1?'s':''}${first?' depuis le '+esc(fmtShort(first.date)).replace(/\.$/,''):''}.</p><p style="margin:10px 0 0"><button class="btn sm navy" data-act="ladder-img" data-id="ladImg">🖼️ Image du ladder à partager</button></p><div id="ladImg" style="margin-top:8px"></div>`;
+  else h+=`<p class="muted small" style="margin:8px 0 0"><b>Saison ${esc(seasonLabel())}</b> · ${seasonN.length} dimanche${seasonN.length>1?'s':''}${first?' depuis le '+esc(fmtShort(first.date)).replace(/\.$/,''):''}.</p>`; /* l'image du ladder se fait depuis le Débrief (nettoyage du 01/01/2027) */
   h+=`</div>`; /* « Comment c'est calculé » : le bouton 📖 à côté du titre du classement suffit */
   if(!sess.length) return h+`<div class="empty">${S.period==='session'&&ref&&ref.excluded?'Séance exclue des statistiques.':'Pas encore de séance comptabilisée.'}${!S.demo&&!allAny.length?'<br><button class="btn sm ghost" data-act="demo-on" style="margin-top:10px">Voir une démo</button>':''}</div>`;
   const ag=aggregate(sess); const rows=ag.pl;
@@ -4132,7 +4139,8 @@ function vStats(){
   else R.top+=awardsCard()+monthCard()+'<!--tro:leaders-->';
   { S._zsids=sess.map(x=>x.id); const zc=zoneCourt(zoneStats(sess),sess.length===1?'Les tirs du jour par zone':'Les tirs par zone',null,null,true); if(zc) R.top+=`<div class="card">${zc}<p class="small" id="zoneHint" style="margin:8px 0 0;text-align:center;font-weight:600">👆 Tape une zone pour le détail : qui y tire, et avec quelle adresse.</p>${S.period!=='session'?shotMapCard():''}</div>`; if(sess.length>1) R.top+=adrBoard(sess);
     if(zc&&sess.length===1){ const s1=sess[0]; const tz=TEAMS.filter(t=>s1.teams[t]&&s1.teams[t].players.length).map(t=>[t,zoneStats(sess,null,t)]).filter(x=>x[1].n>=SHOT_MIN); if(tz.length>1) R.top+=`<div class="card" id="zoneTeams"><h3>Les tirs par zone, équipe par équipe</h3><p class="muted small">Une équipe apparaît à partir de ${SHOT_MIN} tirs avec une zone notée.</p><div class="zteams">${tz.map(([t,z])=>zoneCourt(z,dot(s1.teams,t)+' '+esc(s1.teams[t].name||TNAMES[t]),'zoneCourt'+t)).join('')}</div></div>`; } }
-  if(rows.length>=2) R.top+=`<div class="card">${sess.length===1?'<details><summary style="cursor:pointer;font-weight:700">Voir les top 5 du jour</summary>':`<h2>Leaders au cumul</h2><p class="muted small" style="margin-top:-4px">${esc(perTxt)}</p>`}
+  /* saison : « Leaders au cumul » retiré (nettoyage du 01/01/2027), les mêmes classements sont dans les Awards et la feuille de stats */
+  if(rows.length>=2&&sess.length===1) R.top+=`<div class="card">${sess.length===1?'<details><summary style="cursor:pointer;font-weight:700">Voir les top 5 du jour</summary>':`<h2>Leaders au cumul</h2><p class="muted small" style="margin-top:-4px">${esc(perTxt)}</p>`}
   <h3 style="margin:10px 0 4px">Points par match <span class="muted small">(min. ${S.period==='session'?MIN_DAY:seasonMin(rows)} matchs)</span></h3>${hbars(rows.filter(r=>r.gp>=(S.period==='session'?MIN_DAY:seasonMin(rows))),r=>perM(r,'pts'),r=>fmt1(perM(r,'pts')),5)}
   ${rows.some(r=>r.fg3)?`<h3 style="margin:14px 0 4px">Paniers à 3 points</h3>${hbars(rows.filter(r=>r.fg3),r=>r.fg3,r=>r.fg3,5)}`:''}${rows.some(r=>r.ast)?`<h3 style="margin:14px 0 4px">Passes décisives</h3>${hbars(rows.filter(r=>r.ast),r=>r.ast,r=>r.ast,5)}`:''}${sess.length===1?'</details>':''}</div>`;
   R.top+=ftCard(rows,sess.length===1)+advCard(rows,sess);
@@ -4218,8 +4226,8 @@ function vPlayers(){
 // L'onglet « Moi » : pour le joueur identifié (hors bureau), sa saison, sa fiche, son film, ses images et le face-à-face. Le bureau garde « Débrief ».
 function meTabOn(){ return !!(S.me&&S.players[S.me]&&!S.unlocked&&!S.scorer&&!S.demo); }
 function vMe(){ const me=S.players[S.me]; const past=Object.values(S.sessions).filter(s=>s.status==='closed'&&!s.excluded).sort((a,b)=>a.date<b.date?1:-1); const b=seasonBounds(); const season=past.filter(s=>s.date>=b.start&&s.date<b.end); const rows=season.length?aggregate(season).pl:[]; const sid=lastPlayed(me.id);
-  let h=mySeasonCard(me,season,rows);
-  h+=`<div class="card" id="meHub"><h2>À voir, à partager</h2><div class="mehub">${sid?`<button class="btn ghost" data-act="my-film" data-id="${me.id}">▶ Mon film du dimanche</button><button class="btn ghost" data-act="my-card" data-id="${sid}" data-out="debCardOut">🖼️ Ma fiche à partager</button>`:''}<button class="btn ghost" data-act="duel-open" data-id="${me.id}">⚔️ Face-à-face</button></div><div id="debCardOut" style="margin-top:8px"></div>${sid?'':'<p class="muted small" style="margin:8px 0 0">Ton film et ton image arrivent après ton premier dimanche joué.</p>'}</div>`;
+  let h=''; /* la carte « ma saison » ne vit plus que sur l'accueil (nettoyage du 01/01/2027) */
+  h+=`<div class="card" id="meHub"><h2>À voir, à partager</h2><div class="mehub">${sid?`<button class="btn ghost" data-act="my-film" data-id="${sid}">▶ Mon film du dimanche</button><button class="btn ghost" data-act="my-card" data-id="${sid}" data-out="debCardOut">🖼️ Ma fiche à partager</button>`:''}<button class="btn ghost" data-act="duel-open" data-id="${me.id}">⚔️ Face-à-face</button></div><div id="debCardOut" style="margin-top:8px"></div>${sid?'':'<p class="muted small" style="margin:8px 0 0">Ton film et ton image arrivent après ton premier dimanche joué.</p>'}</div>`;
   return h; }
 function vShare(){
   if(meTabOn()) return vMe()+vShareCore();

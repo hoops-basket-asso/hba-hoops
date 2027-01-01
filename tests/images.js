@@ -13,9 +13,9 @@ const SRC=process.argv[2]||'tests/fixture-export.json';
   await p.setInputFiles('#impFile',SRC); await p.fill('#bureauEmails','w.simbnag@gmail.com'); await p.click('[data-act="fb-import"]'); await p.waitForTimeout(2500);
   // Images à partager : ladder de la semaine + résumé de séance, et impact « terrain / banc »
   await p.click('[data-go="stats"]'); await p.waitForTimeout(300); await p.click('[data-period="season"]').catch(()=>{}); await p.waitForTimeout(300);
-  await p.click('[data-act="ladder-img"]'); await p.waitForTimeout(1500);
-  E(await p.evaluate(()=>{ const i=document.querySelector('#ladImg img'); return !!(i&&i.naturalWidth===1080&&i.naturalHeight>1200&&i.naturalHeight<1900); }),'image ladder absente ou mal dimensionnée');
-  const sum=await p.evaluate(async()=>{ const h=window.__hs; const s=Object.values(h.S.sessions).filter(x=>x.status==='closed').sort((a,b)=>a.date<b.date?1:-1)[0]; const c=await h.summaryImage(s); return [c.width,c.height]; });
+  /* l'image du ladder se fait depuis le Débrief (nettoyage du 01/01/2027) */ await p.evaluate(`(()=>{ const h=window.__hs; h.S.sheet=null; h.S.view='share'; h.render(); document.querySelectorAll('details.cfold').forEach(d=>d.open=true); })()`); await p.waitForTimeout(300); await p.click('[data-act="ladder-img"]'); await p.waitForTimeout(1500);
+  E(await p.evaluate(()=>{ const i=document.querySelector('#imgOut img'); return !!(i&&i.naturalWidth===1080&&i.naturalHeight>1200&&i.naturalHeight<1900); }),'image ladder absente ou mal dimensionnée');
+ await p.evaluate(()=>{ const h=window.__hs; h.S.view='stats'; h.render(); }); await p.waitForTimeout(300);  const sum=await p.evaluate(async()=>{ const h=window.__hs; const s=Object.values(h.S.sessions).filter(x=>x.status==='closed').sort((a,b)=>a.date<b.date?1:-1)[0]; const c=await h.summaryImage(s); return [c.width,c.height]; });
   E(sum[0]===1080&&sum[1]>900&&sum[1]<3200,'image résumé mal dimensionnée '+sum);
   const lad=await p.evaluate(()=>{ const h=window.__hs; const L=h.ladderOf(h.seasonLadderSessions()); return {n:L.list.length,sorted:L.list.every((e,i,a)=>!i||a[i-1].note>=e.note),bounded:L.list.every(e=>e.note>=0&&e.note<=10.0001)}; });
   E(lad.sorted&&lad.bounded,'ladder non trié ou note hors bornes '+JSON.stringify(lad));

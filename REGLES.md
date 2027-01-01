@@ -1686,3 +1686,15 @@ Demande de Wilfried : des écrans du bureau plus courts.
 - **Débrief du bureau.** Les 4 affiches du dimanche passent en tête. L'image du Débrief, l'image du ladder et le message seul sont repliés sous « Autres images et message », pas supprimés : on tranchera après quelques dimanches d'usage réel des affiches. Le message des 4 affiches porte désormais les deux liens directs (ta fiche du dimanche, le ladder).
 - **Joueurs.** Rien ne change pour eux.
 - Un bloc ouvert le reste le temps de la visite, même après un enregistrement.
+
+## Nettoyage des doublons (1er janvier 2027)
+
+Choix de Wilfried après revue de tous les écrans.
+
+- **Image du ladder** : le bouton de l'onglet Stats est retiré. Elle se fait depuis le Débrief (et l'affiche 3 du dimanche la remplace pour le groupe).
+- **Carte « ma saison »** : sur l'accueil seulement. L'onglet Moi garde le film, la fiche à partager et le face-à-face.
+- **« Ma fiche à partager » et « Mon film »** : pour un joueur, dans l'onglet Moi seulement, plus sur l'accueil. Le lien direct « ta fiche du dimanche » et la fin du film y mènent. Un membre du bureau connecté n'a pas l'onglet Moi : il garde les deux boutons sur l'accueil.
+- **Accueil du bureau** : une seule carte « À faire » avec trois rubriques (point du mois, point du lundi, à traiter), au lieu de trois cartes.
+- **Stats de la saison** : « Leaders au cumul » est retiré, les mêmes classements sont dans les Awards et la feuille de stats. Les autres cartes étaient déjà réparties en quatre volets (Trophées, Leaders, Duos, Le mur) : rien d'autre à replier.
+- **Gardés** : l'image du bilan de saison, les balles perdues, le mur de la saison.
+- Défaut corrigé au passage : « Mon film du dimanche » de l'onglet Moi ne s'ouvrait pas (mauvais identifiant passé au bouton).

@@ -31,10 +31,10 @@ const { chromium } = require('playwright'); const fs=require('fs');
  E(/\?carte=1/.test(clip)&&/\?vue=ladder/.test(clip),'message WhatsApp avec les deux liens : '+clip);
  await p.click('[data-act="make-img"]'); await p.waitForTimeout(2500); const imgAt=await p.evaluate(()=>!!window.__hs.S.sessions.cp2.imgAt); E(imgAt,'image du Débrief notée sur la séance');
  // carte perso et compteur
- await p.evaluate(()=>{ const h=window.__hs; h.S.unlocked=false; h.S.view='home'; h.S.meTab='day'; h.render(); }); await p.waitForTimeout(300); await p.click('#myLast [data-act="my-card"]'); await p.waitForTimeout(2500);
- await p.evaluate(()=>window.__hs.render()); await p.waitForTimeout(300); const kept=await p.evaluate(()=>!!document.querySelector('#myCardOut img')); E(kept,'la carte reste affichée après un nouveau rendu');
+ await p.evaluate(()=>{ const h=window.__hs; h.S.unlocked=false; h.S.view='share'; h.render(); }); await p.waitForTimeout(300); await p.click('#meHub [data-act="my-card"]'); await p.waitForTimeout(2500);
+ await p.evaluate(()=>window.__hs.render()); await p.waitForTimeout(300); const kept=await p.evaluate(()=>!!document.querySelector('#debCardOut img')); E(kept,'la carte reste affichée après un nouveau rendu');
  const vis=await p.evaluate(()=>{ const d=JSON.parse(localStorage.getItem('fakefs')||'{}'); return Object.values(d.visits||{}).reduce((a,v)=>a+(v.cards||0),0); }); E(vis>=1,'compteur de cartes : '+vis);
  // liens directs
  await p.goto('http://127.0.0.1:8099/index.html?vue=ladder'); await p.waitForTimeout(2500); const lad=await p.evaluate(()=>{ const S=window.__hs.S; return S.view+'/'+S.period; }); E(lad==='stats/season','?vue=ladder ouvre le ladder : '+lad);
- await p.evaluate(me=>localStorage.setItem('hs-me',me),ids.me); await p.goto('http://127.0.0.1:8099/index.html?carte=1'); await p.waitForTimeout(4000); const card=await p.evaluate(()=>!!document.querySelector('#myCardOut img,#debCardOut img')); E(card,'?carte=1 ouvre la carte du dimanche');
+ await p.evaluate(me=>localStorage.setItem('hs-me',me),ids.me); await p.goto('http://127.0.0.1:8099/index.html?carte=1'); await p.waitForTimeout(4000); const card=await p.evaluate(()=>!!document.querySelector('#debCardOut img,#debCardOut img')); E(card,'?carte=1 ouvre la carte du dimanche');
  console.log('errors',errs); await b.close(); process.exit(errs.length?1:0); })();
