@@ -53,7 +53,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
   E(seq.join(',')==='todo,held,extra,free,off,todo','cycle calendrier faux');
   await p.click('[data-tre-seg="over"]'); await p.waitForTimeout(300);
   // frais bancaires récurrents (Qonto 13,80 €/mois depuis le 1er octobre)
-  const def=await p.evaluate(()=>{ const cs=window.__hs.cashState(); return {bank:cs.bank,td:new Date().toISOString().slice(0,10)}; }); const nDef=['2026-10-01','2026-11-01','2026-12-01'].filter(d=>d<=def.td).length; E(Math.abs(def.bank-13.2*nDef)<0.01,'frais Qonto par défaut absents: '+def.bank);
+  const def=await p.evaluate(()=>{ const cs=window.__hs.cashState(); return {bank:cs.bank,td:new Date().toISOString().slice(0,10)}; }); const nDef=['2026-10-01','2026-11-01','2026-12-01','2027-01-01','2027-02-01','2027-03-01','2027-04-01','2027-05-01','2027-06-01','2027-07-01','2027-08-01'].filter(d=>d<=def.td).length; E(Math.abs(def.bank-13.2*nDef)<0.01,'frais Qonto par défaut absents: '+def.bank);
   const before=await p.evaluate(()=>window.__hs.cashState().balance+window.__hs.cashState().bank);
   await p.click('[data-act="fee-edit"]'); await p.waitForTimeout(300); await p.fill('#feeAmt','13,80'); await p.fill('#feeDay','1'); await p.fill('#feeFrom','2026-10-01'); await p.click('[data-act="fee-save"]'); await p.waitForTimeout(400);
   const fz=await p.evaluate(()=>{ const h=window.__hs; const cs=h.cashState(); return {bal:cs.balance,bank:cs.bank,td:new Date().toISOString().slice(0,10),saved:JSON.parse(localStorage.getItem('fakefs')).treasury.budget}; }); console.log('frais', fz.bank, fz.saved);

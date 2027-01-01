@@ -57,15 +57,15 @@ function newRecords(pid,date){ const {R}=recordsOf(pid); return ['pts','ast','fg
 function fiveOfDay(sess){ const ss=sessionStats(sess); const el=Object.values(ss.pl).filter(x=>x.gp>=MIN_DAY); if(el.length<5) return []; const N=noteParts(el,1); const L=el.filter(r=>N[r.id]).map(r=>({r,v:N[r.id].note})).sort((a,c)=>c.v-a.v||c.r.w-a.r.w||c.r.pts-a.r.pts); const mv=mvpOf(sess,Object.values(ss.pl)); return L.slice(0,5).map(x=>({...x,mvp:!!mv&&mv.r.id===x.r.id})); }
 function fiveCard(sess){ const L=fiveOfDay(sess); if(!L.length) return ''; return `<div class="card" id="fiveCard"><h2>Le 5 du jour</h2><p class="muted small" style="margin-top:-4px">Les cinq meilleures notes du dimanche, dans l'ordre.</p>${L.map((x,i)=>`<div class="lead" data-act="player-detail" data-id="${x.r.id}" style="cursor:pointer"><div class="ico">${i+1}</div><div><div class="who">${esc(pname(x.r.id))}${x.mvp?' <span class="pill">MVP</span>':''}</div><div class="what">${x.r.pts} pts · ${x.r.ast||0} passe${(x.r.ast||0)>1?'s':''} · ${x.r.w} V / ${x.r.gp}</div></div><div class="big num">${fmtN(x.v)}</div></div>`).join('')}</div>`; }
 // ---------- awards de fin de saison ----------
-// Meilleur défenseur (01/01/2027, choix de Wilfried) : indice 100 = la moyenne du groupe.
-// 75 % d'actions défensives par match suivi en complet : interceptions, contres et rebonds défensifs, chacun pour 1, comme l'évaluation (PIR) de l'Euroleague.
-// Décision de Wilfried (01/01/2027) : dans notre pratique, le rebond défensif est une stat majeure de défense. Le barème pondéré (0,3 pour un rebond) a été écarté.
-// 25 % de défense collective : points encaissés par 10 minutes quand il est sur le terrain (matchs chronométrés), comparés au groupe.
-// Les deux parts sont des chiffres prudents, ramenés vers la moyenne tant que le joueur a peu de matchs ou de minutes. Les rebonds offensifs et les fautes ne comptent pas.
-const DEF_W={stl:1,blk:1,drb:1}, DEF_ACT=0.75, DEF_TEAM=0.25, DEF_AK=10;
-function defActs(r){ return DEF_W.stl*(r.stl||0)+DEF_W.blk*(r.blk||0)+DEF_W.drb*(r.drb||0); }
-function defIndex(rows){ const ok=rows.filter(r=>r.gp>0); const tF=ok.reduce((a,r)=>a+(r.gpF||0),0); const avg=tF?ok.reduce((a,r)=>a+defActs(r),0)/tF:0; const tMin=ok.reduce((a,r)=>a+(r.min||0),0)/600000; const dAvg=tMin>0?ok.reduce((a,r)=>a+(r.onAg||0),0)/tMin:0; const K=DEF_K.season/10;
-  return r=>{ const a=avg>0?((defActs(r)+DEF_AK*avg)/((r.gpF||0)+DEF_AK))/avg:1; const t=dAvg>0?dAvg/(((r.onAg||0)+K*dAvg)/((r.min||0)/600000+K)):1; return 100*(DEF_ACT*a+DEF_TEAM*t); }; }
+// Trophées chiffrés (01/01/2027, décision de Wilfried) : on classe par 10 minutes jouées, le calcul le plus factuel.
+// Ni la durée d'un match (le match à 100 points dure quatre fois plus) ni le nombre de matchs joués dans le dimanche ne faussent le chiffre.
+// Seuls comptent les matchs chronométrés (tous depuis novembre 2026). Il faut AW_MIN minutes chronométrées pour concourir. La ligne donne aussi la moyenne par dimanche, l'unité de lecture du reste de l'appli.
+// Meilleur défenseur : actions défensives par 10 minutes jouées en saisie complète. Interceptions, contres et rebonds défensifs comptent chacun pour 1 (modèle PIR de l'Euroleague).
+// Pas d'indice : les points encaissés sur le terrain ne mesurent presque rien à l'échelle d'un joueur (stabilité 0,05 à fin décembre), ils sont affichés pour information. Rebonds offensifs et fautes hors calcul.
+const AW_MIN=60;
+const awPer10=(v,ms)=>ms>0?v/(ms/600000):0;
+function defActs(r){ return (r.stl||0)+(r.blk||0)+(r.drb||0); }
+function defPer10(r){ return awPer10(defActs(r),r.minF||0); }
 // Artilleur à 3 points (01/01/2027) : le volume, à condition de réussir au moins un tir sur quatre, sur AW_3_ATT tirs notés au moins.
 const AW_3_ATT=12, AW_3_PCT=0.25;
 const AW_REB_MIN=10;   /* matchs suivis en saisie complète pour concourir au trophée du rebondeur (décidé le 29/12/2026) */
@@ -73,14 +73,14 @@ const AW_REB_MIN=10;   /* matchs suivis en saisie complète pour concourir au tr
 // Les autres classements restent des « mentions » au bilan de saison (mention:true) : pas de lot, pas de diapositive à la cérémonie.
 const AWARDS=[
   {k:'mvp',icon:'👑',name:'MVP de la saison',desc:'la meilleure note du classement, parmi les joueurs présents au moins deux dimanches sur trois'},
-  {k:'def',icon:'🛡️',name:'Meilleur défenseur',desc:'ses interceptions, contres et rebonds défensifs par match suivi (chacun compte pour 1, comme à l\'Euroleague) pour les trois quarts, les points encaissés quand il est sur le terrain pour un quart. Indice 100 = la moyenne du groupe. Présent au moins deux dimanches sur trois, avec au moins '+AW_REB_MIN+' matchs suivis'},
+  {k:'def',icon:'🛡️',name:'Meilleur défenseur',desc:'le plus d\'actions défensives par 10 minutes jouées en saisie complète : rebonds défensifs, interceptions et contres, chacun compte pour 1, comme à l\'Euroleague. Présent au moins deux dimanches sur trois, avec au moins '+AW_REB_MIN+' matchs suivis'},
   {k:'wash',icon:'🌀',name:'La machine à laver',desc:'meilleur bilan de la saison : le plus haut pourcentage de victoires, présent au moins deux dimanches sur trois'},
   {k:'assidu',icon:'📅',name:'Le plus assidu',desc:'le plus de dimanches de présence. À égalité : co-lauréats'},
   {k:'fairplay',icon:'🤍',name:'Fair-play',desc:'voté par les joueurs en fin de saison, parmi ceux qui n\'ont eu ni technique ni sanction',vote:true},
-  {k:'scorer',icon:'🏀',name:'Meilleur marqueur',desc:'le plus de points par match, présent au moins deux dimanches sur trois',mention:true},
-  {k:'passer',icon:'🤝',name:'Meilleur passeur',desc:'le plus de passes décisives par match (hors dimanches où les passes n\'étaient pas notées), présent au moins deux dimanches sur trois',mention:true},
-  {k:'three',icon:'🎯',name:'Artilleur à 3 points',desc:'le plus de paniers à 3 points par match, en réussissant au moins un tir sur quatre (sur '+AW_3_ATT+' tirs notés au moins), présent au moins deux dimanches sur trois',mention:true},
-  {k:'reb',icon:'🧲',name:'Meilleur rebondeur',desc:'le plus de rebonds par match suivi en saisie complète, présent au moins deux dimanches sur trois, avec au moins '+AW_REB_MIN+' matchs suivis',mention:true},
+  {k:'scorer',icon:'🏀',name:'Meilleur marqueur',desc:'le plus de points par 10 minutes jouées (matchs chronométrés, '+AW_MIN+' minutes au moins), présent au moins deux dimanches sur trois',mention:true},
+  {k:'passer',icon:'🤝',name:'Meilleur passeur',desc:'le plus de passes décisives par 10 minutes jouées (matchs chronométrés, '+AW_MIN+' minutes au moins), présent au moins deux dimanches sur trois',mention:true},
+  {k:'three',icon:'🎯',name:'Artilleur à 3 points',desc:'le plus de paniers à 3 points par 10 minutes jouées, en réussissant au moins un tir sur quatre (sur '+AW_3_ATT+' tirs notés au moins), présent au moins deux dimanches sur trois',mention:true},
+  {k:'reb',icon:'🧲',name:'Meilleur rebondeur',desc:'le plus de rebonds par 10 minutes jouées en saisie complète, présent au moins deux dimanches sur trois, avec au moins '+AW_REB_MIN+' matchs suivis',mention:true},
   {k:'captain',icon:'©️',name:'Capitaine de la saison',desc:'le meilleur pourcentage de victoires avec ses équipes, parmi ceux qui ont été capitaines au moins 4 dimanches',mention:true},
 ];
 const awMention=k=>!!(AWARDS.find(a=>a.k===k)||{}).mention;
@@ -123,17 +123,15 @@ function seasonAwardsRaw(sess,n){ const b=seasonBounds();
   const minPres=Math.ceil(n*AW_PRES), minLad=Math.ceil(n/2);
   const A=k=>AWARDS.find(a=>a.k===k); const minG=seasonMin(rows); const reg=r=>r.sessions>=minPres&&r.gp>=minG, regLad=r=>r.sessions>=minLad&&r.gp>=minG;
   { const el=rows.filter(regLad); const N=noteParts(el,n); list.push({...A('mvp'),w:pick(r=>!!N[r.id]&&reg(r),r=>N[r.id].note,x=>`note ${noteLabel(x.v)}`,0.1)}); }
-  { const DI=defIndex(rows); const pl=(n,w)=>n+' '+w+(n>1?'s':''); list.push({...A('def'),w:pick(r=>reg(r)&&(r.gpF||0)>=AW_REB_MIN&&defActs(r)>0,r=>DI(r),x=>`indice ${Math.round(x.v)} · ${pl(x.r.stl||0,'interception')}, ${pl(x.r.drb||0,'rebond')} ${(x.r.drb||0)>1?'défensifs':'défensif'}, ${pl(x.r.blk||0,'contre')} en ${x.r.gpF} matchs suivis${defRate(x.r)!=null?` · ${fmtN(defRate(x.r))} pts encaissés en 10 min`:''}`,1)}); }
+  const pl=(n,w)=>n+' '+w+(n>1?'s':''), mn=ms=>Math.round(ms/60000), dim=(v,r)=>fmt1(v/Math.max(1,r.sessions)), timed=r=>reg(r)&&(r.min||0)>=AW_MIN*60000; /* saison sans aucun match chronométré (anciennes saisies) : on retombe sur la moyenne par match */ const clock=rows.some(r=>(r.min||0)>0);
+  list.push({...A('def'),w:pick(r=>reg(r)&&(r.gpF||0)>=AW_REB_MIN&&(r.minF||0)>0&&defActs(r)>0,r=>defPer10(r),x=>`${fmt1(x.v)} actions défensives par 10 minutes jouées · ${pl(x.r.drb||0,'rebond')} ${(x.r.drb||0)>1?'défensifs':'défensif'}, ${pl(x.r.stl||0,'interception')}, ${pl(x.r.blk||0,'contre')} en ${x.r.gpF} matchs suivis${defRate(x.r)!=null?` · ${fmtN(defRate(x.r))} pts encaissés en 10 min`:''}`,0.1)});
   list.push({...A('wash'),w:pick(r=>reg(r)&&r.gp>0,r=>r.w/r.gp,x=>`${Math.round(100*x.v)} % de victoires (${x.r.w} sur ${x.r.gp} matchs)`,0.01)});
   list.push({...A('assidu'),w:pick(r=>true,r=>r.sessions,x=>`${x.r.sessions} dimanches sur ${n}`,0,true)});
   list.push({...A('fairplay'),w:null});
-  list.push({...A('scorer'),w:pick(r=>reg(r)&&r.pts>0,r=>r.pts/r.gp,x=>`${fmt1(x.v)} pts par match (${x.r.pts} pts en ${x.r.gp} matchs)`,0.1)});
-  // Passeur : un dimanche où les passes n'ont pas été notées (moins d'une passe pour dix paniers, sur 20 paniers au moins) ne compte pas dans la moyenne.
-  { const off=new Set(), gA={}, aA={}; sess.forEach(s=>{ const P=Object.values(sessionStats(s).pl); const bk=P.reduce((a,p)=>a+(p.fg2||0)+(p.fg3||0),0), as=P.reduce((a,p)=>a+(p.ast||0),0); if(bk>=20&&as<0.1*bk){ off.add(s.id); P.forEach(p=>{ gA[p.id]=(gA[p.id]||0)+(p.gp||0); aA[p.id]=(aA[p.id]||0)+(p.ast||0); }); } });
-    const G=r=>Math.max(0,(r.gp||0)-(gA[r.id]||0)), As=r=>Math.max(0,(r.ast||0)-(aA[r.id]||0));
-    list.push({...A('passer'),w:pick(r=>reg(r)&&As(r)>0&&G(r)>0,r=>As(r)/G(r),x=>`${fmt1(x.v)} passes par match (${As(x.r)} en ${G(x.r)} matchs)`,0.1)}); }
-  list.push({...A('three'),w:pick(r=>reg(r)&&r.fg3>0&&(r.a3||0)>=AW_3_ATT&&(r.k3||0)/r.a3>=AW_3_PCT,r=>r.fg3/r.gp,x=>`${(Math.round(100*x.v)/100).toFixed(2).replace('.',',')} panier à 3 pts par match (${x.r.fg3} en ${x.r.gp} matchs) · ${pct(x.r.k3,x.r.a3)} % sur les tirs notés (${x.r.k3} sur ${x.r.a3})`,0.01)});
-  { const gpR=advPlayed(advCover(sess)); const RB=r=>(r.orb||0)+(r.drb||0); list.push({...A('reb'),w:pick(r=>reg(r)&&(gpR[r.id]||0)>=AW_REB_MIN&&RB(r)>0,r=>RB(r)/gpR[r.id],x=>`${fmt1(x.v)} rebonds par match suivi (${RB(x.r)} en ${gpR[x.r.id]} matchs)`,0.1)}); }
+  list.push({...A('scorer'),w:!clock?pick(r=>reg(r)&&r.pts>0,r=>r.pts/r.gp,x=>`${fmt1(x.v)} pts par match (${x.r.pts} pts en ${x.r.gp} matchs)`,0.1):pick(r=>timed(r)&&(r.tPts||0)>0,r=>awPer10(r.tPts||0,r.min),x=>`${fmt1(x.v)} points par 10 minutes jouées (${x.r.tPts} en ${mn(x.r.min)} min) · ${dim(x.r.pts,x.r)} par dimanche`,0.1)});
+  list.push({...A('passer'),w:!clock?pick(r=>reg(r)&&(r.ast||0)>0,r=>r.ast/r.gp,x=>`${fmt1(x.v)} passes par match (${x.r.ast} en ${x.r.gp} matchs)`,0.1):pick(r=>timed(r)&&(r.tAst||0)>0,r=>awPer10(r.tAst||0,r.min),x=>`${fmt1(x.v)} passes par 10 minutes jouées (${x.r.tAst} en ${mn(x.r.min)} min) · ${dim(x.r.ast||0,x.r)} par dimanche`,0.1)});
+  list.push({...A('three'),w:!clock?pick(r=>reg(r)&&r.fg3>0&&(r.a3||0)>=AW_3_ATT&&(r.k3||0)/r.a3>=AW_3_PCT,r=>r.fg3/r.gp,x=>`${(Math.round(100*x.v)/100).toFixed(2).replace('.',',')} panier à 3 pts par match (${x.r.fg3} en ${x.r.gp} matchs)`,0.01):pick(r=>timed(r)&&(r.t3||0)>0&&(r.a3||0)>=AW_3_ATT&&(r.k3||0)/r.a3>=AW_3_PCT,r=>awPer10(r.t3||0,r.min),x=>`${(Math.round(100*x.v)/100).toFixed(2).replace('.',',')} panier à 3 pts par 10 minutes jouées (${x.r.t3} en ${mn(x.r.min)} min) · ${dim(x.r.fg3,x.r)} par dimanche · ${pct(x.r.k3,x.r.a3)} % sur les tirs notés (${x.r.k3} sur ${x.r.a3})`,0.01)});
+  { const RB=r=>(r.orb||0)+(r.drb||0); list.push({...A('reb'),w:pick(r=>reg(r)&&(r.gpF||0)>=AW_REB_MIN&&(r.minF||0)>0&&RB(r)>0,r=>awPer10(RB(r),r.minF),x=>`${fmt1(x.v)} rebonds par 10 minutes jouées (${RB(x.r)} en ${x.r.gpF} matchs suivis)`,0.1)}); }
   list.push({...A('captain'),w:captainAward(sess)});
   return {sess,rows,list,n}; }
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];

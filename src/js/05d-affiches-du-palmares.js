@@ -3,7 +3,7 @@
 const AWP={
   mvp:{title:'MVP DE LA SAISON',tag:'Des dimanches entiers à chercher mieux. On cherche encore.',band:'★ LE PATRON',big:(w)=>[fmtN(w.v),'SUR 10'],short:e=>'note '+fmtN(e.v),
     tiles:(r,n)=>[[fmt1(r.pts/Math.max(1,r.sessions)),'PTS / DIMANCHE'],[fmt1((r.ast||0)/Math.max(1,r.sessions)),'PASSES / DIMANCHE'],[Math.round(100*r.w/r.gp)+' %','VICTOIRES'],[r.sessions+' / '+n,'DIMANCHES']]},
-  def:{title:'MEILLEUR DÉFENSEUR',tag:'Chez lui, on ne passe pas. On fait demi-tour.',band:'ACCÈS REFUSÉ',big:(w)=>[String(Math.round(w.v)),'INDICE'],short:e=>'indice '+Math.round(e.v),
+  def:{title:'MEILLEUR DÉFENSEUR',tag:'Chez lui, on ne passe pas. On fait demi-tour.',band:'ACCÈS REFUSÉ',big:(w)=>[fmt1(w.v),'PAR 10 MIN'],short:e=>fmt1(e.v)+' actions par 10 min',
     tiles:(r)=>[[r.drb||0,'REB. DÉFENSIFS'],[r.stl||0,'INTERCEPTIONS'],[r.blk||0,(r.blk||0)>1?'CONTRES':'CONTRE'],[defRate(r)!=null?fmtN(defRate(r)):'–','ENCAISSÉS / 10 MIN']]},
 };
 async function awPoster(k,o){ const a=seasonAwards(); const A=a.list.find(z=>z.k===k), sp=AWP[k]; if(!A||!A.w||!sp) return null; const w=A.w; const top=(w.top||[]).slice(0,3); const last=a.sess[a.sess.length-1]; const b=seasonBounds(); const lab=b.start.slice(0,4)+'-'+b.end.slice(0,4);

@@ -1634,20 +1634,24 @@ Demande de Wilfried : des surnoms pertinents, un meilleur défenseur jugé sur l
 
 **Ce que les chiffres savent dire.** Saison coupée en deux (dimanches pairs, dimanches impairs), 11 dimanches à fin décembre. Un chiffre qui se retrouve d'une moitié à l'autre mesure le joueur : fautes (0,75), rebonds défensifs (0,67), points (0,62), passes et paniers à 3 points (0,5). Les points encaissés sur le terrain (0,05), le +/- (−0,15), les contres (18 sur la saison) et le pourcentage de victoires (0,12) ne disent encore presque rien d'un joueur seul. À refaire à mi-saison.
 
-**Meilleur défenseur.** Indice, 100 = la moyenne du groupe.
-- 75 % : actions défensives par match suivi en complet. Interceptions, contres et rebonds défensifs comptent chacun pour 1, sur le modèle de l'évaluation (PIR) de l'Euroleague. Décision de Wilfried : dans notre pratique, le rebond défensif est une stat majeure de défense. Le barème pondéré de Hollinger (0,3 pour un rebond défensif) a été étudié puis écarté.
-- 25 % : points encaissés en 10 minutes quand il est sur le terrain (matchs chronométrés), comparés au groupe.
-- Les deux parts sont prudentes (ramenées vers la moyenne tant qu'il y a peu de matchs ou de minutes). Rebonds offensifs et fautes hors calcul.
-- Conditions inchangées : deux dimanches sur trois, 10 matchs suivis en complet.
-- Le « jeu sans ballon » de la note garde, lui, les rebonds offensifs : ce n'est pas le même sujet.
+**On lit par dimanche, on classe par 10 minutes jouées.** Décision de Wilfried, qui veut le calcul le plus factuel.
+- Lecture : fiche, « Ma saison », ladder et affiches donnent les moyennes par dimanche joué.
+- Classement des trophées chiffrés (marqueur, passeur, artilleur, rebondeur, défenseur) : par 10 minutes jouées. Ni la durée d'un match (le match à 100 points dure quatre fois plus) ni le nombre de matchs joués dans le dimanche ne faussent le chiffre. À fin décembre, les trois calculs donnaient trois ordres différents pour le marqueur (Landry K. joue 4,3 matchs par dimanche, Claude T. 5,8).
+- Seuls comptent les matchs chronométrés (tous depuis novembre 2026 ; 85 % des matchs à fin décembre). Il faut 60 minutes chronométrées pour concourir. La ligne du trophée donne aussi la moyenne par dimanche.
+- Saison sans aucun match chronométré : on retombe sur la moyenne par match.
 
-**Artilleur à 3 points.** Le plus de paniers à 3 points par match, à condition de réussir au moins un tir sur quatre, sur 12 tirs notés au moins.
+**Meilleur défenseur.** Le plus d'actions défensives par 10 minutes jouées en saisie complète. Rebonds défensifs, interceptions et contres comptent chacun pour 1, sur le modèle de l'évaluation (PIR) de l'Euroleague : pour Wilfried, le rebond défensif est une stat majeure de défense dans notre pratique. Le barème pondéré de Hollinger (0,3 pour un rebond défensif) a été étudié puis écarté.
+- Pas d'indice : il ne parle à personne. Les points encaissés quand il est sur le terrain sont affichés pour information, pas comptés (ils ne mesurent presque rien d'un joueur seul pour l'instant).
+- Rebonds offensifs et fautes hors calcul (fautes : décision de Wilfried, on joue sans limite de fautes).
+- Conditions : deux dimanches sur trois, 10 matchs suivis en complet.
 
-**Meilleur passeur.** Un dimanche où les passes n'ont pas été notées (moins d'une passe pour dix paniers) sort de la moyenne. C'est le cas du 18 octobre 2026.
+**Artilleur à 3 points.** Le plus de paniers à 3 points par 10 minutes jouées, à condition de réussir au moins un tir sur quatre, sur 12 tirs notés au moins.
+
+**Meilleur passeur.** Par 10 minutes jouées. Le 18 octobre 2026, où les passes n'étaient pas notées, sort de lui-même : il n'était pas chronométré.
 
 **Le plus assidu.** À égalité de dimanches : co-lauréats. Le nombre de matchs joués ne départage plus (il dépend des victoires de l'équipe).
 
-**Meilleur marqueur.** Inchangé, choix de Wilfried : le match à 100 points compte comme un match normal, même s'il dure quatre fois plus longtemps.
+**Affiches du palmarès (maquette).** Une affiche par trophée sur le modèle des 4 affiches du dimanche : lauréat en grand, son chiffre, ce qui le justifie, 2e et 3e. « Classement provisoire » tant que le palmarès n'est pas proclamé. MVP et défenseur dessinés, pas encore dans les menus.
 
 **Surnom de jeu.** Il se mérite : dans les 5 premiers du groupe sur une ligne, avec un volume minimum (40 points, 8 paniers à 3 points, 12 passes, 12 rebonds, 6 interceptions, 4 contres ; à défaut 6 rebonds offensifs ou 10 lancers tentés). Groupe : les joueurs à 10 matchs et plus (8 matchs suivis en complet pour rebonds, interceptions, contres). Si plusieurs lignes sortent, la plus marquée l'emporte. Le surnom « Gestionnaire » disparaît (il tenait sur deux ou trois passes).
 - Sinon le bureau choisit dans sa liste (fiche du joueur, « Surnom de jeu ») : défenseur sur l'homme, poseur d'écrans, couteau suisse, meneur de jeu, finisseur, shooteur, sixième homme, leader de vestiaire, combattant, intérieur solide. Il peut aussi corriger ou retirer le surnom de l'appli.
@@ -1655,4 +1659,4 @@ Demande de Wilfried : des surnoms pertinents, un meilleur défenseur jugé sur l
 
 **Vote du fair-play : les relances.** Le joueur qui n'a pas voté voit le rappel et le nombre de jours restants sur l'accueil. Le bureau voit la liste des habitués (présents à la moitié des dimanches) qui n'ont pas voté, jamais pour qui les autres ont voté, et copie un message de relance prêt pour le groupe. L'appli n'envoie pas de notification à un téléphone fermé.
 
-**Tests.** Le fait du jour ne passait plus un 1er du mois (« ton mois » s'ouvre avant, c'est voulu) : le test le note comme déjà vu.
+**Tests.** Quatre tests ne passaient plus un 1er du mois (« ton mois » s'ouvre avant le reste, c'est voulu ; un mois de frais bancaires en plus) : ils sont indépendants de la date.
