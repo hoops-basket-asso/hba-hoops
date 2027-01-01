@@ -123,7 +123,7 @@ function seasonAwardsRaw(sess,n){ const b=seasonBounds();
   const minPres=Math.ceil(n*AW_PRES), minLad=Math.ceil(n/2);
   const A=k=>AWARDS.find(a=>a.k===k); const minG=seasonMin(rows); const reg=r=>r.sessions>=minPres&&r.gp>=minG, regLad=r=>r.sessions>=minLad&&r.gp>=minG;
   { const el=rows.filter(regLad); const N=noteParts(el,n); list.push({...A('mvp'),w:pick(r=>!!N[r.id]&&reg(r),r=>N[r.id].note,x=>`note ${noteLabel(x.v)}`,0.1)}); }
-  const pl=(n,w)=>n+' '+w+(n>1?'s':''), mn=ms=>Math.round(ms/60000), dim=(v,r)=>fmt1(v/Math.max(1,r.sessions)), timed=r=>reg(r)&&(r.min||0)>=AW_MIN*60000; /* saison sans aucun match chronométré (anciennes saisies) : on retombe sur la moyenne par match */ const clock=rows.some(r=>(r.min||0)>0);
+  const pl=(n,w)=>n+' '+w+(n>1?'s':''), mn=ms=>Math.round(ms/60000), dim=(v,r)=>fmt1(v/Math.max(1,r.sessions)), timed=r=>reg(r)&&(r.min||0)>=AW_MIN*60000; /* tant que personne n'a ses AW_MIN minutes chronométrées (début de saison, anciennes saisies) : on retombe sur la moyenne par match */ const clock=rows.some(timed);
   list.push({...A('def'),w:pick(r=>reg(r)&&(r.gpF||0)>=AW_REB_MIN&&(r.minF||0)>0&&defActs(r)>0,r=>defPer10(r),x=>`${fmt1(x.v)} actions défensives par 10 minutes jouées · ${pl(x.r.drb||0,'rebond')} ${(x.r.drb||0)>1?'défensifs':'défensif'}, ${pl(x.r.stl||0,'interception')}, ${pl(x.r.blk||0,'contre')} en ${x.r.gpF} matchs suivis${defRate(x.r)!=null?` · ${fmtN(defRate(x.r))} pts encaissés en 10 min`:''}`,0.1)});
   list.push({...A('wash'),w:pick(r=>reg(r)&&r.gp>0,r=>r.w/r.gp,x=>`${Math.round(100*x.v)} % de victoires (${x.r.w} sur ${x.r.gp} matchs)`,0.01)});
   list.push({...A('assidu'),w:pick(r=>true,r=>r.sessions,x=>`${x.r.sessions} dimanches sur ${n}`,0,true)});

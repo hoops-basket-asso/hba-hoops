@@ -1638,7 +1638,7 @@ Demande de Wilfried : des surnoms pertinents, un meilleur défenseur jugé sur l
 - Lecture : fiche, « Ma saison », ladder et affiches donnent les moyennes par dimanche joué.
 - Classement des trophées chiffrés (marqueur, passeur, artilleur, rebondeur, défenseur) : par 10 minutes jouées. Ni la durée d'un match (le match à 100 points dure quatre fois plus) ni le nombre de matchs joués dans le dimanche ne faussent le chiffre. À fin décembre, les trois calculs donnaient trois ordres différents pour le marqueur (Landry K. joue 4,3 matchs par dimanche, Claude T. 5,8).
 - Seuls comptent les matchs chronométrés (tous depuis novembre 2026 ; 85 % des matchs à fin décembre). Il faut 60 minutes chronométrées pour concourir. La ligne du trophée donne aussi la moyenne par dimanche.
-- Saison sans aucun match chronométré : on retombe sur la moyenne par match.
+- Tant que personne n'a ses 60 minutes chronométrées (début de saison) : on retombe sur la moyenne par match.
 
 **Meilleur défenseur.** Le plus d'actions défensives par 10 minutes jouées en saisie complète. Rebonds défensifs, interceptions et contres comptent chacun pour 1, sur le modèle de l'évaluation (PIR) de l'Euroleague : pour Wilfried, le rebond défensif est une stat majeure de défense dans notre pratique. Le barème pondéré de Hollinger (0,3 pour un rebond défensif) a été étudié puis écarté.
 - Pas d'indice : il ne parle à personne. Les points encaissés quand il est sur le terrain sont affichés pour information, pas comptés (ils ne mesurent presque rien d'un joueur seul pour l'instant).
