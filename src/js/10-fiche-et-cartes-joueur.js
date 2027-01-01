@@ -552,10 +552,11 @@ function monthOf(pid){ const ss=Object.values(S.sessions).filter(s=>s.status==='
 function monthRecap(pid,ym){ const sess=Object.values(S.sessions).filter(s=>s.status==='closed'&&!s.excluded&&s.date.slice(0,7)===ym).sort((a,b)=>a.date<b.date?-1:1); if(!sess.length) return null;
   const mine=sess.filter(s=>{ const r=sessionStats(s).pl[pid]; return r&&r.gp>0; }); if(!mine.length) return null; const ag=aggregate(mine).pl.find(x=>x.id===pid)||{pts:0,ast:0,w:0,gp:0};
   const notes=noteSeries(pid).filter(x=>x.d.slice(0,7)===ym); const avg=notes.length?notes.reduce((a,x)=>a+x.v,0)/notes.length:null; const best=notes.length?notes.reduce((a,x)=>x.v>a.v?x:a,notes[0]):null;
-  const L=ladderOf(sess); const pos=L.list.findIndex(e=>e.r.id===pid)+1; const mnote=pos?L.list[pos-1].note:avg;
-  return {ym,mnote,n:mine.length,of:sess.length,pts:ag.pts,ast:ag.ast||0,w:ag.w,gp:ag.gp,avg,best,pos,ranked:L.list.length,streak:streakOf(pid)}; }
+  const L=ladderOf(sess); let pos=L.list.findIndex(e=>e.r.id===pid)+1, mnote=pos?L.list[pos-1].note:avg, ranked=L.list.length; /* même rang et même note que le récap du mois et le podium (01/01/2027) : l'image disait « 1er du mois » à un joueur annoncé 2e */ { const M=monthAwards().find(x=>x.k===ym); const i=M?M.el.findIndex(e=>e.r.id===pid):-1; if(i>=0){ pos=i+1; ranked=M.el.length; mnote=M.el[i].v; } }
+  /* son jeu, quand le mois compte au moins 4 matchs suivis en complet */ const sh=(ag.a2||0)+(ag.a3||0); const game=(ag.gpF||0)>=4?[((ag.orb||0)+(ag.drb||0))+' rebonds',(ag.stl||0)+' interception'+((ag.stl||0)>1?'s':''),sh>=8?Math.round(100*((ag.k2||0)+(ag.k3||0))/sh)+' % au tir':''].filter(Boolean).join(' · '):'';
+  return {ym,mnote,n:mine.length,of:sess.length,pts:ag.pts,ast:ag.ast||0,w:ag.w,gp:ag.gp,avg,best,pos,ranked,streak:streakOf(pid),game}; }
 async function myMonthImage(pid,ym){ await imgFonts(); const R=monthRecap(pid,ym); if(!R) return null;
-  const nL=(R.best?1:0)+(R.streak>=2?1:0); const W=1080,H=300+2*274+10+nL*96+(nL?50:0)+80; const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); const K=imgKit(x,W); const {F,fit,rr}=K; const C=IMG;
+  const nL=(R.best?1:0)+(R.streak>=2?1:0)+(R.game?1:0); const W=1080,H=300+2*274+10+nL*96+(nL?50:0)+80; const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); const K=imgKit(x,W); const {F,fit,rr}=K; const C=IMG;
   K.bg(H,330,await terrainImg()); const PH=await loadPhotos([pid]); const mo=MOIS[+ym.slice(5,7)-1], yr=ym.slice(0,4);
   F(700,24); x.fillStyle=C.OR; K.spaced('HOOPS BASKET ASSOCIATION',64,70,3); F(800,96,true); x.fillStyle=C.TXT; x.fillText(fit(pfirst(pid),W-128-230),58,178); F(600,34); x.fillStyle=C.TXT; x.fillText('Mon mois de '+mo+' '+yr,64,230);
   const cx=W-64-100, cy=150, Rr=100; x.save(); x.beginPath(); x.arc(cx,cy,Rr,0,7); x.clip(); if(PH[pid]) x.drawImage(PH[pid],cx-Rr,cy-Rr,2*Rr,2*Rr); else { x.fillStyle='#232A36'; x.fillRect(cx-Rr,cy-Rr,2*Rr,2*Rr); x.textAlign='center'; F(800,Rr*0.86,true); x.fillStyle=C.TXT; x.fillText(pinit(pid),cx,cy+Rr*0.31); x.textAlign='left'; } x.restore(); x.strokeStyle=C.OR; x.lineWidth=5; x.beginPath(); x.arc(cx,cy,Rr,0,7); x.stroke();
@@ -564,7 +565,7 @@ async function myMonthImage(pid,ym){ await imgFonts(); const R=monthRecap(pid,ym
   tile(0,'NOTE DU MOIS',R.mnote!=null?fmtN(R.mnote):'–',lv?lv[1]+(R.pos?' · '+R.pos+(R.pos===1?'er':'e')+' du mois sur '+R.ranked:''):'note dès '+MIN_DAY+' matchs',lv?LV_HEX[lv[2]]:null);
   tile(1,'DIMANCHES',R.n+'/'+R.of,R.n===R.of?'tous les dimanches du mois':'dimanches joués ce mois-ci');
   tile(2,'POINTS',fmt1(R.pts/R.n),'par dimanche · '+R.pts+' au total'); tile(3,'VICTOIRES',pct(R.w,R.gp)+' %',R.w+' V – '+(R.gp-R.w)+' D · '+fmt1(R.ast/R.n)+' passes/dim.');
-  let y=300+2*(th+24)+10; const lines=[]; if(R.best) lines.push('★ Meilleur dimanche : '+fmtN(R.best.v)+', le '+(+R.best.d.slice(8,10))+' '+mo); if(R.streak>=2) lines.push('🔥 '+R.streak+' dimanches d\'affilée');
+  let y=300+2*(th+24)+10; const lines=[]; if(R.best) lines.push('★ Meilleur dimanche : '+fmtN(R.best.v)+', le '+(+R.best.d.slice(8,10))+' '+mo); if(R.game) lines.push('🏀 '+R.game); if(R.streak>=2) lines.push('🔥 '+R.streak+' dimanches d\'affilée');
   lines.forEach((l,i)=>{ rr(64,y+i*96,W-128,80,20); x.fillStyle=C.SURF; x.fill(); x.strokeStyle=C.LINE; x.lineWidth=2; x.stroke(); F(700,32); x.fillStyle=C.TXT; x.fillText(fit(l,W-128-64),96,y+i*96+51); });
   K.footer(H,'Toutes mes stats : hoops-basket-asso.github.io/hba-hoops');
   return c; }

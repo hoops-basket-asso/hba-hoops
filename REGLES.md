@@ -1698,3 +1698,14 @@ Choix de Wilfried après revue de tous les écrans.
 - **Stats de la saison** : « Leaders au cumul » est retiré, les mêmes classements sont dans les Awards et la feuille de stats. Les autres cartes étaient déjà réparties en quatre volets (Trophées, Leaders, Duos, Le mur) : rien d'autre à replier.
 - **Gardés** : l'image du bilan de saison, les balles perdues, le mur de la saison.
 - Défaut corrigé au passage : « Mon film du dimanche » de l'onglet Moi ne s'ouvrait pas (mauvais identifiant passé au bouton).
+
+## Récap du mois : « Ton jeu » et les tirs (1er janvier 2027)
+
+Demande de Wilfried : la vue la plus complète de ce que produit le joueur, avec le visuel des zones de tir.
+
+- **Écran « Ton jeu en <mois> »**, en deuxième position, dès 4 matchs suivis en saisie complète dans le mois : rebonds (offensifs et défensifs), interceptions, contres ; adresse à 2 points, à 3 points et aux lancers, avec le détail « 5 sur 10 » ; temps de jeu ; écart au score quand il joue ; points encaissés par 10 minutes quand il est sur le terrain, à côté de la moyenne du groupe ; balles perdues et passes par balle perdue.
+- **Sa meilleure ligne**, au temps joué (rebonds, interceptions ou actions défensives), seulement si elle est dans le premier tiers du groupe et compte au moins 3 actions.
+- **Écran « Tes tirs du mois »** (terrain et zones) : dès 8 tirs à zone notée. Il ne se cache plus quand les chiffres ne sont pas flatteurs : c'est le récap du joueur, lui seul le voit.
+- **Image « Mon mois »** : une ligne de jeu en plus (rebonds, interceptions, adresse au tir dès 8 tirs notés). Son rang et sa note sont ceux du récap et du podium du mois : l'image annonçait « 1er du mois » à un joueur annoncé 2e.
+- **Gel d'un mois terminé** (lauréat, podium, meilleurs) : seulement avec les réglages chargés et des séances à jour, reçues du serveur ou chargées depuis 10 secondes en ligne. Un appareil resté fermé des semaines ne fige plus un mois sur ses vieilles données en mémoire, et un gel ne peut plus partir avant que les mois déjà figés soient connus.
+- Test : `tests/recapjeu.js`.

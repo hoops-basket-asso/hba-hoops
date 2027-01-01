@@ -657,3 +657,9 @@ details.cfold>.cfbody{padding:0 0 12px}
 /* Accueil du bureau : une seule carte « À faire », trois rubriques */
 #bureauTodo .tsec{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
 #bureauTodo .tsec h2{font-size:19px}
+
+/* Récap du mois, écran « Ton jeu » : le détail sous un chiffre, et la rangée des adresses */
+.st-tiles .st-sub{display:block;margin-top:2px;font-size:11px;color:#A9B2BF}
+.st-tiles.st-shots>div{padding:10px 8px}
+.st-tiles.st-shots b{font-size:34px}
+.st-tiles.st-shots small{display:block;margin-top:2px;font-size:11px;color:#A9B2BF}

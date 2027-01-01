@@ -162,5 +162,5 @@ async function boot(){
       catch(e){ if(pending) next[id]=loc; } });
     if(S._tokClean&&S._tokClean.size&&S.unlocked&&window.FB&&FB.cleanScorerTokens&&!S._tokCleaning){ S._tokCleaning=true; const ids=[...S._tokClean]; S._tokClean=new Set(); FB.cleanScorerTokens(ids).finally(()=>{ S._tokCleaning=false; }); }
     demoLeakClean();
-    S.sessions=next; privOverlay(); privMigrate(); S._forceSync=false; S._cache.badges={}; S._cache.season=null; S.loaded=true; S._slow=false; setTimeout(openDeepLink,0); journalCheck(); if(!S.sid){ const live=Object.values(S.sessions).find(x=>x.status==='live'); if(live) S.sid=live.id; } if(changed||!S._firstSessions){ S._firstSessions=true; renderSoft(); } openPlayerLink(); }, ()=>{ S.loaded=true; renderSoft(); });
+    if(!S._sessAt) S._sessAt=Date.now(); if(!sn.metadata||!sn.metadata.fromCache) S._sessFresh=true; S.sessions=next; privOverlay(); privMigrate(); S._forceSync=false; S._cache.badges={}; S._cache.season=null; S.loaded=true; S._slow=false; setTimeout(openDeepLink,0); journalCheck(); if(!S.sid){ const live=Object.values(S.sessions).find(x=>x.status==='live'); if(live) S.sid=live.id; } if(changed||!S._firstSessions){ S._firstSessions=true; renderSoft(); } openPlayerLink(); }, ()=>{ S.loaded=true; renderSoft(); });
 }
