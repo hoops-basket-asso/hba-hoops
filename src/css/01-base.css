@@ -641,3 +641,6 @@ h1,h2,h3,.btn,.who,.nm,.tile .k,.hkick,.bl,.pill{text-wrap:balance}
 /* Vote du fair-play : le rappel de celui qui n'a pas voté */
 .votec.todo{border-color:var(--accent,#e2682a)}
 .votec .votel{float:right;font-size:12px;font-weight:700;color:var(--accent,#e2682a);white-space:nowrap}
+
+/* Palmarès dévoilé par étapes : un trophée pas encore dévoilé */
+.lead.awlock{opacity:.6}

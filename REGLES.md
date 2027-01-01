@@ -1651,7 +1651,7 @@ Demande de Wilfried : des surnoms pertinents, un meilleur défenseur jugé sur l
 
 **Le plus assidu.** À égalité de dimanches : co-lauréats. Le nombre de matchs joués ne départage plus (il dépend des victoires de l'équipe).
 
-**Affiches du palmarès (maquette).** Une affiche par trophée sur le modèle des 4 affiches du dimanche : lauréat en grand, son chiffre, ce qui le justifie, 2e et 3e. « Classement provisoire » tant que le palmarès n'est pas proclamé. MVP et défenseur dessinés, pas encore dans les menus.
+**Affiches du palmarès.** Une affiche par trophée (dix), sur le modèle des 4 affiches du dimanche : lauréat en grand, son chiffre dans l'éclat, quatre cases qui justifient le titre, 2e et 3e (ou les ex æquo). Une phrase et un bandeau par trophée. « Classement provisoire » tant que le palmarès n'est pas figé.
 
 **Surnom de jeu.** Il se mérite : dans les 5 premiers du groupe sur une ligne, avec un volume minimum (40 points, 8 paniers à 3 points, 12 passes, 12 rebonds, 6 interceptions, 4 contres ; à défaut 6 rebonds offensifs ou 10 lancers tentés). Groupe : les joueurs à 10 matchs et plus (8 matchs suivis en complet pour rebonds, interceptions, contres). Si plusieurs lignes sortent, la plus marquée l'emporte. Le surnom « Gestionnaire » disparaît (il tenait sur deux ou trois passes).
 - Sinon le bureau choisit dans sa liste (fiche du joueur, « Surnom de jeu ») : défenseur sur l'homme, poseur d'écrans, couteau suisse, meneur de jeu, finisseur, shooteur, sixième homme, leader de vestiaire, combattant, intérieur solide. Il peut aussi corriger ou retirer le surnom de l'appli.
@@ -1660,3 +1660,19 @@ Demande de Wilfried : des surnoms pertinents, un meilleur défenseur jugé sur l
 **Vote du fair-play : les relances.** Le joueur qui n'a pas voté voit le rappel et le nombre de jours restants sur l'accueil. Le bureau voit la liste des habitués (présents à la moitié des dimanches) qui n'ont pas voté, jamais pour qui les autres ont voté, et copie un message de relance prêt pour le groupe. L'appli n'envoie pas de notification à un téléphone fermé.
 
 **Tests.** Quatre tests ne passaient plus un 1er du mois (« ton mois » s'ouvre avant le reste, c'est voulu ; un mois de frais bancaires en plus) : ils sont indépendants de la date.
+
+
+## Le palmarès se dévoile jusqu'à la remise des trophées (1er janvier 2027)
+
+Décision de Wilfried. Les joueurs suivent déjà la course toute la saison : le suspense est mince, donc on dévoile les lauréats directement, un peu chaque jour.
+
+- **Date de la remise** (barbecue) : réglage du bureau. 2026-2027 : samedi 10 juillet 2027, le 2e samedi de juillet.
+- **Dimanche 4 juillet** : clôture de la course et du vote. Les joueurs ne voient plus le classement des trophées.
+- **Le bureau fige le palmarès** dès qu'il est prêt (le lundi). Il ne change plus, même si une saisie est corrigée. La cérémonie ne s'ouvre pas encore.
+- **Les 5 jours d'avant la remise**, deux trophées par jour : le plus assidu et le capitaine ; passeur et rebondeur ; marqueur et artilleur ; défenseur et machine à laver ; le MVP seul, la veille.
+- **Le fair-play attend la remise** : c'est le seul trophée que personne ne peut deviner (vote secret). Il est annoncé de vive voix.
+- **Avant sa date, un trophée est caché aux joueurs** partout dans l'appli (accueil, carte des trophées, cérémonie). Le bureau voit tout.
+- **Chaque jour, l'accueil du bureau propose les affiches du jour** et le message qui va avec. « C'est envoyé » les retire de la liste ; une affiche non envoyée reste en attente le lendemain. L'appli ne poste pas seule dans WhatsApp.
+- **Le jour de la remise**, tout est visible et la cérémonie s'ouvre pour chacun.
+- Sans date de remise, ou palmarès figé le jour de la remise ou après : tout est proclamé d'un coup, comme avant.
+- « Rouvrir » le palmarès efface aussi la liste des affiches envoyées.
