@@ -644,3 +644,12 @@ h1,h2,h3,.btn,.who,.nm,.tile .k,.hkick,.bl,.pill{text-wrap:balance}
 
 /* Palmarès dévoilé par étapes : un trophée pas encore dévoilé */
 .lead.awlock{opacity:.6}
+
+/* Blocs repliés des réglages, des sanctions et du Débrief : le titre et ses valeurs sur la ligne, le détail à l'ouverture */
+details.cfold{border-top:1px solid var(--line);padding:2px 0}
+.card>details.cfold:first-child,#nextCfg>details.cfold,#oldImgs>details.cfold{border-top:0}
+details.cfold>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:12px 28px 12px 0;position:relative}
+details.cfold>summary::-webkit-details-marker{display:none}
+details.cfold>summary::after{content:'›';position:absolute;right:6px;top:50%;transform:translateY(-50%) rotate(90deg);font-size:20px;color:var(--muted);transition:transform .15s}
+details.cfold[open]>summary::after{transform:translateY(-50%) rotate(-90deg)}
+details.cfold>.cfbody{padding:0 0 12px}

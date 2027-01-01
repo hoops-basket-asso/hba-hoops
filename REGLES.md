@@ -1676,3 +1676,13 @@ Décision de Wilfried. Les joueurs suivent déjà la course toute la saison : le
 - **Le jour de la remise**, tout est visible et la cérémonie s'ouvre pour chacun.
 - Sans date de remise, ou palmarès figé le jour de la remise ou après : tout est proclamé d'un coup, comme avant.
 - « Rouvrir » le palmarès efface aussi la liste des affiches envoyées.
+
+## Rangement : aller à l'essentiel, replier le détail (1er janvier 2027)
+
+Demande de Wilfried : des écrans du bureau plus courts.
+
+- **Sanctions.** En tête, seulement ce qui demande une action : amendes à régler et sanctions en cours. Sinon une ligne « Tout est réglé ». L'historique complet et ses filtres sont repliés sous « Voir les N sanctions ». « À surveiller » ne garde que les joueurs qui ont au moins une sanction grave (B ou C), la seule qui compte vers la radiation.
+- **Réglages.** Quatre blocs repliés qui affichent leurs valeurs : table de marque, discipline, calendrier de la saison, affichage et habillage. Un seul bouton « Enregistrer » pour les quatre. La prochaine séance est repliée aussi, avec son statut.
+- **Débrief du bureau.** Les 4 affiches du dimanche passent en tête. L'image du Débrief, l'image du ladder et le message seul sont repliés sous « Autres images et message », pas supprimés : on tranchera après quelques dimanches d'usage réel des affiches. Le message des 4 affiches porte désormais les deux liens directs (ta fiche du dimanche, le ladder).
+- **Joueurs.** Rien ne change pour eux.
+- Un bloc ouvert le reste le temps de la visite, même après un enregistrement.
