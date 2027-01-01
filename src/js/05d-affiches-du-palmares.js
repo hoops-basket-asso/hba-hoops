@@ -2,7 +2,7 @@
 // Le lauréat en grand, son chiffre en éclat, ce qui le justifie, puis le 2e et le 3e. Pas encore branché dans l'appli : à valider avant de décliner les dix trophées.
 const AWP={
   mvp:{title:'MVP DE LA SAISON',tag:'Des dimanches entiers à chercher mieux. On cherche encore.',band:'★ LE PATRON',big:(w)=>[fmtN(w.v),'SUR 10'],short:e=>'note '+fmtN(e.v),
-    tiles:(r,n)=>[[fmt1(r.pts/r.gp),'PTS / MATCH'],[fmt1((r.ast||0)/r.gp),'PASSES / MATCH'],[Math.round(100*r.w/r.gp)+' %','VICTOIRES'],[r.sessions+' / '+n,'DIMANCHES']]},
+    tiles:(r,n)=>[[fmt1(r.pts/Math.max(1,r.sessions)),'PTS / DIMANCHE'],[fmt1((r.ast||0)/Math.max(1,r.sessions)),'PASSES / DIMANCHE'],[Math.round(100*r.w/r.gp)+' %','VICTOIRES'],[r.sessions+' / '+n,'DIMANCHES']]},
   def:{title:'MEILLEUR DÉFENSEUR',tag:'Chez lui, on ne passe pas. On fait demi-tour.',band:'ACCÈS REFUSÉ',big:(w)=>[String(Math.round(w.v)),'INDICE'],short:e=>'indice '+Math.round(e.v),
     tiles:(r)=>[[r.drb||0,'REB. DÉFENSIFS'],[r.stl||0,'INTERCEPTIONS'],[r.blk||0,(r.blk||0)>1?'CONTRES':'CONTRE'],[defRate(r)!=null?fmtN(defRate(r)):'–','ENCAISSÉS / 10 MIN']]},
 };
