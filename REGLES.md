@@ -1374,7 +1374,7 @@ Décision de Wilfried, après la demande des intérieurs : la saisie complète d
 - **Son poids suit la saisie** : `NOTE_H` = 15 % quand tous les matchs de la période sont suivis en complet, au prorata sinon (36 % de matchs suivis = 5,4 %). Sans match suivi, la note est exactement celle d'avant.
 - **Elle est prise sur l'attaque et le poids dans l'équipe**, au prorata. À 100 % de matchs suivis : attaque 25 %, poids dans l'équipe 15 %, jeu sans ballon 15 %, régularité 20 %, victoires 15 %, défense 10 %.
 - **Chiffre prudent** : ramené vers la moyenne tant que le joueur a peu de matchs suivis (10 matchs fictifs sur la saison, 3 sur un dimanche).
-- **Hors de la note** : les balles perdues (elles pénaliseraient les meneurs) et les tirs ratés.
+- **Hors de la note** : les tirs ratés. Les balles perdues y sont entrées le 02/01/2027 (voir « Le soin du ballon entre dans la note »).
 - Un match compte comme « suivi » pour un joueur s'il l'a joué et que le match est en saisie complète (`gpF`).
 - Effet au 27/12/2026 : aucune note de saison ne bouge de plus de 0,3 point. Claude N. passe de 2e à 4e (les 2e, 3e et 4e se tiennent en 0,1), Karl M. de 15e à 13e.
 - Le joueur du mois déjà annoncé reste figé. La fiche du joueur montre le nouveau terme dans « Le calcul, terme par terme ».
@@ -1709,3 +1709,18 @@ Demande de Wilfried : la vue la plus complète de ce que produit le joueur, avec
 - **Image « Mon mois »** : une ligne de jeu en plus (rebonds, interceptions, adresse au tir dès 8 tirs notés). Son rang et sa note sont ceux du récap et du podium du mois : l'image annonçait « 1er du mois » à un joueur annoncé 2e.
 - **Gel d'un mois terminé** (lauréat, podium, meilleurs) : seulement avec les réglages chargés et des séances à jour, reçues du serveur ou chargées depuis 10 secondes en ligne. Un appareil resté fermé des semaines ne fige plus un mois sur ses vieilles données en mémoire, et un gel ne peut plus partir avant que les mois déjà figés soient connus.
 - Test : `tests/recapjeu.js`.
+
+## Le soin du ballon entre dans la note (02/01/2027)
+
+Décision de Wilfried : « il faut récompenser les joueurs qui prennent soin du ballon ».
+
+- **Mesure** : balles perdues ÷ ballons joués, sur les seuls matchs suivis en saisie complète. Ballons joués = tirs tentés + 0,44 × lancers tentés + passes décisives + balles perdues. Rapporter les pertes aux ballons joués évite de punir les meneurs, qui touchent plus le ballon.
+- **Le n°1 est celui qui en perd le moins** : il vaut 10, les autres `10 × meilleur ÷ leur taux`.
+- **Chiffre prudent** : 20 ballons fictifs à la moyenne du groupe sur la saison, 8 sur un dimanche. Un joueur qui touche peu le ballon n'est ni puni ni récompensé.
+- **Sa part est prise sur la défense collective** (points encaissés par l'équipe quand il est sur le terrain), au prorata des matchs suivis : `10 % × couverture` pour le soin du ballon, le reste pour la défense collective. Raison : la défense collective mesure cinq joueurs à la fois et ne se répète pas d'une moitié de saison à l'autre (stabilité 0,05).
+- **« Jeu sans ballon » s'appelle « Défense et rebond »** : même calcul (rebonds, interceptions, contres), nom plus clair.
+- À 100 % de matchs suivis : victoires 25 %, attaque 23 %, régularité 20 %, défense et rebond 15 %, soin du ballon 10 %, poids dans l'équipe 7 %. (La ligne « attaque 25 %, poids 15 %, victoires 15 % » écrite le 29/12 était fausse.)
+- Effet au 27/12/2026 (36 % de matchs suivis, 18 classés) : aucune note ne bouge de plus de 0,2 point. Les six premiers gardent leur place. Un seul changement : Philippe E. (meilleur soin du ballon, 11 %) passe 10e devant Hervé M.
+- Le joueur du mois, les podiums et les MVP déjà annoncés restent figés.
+- Champs ajoutés : `astF`, `fgaF`, `ftaF` (passes, tirs et lancers des matchs suivis en complet). Parts dans `noteParts` : `C` (note), `x.cW`, `x.dW`, `x.care`.
+- Test : `tests/formule.js`.
